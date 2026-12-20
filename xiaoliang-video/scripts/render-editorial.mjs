@@ -1,5 +1,6 @@
 // Run in the full Skill with Node 22, Chromium and FFmpeg. Output goes to a new directory.
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve, join} from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
@@ -12,6 +13,7 @@ const [out,ffmpeg='ffmpeg',option]=process.argv.slice(2);
 const proof=option==='--proof',only=proof?null:option;
 const match=x=>!only||only.split(',').includes(x.id);
 if(!out || (only&&!only.split(',').every(i=>KIT.some(x=>x.id===i))))throw Error('node scripts/render-editorial.mjs <new-dir> <ffmpeg> [template-id|--proof]');
+if(proof&&existsSync(resolve(out,'sheet.jpg')))throw Error('sheet.jpg 已存在，请另选输出目录');
 const routes=new Map();
 for(const file of ['runtime/shots.json','runtime/editorial.mjs',...new Set(KIT.flatMap(s=>Object.values(s.assets).filter(x=>!x.endsWith(".mp4")))),'assets/memphis-ui-v1/style_profile.json'])
   routes.set('/'+file,await readFile(new URL('../'+file,import.meta.url)));
@@ -31,7 +33,7 @@ try{
       await new Promise(r=>setTimeout(r,40));
     }
     await run("import('/runtime/editorial.mjs').then(m=>{window.draw=m.drawMotion;window.surface=document.createElement('canvas');return true})");
-    if(proof)await run("window.sheet=document.createElement('canvas');sheet.width=1410;sheet.height=7*199;window.ctx=sheet.getContext('2d');true");
+    if(proof)await run(`window.sheet=document.createElement('canvas');sheet.width=1410;sheet.height=${Math.ceil(KIT.length/3)*199};window.ctx=sheet.getContext('2d');true`);
     let j=0;
     for(const item of KIT.filter(match)){
       const clip=item.assets.main?.endsWith('.mp4')?fileURLToPath(new URL('../'+item.assets.main,import.meta.url)):null;

@@ -26,6 +26,7 @@ export async function withChrome(operation, { webgl = false } = {}) {
   const graphics = webgl ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--disable-gpu', '--disable-gpu-compositing'];
   const browser = spawn(executable, ['--headless=new', ...graphics, '--no-sandbox', '--no-first-run', '--disable-background-networking',
     '--disable-component-update', '--disable-default-apps', '--disable-renderer-backgrounding',
+    '--num-raster-threads=1', '--force-color-profile=srgb','--force-device-scale-factor=1',
     '--disable-features=Translate', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'],
   { windowsHide: true, stdio: ['ignore','ignore','pipe'] });
   let failure = '';

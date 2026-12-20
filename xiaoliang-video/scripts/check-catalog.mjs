@@ -1,3 +1,4 @@
+import {checkDemo} from './demo-check.mjs';
 import {readFileSync,realpathSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {permissions} from './asset-policy.mjs';
@@ -27,8 +28,7 @@ export function catalog(base=home) {
       if(!item.id||seen.has(item.id)||!item.title||!item.summary||!item.version||!item.usage||!Array.isArray(item.tags)||!['audio','demo','motion'].includes(item.kind)||!(item.seconds>0))throw Error('素材记录错误 '+item.id);
       seen.add(item.id);
       if(item.kind==='demo'&&(!Array.isArray(item.keyframes)||!item.keyframes.length))throw Error('缺少操作检查帧 '+item.id);
-      if(item.kind==='demo'&&Number(read(item.source).match(/id="scene"[^>]*data-duration="([\d.]+)"/)?.[1])!==item.seconds)
-        throw Error('操作时长与索引不一致 '+item.id);
+      if(item.kind==='demo')checkDemo(item,path);
       path(item.source);path(item.preview);
       if(item.kind!=='audio')path(item.poster);
       if(item.vertical)path(item.vertical);
@@ -48,8 +48,10 @@ export function catalog(base=home) {
       const row={...item,module:group.id,...access};
       if(item.kind==='demo')row.origin='软件操作项目导出 · 本地 HTML 全动画，含操作音效。';
       if(item.kind==='audio')row.origin='本地合成 · 由 Skill 音频脚本生成 WAV。';
-      if(item.source==='runtime/editorial.mjs'){
-        const shot=shots.get(item.id);
+      if(item.kind==='motion'){
+        const folder='modules/'+group.id+'/assets/'+item.id+'/'+item.version;
+        if(!/^v\d{3,}$/.test(item.version)||item.source!==folder+'/runtime/editorial.mjs'||item.config!==folder+'/runtime/shots.json')throw Error('缺少版本源码 '+item.id);
+        const shot=JSON.parse(read(item.config)).find(s=>s.id===item.id);
         if(!shot||!item.origin||!item.vertical||shot.defaults.duration!==item.seconds)throw Error('动效参数缺失 '+item.id);
         row.parameters=shot.defaults;
         row.samples=Object.values(shot.assets);

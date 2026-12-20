@@ -13,8 +13,11 @@ export function fingerprint(item,path){
   }
   const files=[...new Set(names)].sort().map(file=>[file,sha(readFileSync(path(file)))]);
   if(item.kind==='motion'){
-    const spec=JSON.parse(readFileSync(path('runtime/shots.json'),'utf8')).find(s=>s.id===item.id);
+    const spec=JSON.parse(readFileSync(path(item.config??'runtime/shots.json'),'utf8')).find(s=>s.id===item.id);
     if(!spec)throw Error('缺少镜头参数 '+item.id);
+    const folder=posix.dirname(posix.dirname(item.source));
+    const required=[item.config,folder+'/assets/memphis-ui-v1/style_profile.json',...Object.values(spec.assets)];
+    if(!item.config||required.some(p=>!item.dependencies?.includes(p)))throw Error('缺少动效输入指纹 '+item.id);
     files.push(['shot',sha(JSON.stringify(spec))]);
   }
   return sha(JSON.stringify([item.id,item.version,item.kind,item.usage,item.seconds,files]));

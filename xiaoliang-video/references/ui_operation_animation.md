@@ -72,6 +72,16 @@ node "$rt/render.mjs" verify $id
 node "$rt/render.mjs" render $id ffmpeg.exe "${id}_review_16x9_v001.mp4"
 ```
 
-共用导出器按横屏 1920 × 1080、30 fps 输出，依赖本机 Node.js、Chrome 或 Edge、FFmpeg。竖屏调整场景和渲染尺寸后另验。没有这套运行环境时仍可按上面的事件顺序在可用编辑器里实现。新试样只在本地登记，按[目录和入库规则](library.md)核验。未确认前不写模块索引。
+导出器默认横屏 1920 × 1080、30 fps，依赖本机 Node.js、Chrome 或 Edge 和 FFmpeg。竖屏 1080 × 1920 已适配 GitHub 安装和 Codex 浅色版。在独立制作目录内运行下列命令。检查用的人物占位窗和单行字幕不会写进成片。
+
+```powershell
+$id = '20261213-github-install' # 或 20261212-codex-animation/v003-light
+node "$rt/render.mjs" verify-portrait $id
+node "$rt/render.mjs" render $id ffmpeg.exe preview_9x16_v001.mp4 9:16
+```
+
+检索加 `--aspect 9:16` 时只返回对应画幅的文件。尚无竖版成片时查看 `missing`。若 `portraitRenderer` 为真，可从场景重新导出做本地验证。其他流程需在 [portrait.mjs](../modules/software/ui-operation-animations/runtime/portrait.mjs) 补取景时间点、重排规则及检查控件。复核实际人物窗口和本期字幕。试样未确认前不写模块索引。
+
+每个 `segments` 条目给出动作和起止秒，起点包含在内，终点不含。同一动作有多个别名时只计最长命中。用 `--list` 查看完整分段。明确指定的软件优先于其他软件中的相同动作。检查命令还比对版本、导出路径、关键帧、HTML 时长和 MP4 音视频轨道。
 
 **交付前**检查初态、输入中段、菜单、按下、拖动中段、结果和退场。反向寻帧再回末态，复核遮挡、错误层级、错位、闪回和窗体边缘抖动。检查真正导出的 MP4 能完整解码、时长与帧数相符。对照时间轴复核声点数量与起音，单独验鼠标和键音，混入口播后再听。静音看动作能否读懂。交付可打开的成片和源码，说明哪些是合成、哪些有实测依据、做过哪些检查。

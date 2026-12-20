@@ -21,6 +21,12 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.6.0 使用变化
+
+- 查询 `node scripts/find-ui-shot.mjs --aspect 9:16 "在 GitHub 打开终端安装依赖"`，可看到动作时间段、版本和缺失画幅。检索按动作合并同义词。
+- GitHub 安装和 Codex 浅色版支持从场景导出 1080 × 1920 视频，见[竖屏验证与导出](xiaoliang-video/references/ui_operation_animation.md)。包内仍是 15 条横屏示例，竖屏输出在本地生成。
+- [节奏扫描](xiaoliang-video/references/editing_review.md)区分观察跨度和估计覆盖时长，支持变帧率边界表。目录检查同步验证样片的音视频轨道、时长、版本和关键帧。
+
 ### v0.5.3 使用变化
 
 - `drawMotion` 默认使用本期素材。缺少必需的画面、文案或数据来源时停止绘制。旧版示例调用需明确传入 `{mode:'preview'}`，不要把示例参数整批传入成片。
