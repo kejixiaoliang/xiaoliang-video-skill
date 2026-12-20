@@ -10,6 +10,8 @@ import { until, withChrome } from './browser-driver.mjs';
 import { projectPaths } from './project-paths.mjs';
 
 import { portraits, cameraAt, preparePointer, inspectPortrait } from './portrait.mjs';
+import { createWideCamera } from './wide-camera.mjs';
+import { installKeys, setupWide, inspectWide } from './wide-install.mjs';
 // Paired SHA-256 of original PNG and the complete, settled Chrome raster.
 // No region masks. A changed archive or a single new pixel invalidates the pair.
 const settledFrames={
@@ -26,9 +28,14 @@ const settledFrames={
 const sha=image=>createHash('sha256').update(image).digest('hex');
 const [mode, project, ffmpeg, filename, aspect='16:9',flag,milestone,...extra] = process.argv.slice(2);
 const stopAtInstall=flag==='--until'&&milestone==='installed'&&mode==='render'&&project==='20261213-github-install';
-if(flag!==undefined&&(!stopAtInstall||extra.length))throw Error('仅 GitHub 安装演示支持在画幅后加 --until installed');
-if (!['check', 'verify', 'verify-portrait', 'render'].includes(mode) || (mode === 'render' && (!ffmpeg || !filename))) {
-  throw new Error('用法：node render.mjs check|verify|verify-portrait <项目 ID> 或 node render.mjs render <项目 ID> <ffmpeg.exe> <新文件名.mp4> [16:9|9:16] [--until installed]');
+const verifyWide=mode==='verify-wide';
+const wide=verifyWide||(extra.length===2&&extra[0]==='--framing'&&extra[1]==='wide');
+if(verifyWide&&(project!=='20261213-github-install'||ffmpeg!==undefined))
+  throw Error('用法：verify-wide 20261213-github-install');
+if(flag!==undefined&&(!stopAtInstall||(extra.length&&(!wide||aspect!=='9:16'))))
+  throw Error('仅 GitHub 安装演示支持在画幅后加 --until installed，9:16 可再加 --framing wide');
+if (!['check', 'verify', 'verify-portrait', 'verify-wide', 'render'].includes(mode) || (mode === 'render' && (!ffmpeg || !filename))) {
+  throw new Error('用法：node render.mjs check|verify|verify-portrait|verify-wide <项目 ID> 或 node render.mjs render <项目 ID> <ffmpeg.exe> <新文件名.mp4> [16:9|9:16] [--until installed [--framing wide]]');
 }
 if (filename && (filename !== basename(filename) || !/^[\w.-]+\.mp4$/iu.test(filename))) {
   throw new Error('请使用 .mp4 文件名，成片会写入项目的 exports 目录。');
@@ -52,9 +59,9 @@ const content = new Map(await Promise.all(files.map(async ([route, file, type]) 
   route, { body: await readFile(file), type },
 ])));
 assert.ok(['16:9','9:16'].includes(aspect),'画幅应为 16:9 或 9:16');
-const vertical = aspect==='9:16'||mode==='verify-portrait';
+const vertical = aspect==='9:16'||mode==='verify-portrait'||verifyWide;
 const profile = portraits[project];
-if(vertical){
+if(vertical&&!wide){
   assert.ok(profile && ['verify-portrait','render'].includes(mode),'需要改版，当前仅 GitHub 安装和 Codex v003-light 支持竖屏导出');
   content.get('/scene.css').body += '\n'+profile.css+(stopAtInstall?profile.installCss:'');
 }
@@ -69,7 +76,7 @@ await once(server, 'listening');
 
 const width = vertical ? 1080 : 1920;
 const height = vertical ? 1920 : 1080;
-const fps = 30;
+const fps = wide ? 60 : 30;
 
 try {
   await withChrome(async ({ send, run }) => {
@@ -86,10 +93,14 @@ try {
     console.log(JSON.stringify({project,browser,width,height,
       fonts:await run("getComputedStyle(document.querySelector('#scene')).fontFamily")}));
     const timeline=`window.__timelines[${JSON.stringify(composition.id)}]`;
-    if(vertical&&profile.followPointer)await run(`window.updatePointer=(${preparePointer})(${timeline});true`);
+    if(wide){
+      await run(`window.wideFrame=(${setupWide})(${timeline},(${createWideCamera})(${JSON.stringify(installKeys)}));true`);
+    }else if(vertical&&profile.followPointer)await run(`window.updatePointer=(${preparePointer})(${timeline});true`);
     const seek = async (seconds,settle=true) => {
       let update='';
-      if(vertical){
+      if(wide){
+        update=`window.view=wideFrame(${seconds});`;
+      }else if(vertical){
         const {x,y,z}=cameraAt(profile.camera,seconds);
         update=`window.updatePointer?.(${seconds});
           Object.assign(document.querySelector('#scene').style,{transformOrigin:'0 0',
@@ -118,6 +129,7 @@ try {
           assert.deepEqual(actual,[busy,done,text],'GitHub installation '+t);
         }
       };
+      if(wide){await inspectWide({run,seek,screenshot});return milestones();}
       if(vertical){await inspectPortrait(profile,{run,seek,screenshot});return milestones();}
       const { samples, state } = checks;
       let last;

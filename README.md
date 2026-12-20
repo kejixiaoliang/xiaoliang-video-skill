@@ -21,6 +21,20 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.8.0 横屏页面宽取景
+
+竖屏视频可以保留电脑端窗口布局。先把文件、操作控件与反馈放进同一画面，鼠标跨区时镜头再跟进。连续操作和读结果时保持构图。
+
+在独立制作副本的仓库根目录运行下列命令，需要 Node.js 22、Chrome 或 Edge 和 FFmpeg。该模式目前适配 GitHub 安装完成即停，导出 17 秒、1080 × 1920、60 fps 的有声合成演示。省略 `--framing wide` 可导出原有竖屏重排版。
+
+```sh
+cd xiaoliang-video/modules/software/ui-operation-animations
+node runtime/render.mjs verify-wide 20261213-github-install
+node runtime/render.mjs render 20261213-github-install ffmpeg install_wide_v001.mp4 9:16 --until installed --framing wide
+```
+
+其他场景可参考[运镜指南与取景计算示例](xiaoliang-video/references/ui_operation_animation.md#横屏页面宽取景)，按真实控件位置重新分组。
+
 ### v0.7.1 竖屏安装演示
 
 - GitHub 安装演示将下载菜单、解压窗口和终端排在同一竖屏取景区。鼠标沿轻微弧线移向下一步，镜头只做小幅推近和回稳，点按和读结果时保持静止。
