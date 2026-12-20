@@ -1,0 +1,146 @@
+#scene {
+  --text: #212a37;
+  --quiet: #5c6673;
+  --light-line: #dce2e9;
+  --rail: #edf1f5;
+  --sidebar: #f4f6f8;
+  --canvas: #fdfefe;
+  --accent: #3566a6;
+  color: var(--text);
+  font: 18px "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  background: var(--sidebar);
+}
+
+.window-bar { height: 46px; display: flex; align-items: center; gap: 27px; padding: 0 18px; color: #626c79; background: #f3f5f7; font-size: 17px; }
+.window-bar .glyph { margin-right: 1px; }
+.window-bar .back, .window-bar .forward { width: 8px; height: 8px; display: block; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(45deg); }
+.window-bar .forward { transform: rotate(-135deg); opacity: 0.55; }
+.window-controls-light { margin-left: auto; display: flex; align-items: center; gap: 42px; }
+.window-controls-light i { position: relative; width: 14px; height: 13px; color: #5b6570; }
+.window-controls-light i:first-child::before { content: ""; position: absolute; top: 6px; width: 13px; height: 1px; background: currentColor; }
+.window-controls-light i:nth-child(2) { width: 11px; height: 10px; border: 1px solid currentColor; }
+.window-controls-light i:last-child::before, .window-controls-light i:last-child::after { content: ""; position: absolute; top: 6px; left: -1px; width: 16px; height: 1px; background: currentColor; transform: rotate(45deg); }
+.window-controls-light i:last-child::after { transform: rotate(-45deg); }
+.app-shell { position: absolute; inset: 46px 0 61px; display: grid; grid-template-columns: 64px 300px minmax(0, 1fr); }
+.tool-rail { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 7px; border-right: 1px solid #dce3ea; background: var(--rail); color: #5f6b7b; }
+.rail-icon { width: 42px; height: 45px; display: grid; place-items: center; border-radius: 9px; }
+.rail-icon.current { color: #273c58; background: #dce6f2; }
+.rail-icon b { display: block; font-size: 22px; line-height: 1; font-weight: 500; }
+.rail-line { width: 27px; height: 1px; background: #d3dce5; }
+.rail-spacer, .composer-spacer { flex: 1; }
+.avatar { width: 27px; height: 27px; border-radius: 50%; background: radial-gradient(circle at 50% 34%, #d8e5f2 0 17%, transparent 18%), radial-gradient(ellipse at 50% 95%, #d8e5f2 0 39%, transparent 40%), #54739b; }
+
+.projects { position: relative; min-width: 0; overflow: hidden; padding: 0 12px 0 10px; background: var(--sidebar); }
+.mode-row { display: flex; align-items: center; gap: 9px; height: 57px; padding: 0 9px; }
+.mode-row strong { font-size: 26px; font-weight: 680; }
+.mode-row .bell { margin-left: auto; margin-right: 14px; }
+.mode-row .search { margin-right: 4px; }
+.mode-row .down { color: #626c79; }
+.down { display: inline-block; width: 8px; height: 8px; transform: translateY(-2px) rotate(45deg); border: solid currentColor; border-width: 0 1.5px 1.5px 0; }
+.quick { display: flex; align-items: center; gap: 11px; height: 38px; padding: 0 11px; color: #353f4d; }
+.project-list { position: relative; margin-top: 9px; padding-top: 5px; border-top: 1px solid #dce3ea; }
+.project { display: flex; align-items: center; gap: 10px; height: 39px; padding: 0 11px; border-radius: 8px; color: #3c4653; white-space: nowrap; }
+.project.selected { background: #e5ebf3; color: #27384d; font-weight: 600; }
+.project.child { padding-left: 39px; }
+.project.muted { color: #727d8a; }
+.project.following { margin-top: 13px; }
+.project.new-thread { height: 0; overflow: hidden; opacity: 0; color: #243b5a; background: #dbe7f5; margin-top: 0; }
+.scroll-thumb { position: absolute; width: 6px; height: 94px; border-radius: 6px; background: #d7dfe8; top: 195px; right: -9px; }
+
+.main-pane { position: relative; overflow: hidden; border: 1px solid #e1e7ee; border-radius: 14px 0 0 14px; background: var(--canvas); }
+.thread-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 16px 0 25px; }
+.thread-label { display: flex; gap: 11px; align-items: center; opacity: 0; font-size: 18px; font-weight: 640; }
+.thread-icons { display: flex; align-items: center; gap: 9px; }
+.thread-icons span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; }
+#output-button { opacity: 0; }
+.landing { display: grid; justify-items: center; gap: 35px; position: absolute; inset: 34% 0 auto; }
+.landing h1 { margin: 0; font-size: 34px; font-weight: 480; letter-spacing: -0.3px; }
+.landing h1 span { border-bottom: 1px dotted #8493a6; }
+.agent-mark { position: relative; display: flex; align-items: center; justify-content: center; gap: 5px; width: 55px; height: 52px; color: #8d9db2; border: 2.5px solid #b4c0ce; border-radius: 17px 20px 18px 16px; transform: rotate(-9deg); }
+.agent-mark i { width: 12px; height: 12px; border: solid currentColor; border-width: 2.5px 2.5px 0 0; transform: rotate(52deg); }
+.agent-mark b { width: 12px; height: 2.5px; margin-top: 13px; background: currentColor; border-radius: 3px; }
+.composer-area { position: absolute; z-index: 2; bottom: 18px; left: calc(50% - 460px); width: 920px; }
+.composer { height: 124px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 15px 11px; border: 1px solid #d9e1eb; border-radius: 20px; background: #ffffff; box-shadow: 0 3px 9px #34496709, 0 10px 35px #455e7b0f; }
+.environment { display: flex; align-items: center; gap: 9px; margin-inline: 18px; min-height: 51px; padding: 0 18px; border-radius: 14px 14px 0 0; background: #eaf0f6; font-size: 16px; }
+.environment .folder { margin-left: 23px; }
+.input { display: flex; position: relative; align-items: center; height: 34px; padding-left: 2px; color: #202a38; font-size: 20px; }
+#hint { position: absolute; left: 2px; color: #8893a2; }
+#phonetic { color: #445b77; text-decoration: underline; text-underline-offset: 4px; }
+.input-caret { display: block; flex: none; height: 24px; width: 1.5px; margin-left: 1.5px; background: #35465a; opacity: 0; }
+.candidates { position: absolute; z-index: 5; top: 35px; left: 1px; height: 34px; display: flex; gap: 14px; align-items: center; padding: 2px 8px; border: 1px solid #c5d2e0; border-radius: 6px; background: #f8fbfe; box-shadow: 0 4px 13px #192e4929; font-size: 17px; opacity: 0; }
+.candidates b { padding: 3px 5px; color: #214d86; background: #e4eefc; border-radius: 3px; font-weight: 600; }
+.candidates span { color: #566273; }
+.composer-tools { display: flex; align-items: center; gap: 14px; color: #697584; font-size: 16px; }
+.composer-tools .model { color: #293747; }
+.model span { color: #6d7784; }
+.submit { width: 36px; height: 36px; position: relative; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #f8fbff; }
+.submit .glyph { position: absolute; }
+#send, #stop { opacity: 0; }
+
+.thread { position: absolute; inset: 128px auto auto calc(50% - 460px); width: 920px; opacity: 0; }
+.user-message { width: fit-content; margin-left: auto; padding: 13px 20px; border-radius: 17px 17px 5px 17px; color: #203750; background: #e0edfb; font-size: 20px; }
+.activity { height: 28px; margin-top: 43px; display: flex; align-items: center; gap: 10px; color: var(--quiet); opacity: 0; }
+.answer { margin-top: 24px; line-height: 1.55; font-size: 20px; opacity: 0; transform: translateY(5px); }
+.answer p { margin: 0 0 14px; }
+.file-chip { width: fit-content; display: flex; align-items: center; gap: 9px; padding: 7px 11px; border: 1px solid #d4deea; border-radius: 7px; color: #284b76; background: #f1f6fb; font-size: 17px; }
+.output-panel { position: absolute; z-index: 3; width: 357px; top: 62px; right: 16px; padding: 12px 19px 15px; border: 1px solid #dce4ed; border-radius: 16px; background: #f9fbfd; box-shadow: 0 7px 25px #32445c12; opacity: 0; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; min-height: 43px; color: #5e6979; font-size: 16px; }
+.panel-heading.sources { border-top: 1px solid #e2e8ef; margin-top: 6px; }
+.panel-entry { display: flex; align-items: center; gap: 11px; min-height: 34px; color: #293b52; font-size: 17px; }
+
+.taskbar-light { position: absolute; inset: auto 0 0; height: 61px; display: flex; justify-content: center; align-items: center; border-top: 1px solid #d0d8e2; background: #e5ebf0; }
+.task-center { display: flex; align-items: center; gap: 18px; }
+.windows-mark { display: block; width: 27px; height: 27px; background: linear-gradient(90deg, #4298d7 0 47%, transparent 47% 53%, #4298d7 53%), linear-gradient(0deg, transparent 47%, #e5ebf0 47% 53%, transparent 53%); -webkit-mask: linear-gradient(0deg, #fff 0 47%, transparent 47% 53%, #fff 53%); }
+.os-search { width: 218px; height: 38px; padding-inline: 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #ccd7e2; border-radius: 20px; background: #f4f7fa; color: #4e5969; font-size: 17px; }
+.app-tile { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 7px; font: 700 15px Consolas, monospace; }
+.app-tile.browser { border-radius: 50%; background: conic-gradient(from 220deg, #1598bc, #3ca8d1, #426fbf, #6de0c6, #1598bc); }
+.app-tile.explorer { height: 23px; background: #ffd05b; border-top: 5px solid #eab138; }
+.app-tile.running { position: relative; color: #33577f; background: #f5f8fc; border: 1px solid #ccdae8; }
+.app-tile.running::after { content: ""; position: absolute; bottom: -8px; width: 14px; height: 3px; background: #4776aa; border-radius: 2px; }
+.app-tile.terminal { color: #e9f1fa; background: #344458; border-top: 3px solid var(--ink); opacity: 0; }
+.os-tray { position: absolute; right: 22px; display: flex; align-items: center; gap: 19px; color: #384656; font-size: 16px; }
+
+.glyph { position: relative; display: inline-block; flex: none; width: 17px; height: 16px; color: inherit; font-style: normal; }
+.rail-icon .glyph { transform: scale(1.16); }
+.glyph.split, .glyph.media, .glyph.calendar, .glyph.folder, .glyph.compose, .glyph.document, .glyph.laptop { border: 1.5px solid currentColor; border-radius: 3px; }
+.glyph.split::after { position: absolute; content: ""; top: 0; bottom: 0; left: 5px; border-left: 1.5px solid currentColor; }
+.glyph.home { height: 17px; background: currentColor; clip-path: polygon(50% 0, 98% 39%, 98% 100%, 63% 100%, 63% 67%, 38% 67%, 38% 100%, 3% 100%, 3% 39%); }
+.glyph.media::before { content: ""; position: absolute; left: 3px; right: 2px; bottom: 3px; height: 6px; background: currentColor; clip-path: polygon(0 100%, 44% 0, 71% 59%, 100% 30%, 100% 100%); }
+.glyph.calendar::before, .glyph.calendar::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 1.5px; background: currentColor; }
+.glyph.calendar::after { top: 8px; left: 5px; right: 4px; }
+.glyph.books { background: repeating-linear-gradient(90deg, transparent 0 2px, currentColor 2px 3.5px, transparent 3.5px 5px); border-block: 1.5px solid currentColor; border-radius: 2px; }
+.glyph.orbit { border: 1.5px solid currentColor; border-radius: 50%; }
+.glyph.orbit::before { content: ""; position: absolute; transform: rotate(-43deg); inset: 3px -2px; border: 1.5px solid currentColor; border-radius: 50%; }
+.glyph.branch::before, .glyph.branch::after { content: ""; position: absolute; top: 1px; bottom: 1px; width: 6px; left: 0; border: 1.5px solid currentColor; border-radius: 5px; }
+.glyph.branch::after { left: 9px; top: 5px; }
+.glyph.tiles { background: radial-gradient(circle, currentColor 48%, transparent 52%) 0 0 / 8px 8px; }
+.glyph.folder { height: 12px; display: flex; align-items: center; gap: 12px; padding-inline: 11px; border-radius: 2px; font-family: var(--mono); font-size: 22px; }
+.glyph.folder::before { content: ""; position: absolute; left: 1px; top: -4px; width: 6px; height: 3px; border: solid currentColor; border-width: 1.5px 1.5px 0; border-radius: 1px 2px 0 0; }
+.glyph.download { border: 1.5px solid currentColor; border-radius: 50%; }
+.glyph.download::after { content: "↓"; position: absolute; left: 2px; top: -4px; font-size: 17px; }
+.glyph.bell { width: 14px; height: 13px; border: 1.5px solid currentColor; border-radius: 8px 8px 3px 3px; }
+.glyph.bell::after { content: ""; position: absolute; bottom: -4px; left: 4px; width: 4px; height: 2px; background: currentColor; border-radius: 3px; }
+.glyph.search::before { content: ""; position: absolute; inset: 0 3px 3px 0; border: 1.5px solid currentColor; border-radius: 50%; }
+.glyph.search::after { content: ""; position: absolute; top: 11px; left: 11px; width: 6px; height: 1.5px; background: currentColor; transform: rotate(45deg); transform-origin: 1px 1px; }
+.glyph.compose { border-top-color: transparent; }
+.glyph.compose::after { content: ""; position: absolute; top: 3px; left: 3px; width: 11px; height: 2px; background: currentColor; transform: rotate(-45deg); }
+.glyph.details::before { content: ""; position: absolute; width: 3px; height: 3px; border: 1px solid currentColor; border-radius: 50%; top: 2px; left: 0; box-shadow: 0 7px 0 -0.1px currentColor; }
+.glyph.details::after { content: ""; position: absolute; width: 9px; height: 1.4px; background: currentColor; top: 3.5px; right: 0; box-shadow: 0 7px 0 currentColor; }
+.glyph.laptop { height: 11px; border-radius: 2px; }
+.glyph.laptop::after { content: ""; position: absolute; width: 20px; height: 1.5px; bottom: -4px; left: -3px; background: currentColor; }
+.glyph.plus::before, .glyph.plus::after { content: ""; position: absolute; top: 7px; left: 2px; width: 13px; height: 1.6px; background: currentColor; border-radius: 2px; }
+.glyph.plus::after { transform: rotate(90deg); }
+.glyph.mic { width: 10px; height: 15px; border: 1.5px solid currentColor; border-radius: 6px; }
+.glyph.mic::after { content: ""; position: absolute; left: 3px; bottom: -4px; width: 2px; height: 4px; background: currentColor; }
+.glyph.waveform { background: currentColor; clip-path: polygon(0 33%, 13% 33%, 13% 66%, 0 66%, 0 33%, 28% 16%, 40% 16%, 40% 82%, 28% 82%, 28% 16%, 54% 0, 67% 0, 67% 100%, 54% 100%, 54% 0, 82% 28%, 95% 28%, 95% 73%, 82% 73%, 82% 28%); }
+.glyph.send::before, .glyph.send::after { content: ""; position: absolute; left: 7.5px; top: 1px; width: 1.7px; height: 13px; background: currentColor; }
+.glyph.send::after { width: 7px; height: 7px; left: 4px; top: 1px; transform: rotate(45deg); background: transparent; border: solid currentColor; border-width: 1.7px 0 0 1.7px; }
+.glyph.stop { background: currentColor; width: 12px; height: 12px; border-radius: 2px; }
+.glyph.document { width: 13px; }
+.glyph.document::after { content: ""; position: absolute; width: 6px; height: 1.3px; background: currentColor; left: 2.5px; top: 5px; box-shadow: 0 3px 0 currentColor; }
+.glyph.wifi { border: solid currentColor; border-width: 2px 0 0; border-radius: 50%; height: 11px; }
+.glyph.wifi::after { content: ""; position: absolute; top: 3px; left: 4px; width: 8px; height: 5px; border-top: 1.7px solid currentColor; border-radius: 50%; }
+
+#pointer { width: 25px; height: 32px; filter: drop-shadow(1px 1.5px 0 #24354c43); }
+#pointer::before { background: #192535; }
+#pointer i { inset: 3px 3px 3px 2.5px; background: #f8fbff; }

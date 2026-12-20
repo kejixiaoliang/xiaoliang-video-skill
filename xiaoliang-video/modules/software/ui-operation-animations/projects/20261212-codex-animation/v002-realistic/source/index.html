@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex 桌面端 · 写实搜索演示</title>
+  <link rel="stylesheet" href="../../../../runtime/desktop.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../../runtime/vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="codex-search-realistic" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="desktop" aria-hidden="true"><i></i><i></i></div>
+    <div id="desktop-app" class="desktop-app"><div class="app-mark" aria-hidden="true"></div><span>ChatGPT</span></div>
+    <div class="taskbar" aria-hidden="true">
+      <div class="task-items"><i class="start"></i><i class="icon search"></i><i class="folder-icon"></i><i id="task-app" class="app-mark"></i></div>
+      <div class="tray"><i class="tray-caret"></i><i class="network"></i><span>10:42</span></div>
+    </div>
+
+    <section id="desktop-window" class="desktop-window" aria-label="Codex 写实操作演示">
+      <header class="native-bar">
+        <div class="native-menu"><i class="app-mark" aria-hidden="true"></i><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+        <div class="native-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+      </header>
+      <div class="workbench">
+        <aside class="rail">
+          <div class="rail-toolbar"><span class="mode"><i class="mode-icon" aria-hidden="true">›_</i>Codex<i class="down"></i></span><span id="open-search" class="toolbar-button" aria-label="Search"><i class="icon search"></i></span><span class="toolbar-button" aria-hidden="true"><i class="bell"></i></span></div>
+          <div class="new-chat"><i class="icon plus" aria-hidden="true"></i>New chat</div>
+          <div class="rail-label">Recents</div>
+          <div class="rail-row" id="old-thread"><span>剪辑项目交接检查</span><time>2h</time></div>
+          <div class="rail-row" id="new-thread"><span>VS Code Terminal 演示</span><time>1d</time></div>
+          <div class="rail-row"><span>录屏分镜清单</span><time>2d</time></div>
+          <div class="rail-row"><span>整理项目文件</span><time>3d</time></div>
+          <div class="rail-bottom"><i class="profile" aria-hidden="true"></i><span>Personal</span><i class="down"></i></div>
+        </aside>
+        <div class="thread">
+          <div class="thread-head"><strong id="thread-title">剪辑项目交接检查</strong><span class="thread-tools" aria-hidden="true"><i class="split"></i><i class="ellipsis">···</i></span></div>
+          <div id="old-content" class="transcript">
+            <div class="user-message">帮我确认剪辑项目的交接文件都齐了。</div>
+            <div class="assistant-message"><p>已经核对项目目录。脚本、样片和可编辑工程文件都在，交接前再播放一次导出的 MP4 即可。</p><div class="file-line"><i class="icon document" aria-hidden="true"></i><span>exports / review.mp4</span></div></div>
+          </div>
+          <div id="opened-content" class="transcript">
+            <div class="user-message">在 VS Code 里怎么打开终端？</div>
+            <div class="assistant-message"><p>在菜单栏选择「终端 → 新建终端」。底部面板打开后，输入 <code>Get-Location</code> 并按回车，就能看到当前目录。</p></div>
+          </div>
+          <div class="composer"><span>Ask for follow-up changes</span><div class="composer-bottom"><i class="icon plus" aria-hidden="true"></i><span>Local</span><i class="send" aria-hidden="true">↑</i></div></div>
+        </div>
+      </div>
+
+      <div id="scrim" class="scrim" aria-hidden="true"></div>
+      <section id="search-panel" class="search-panel" aria-label="Global search">
+        <div class="search-box">
+          <i class="icon search" aria-hidden="true"></i>
+          <div class="input"><span id="placeholder">Search</span><span id="query"></span><i id="caret" class="caret"></i></div>
+          <i id="loading" class="loading" aria-hidden="true"></i><kbd>Esc</kbd>
+        </div>
+        <div class="matches">
+          <div id="recent-results" class="result-group">
+            <span class="result-label">Recent chats</span>
+            <div class="result"><i class="icon bubble" aria-hidden="true"></i><span>剪辑项目交接检查</span><time>2h</time></div>
+            <div class="result"><i class="icon bubble" aria-hidden="true"></i><span>录屏分镜清单</span><time>2d</time></div>
+            <div class="result"><i class="icon bubble" aria-hidden="true"></i><span>整理项目文件</span><time>3d</time></div>
+          </div>
+          <div id="filtered-results" class="result-group">
+            <span class="result-label">Chats</span>
+            <div id="match" class="result chat-match"><i class="icon bubble" aria-hidden="true"></i><span>VS Code <strong>Terminal</strong> 演示<small>在 VS Code 里怎么打开终端？</small></span><time>1d</time></div>
+            <div id="action-results"><span class="result-label">Actions</span><div class="result"><i class="external" aria-hidden="true">›_</i><span>Toggle terminal</span><time>Action</time></div></div>
+          </div>
+        </div>
+        <footer class="filters"><span id="all-tab" class="filter">All</span><span class="filter">Actions</span><span id="chats-tab" class="filter">Chats</span><span class="filter">Spaces</span><span class="filter">Users</span></footer>
+      </section>
+    </section>
+    <div id="pointer" class="pointer" aria-hidden="true" data-layout-ignore><i></i></div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="10" data-track-index="1"></audio>
+  </main>
+
+  <script id="click-timing" type="application/json">{"launchFirst":1.03,"launchSecond":1.22,"openSearch":2.78,"chatsFilter":5.87,"openResult":7.23}</script>
+  <script>
+    const scene = document.querySelector('#scene');
+    const pointer = document.querySelector('#pointer');
+    const clickTiming = JSON.parse(document.querySelector('#click-timing').textContent);
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { 'codex-search-realistic': timeline };
+
+    function pointAt(selector, horizontal = 0.5, vertical = 0.5) {
+      const box = document.querySelector(selector).getBoundingClientRect();
+      const frame = scene.getBoundingClientRect();
+      return { x: box.left - frame.left + box.width * horizontal, y: box.top - frame.top + box.height * vertical };
+    }
+    const shortcut = pointAt('#desktop-app .app-mark');
+    const search = pointAt('#open-search');
+    const filter = pointAt('#chats-tab');
+    const match = pointAt('#match', 0.65);
+
+    function press(target, tint, at, restored) {
+      timeline.set(target, { backgroundColor: tint }, at);
+      timeline.set(target, { backgroundColor: restored }, at + 0.095);
+    }
+
+    timeline.set(pointer, { x: 385, y: 293 }, 0);
+    timeline.to(pointer, { x: 118, y: 123, duration: 0.56, ease: 'power2.inOut' }, 0.23);
+    timeline.to(pointer, { ...shortcut, duration: 0.21, ease: 'power3.out' }, 0.79);
+    timeline.to('#desktop-app', { backgroundColor: '#83b2e623', duration: 0.10 }, 0.90);
+    press('#desktop-app', '#83b2e64a', clickTiming.launchFirst, '#83b2e62f');
+    press('#desktop-app', '#83b2e651', clickTiming.launchSecond, '#83b2e62f');
+    timeline.fromTo('#desktop-window', { opacity: 0, y: 12, scale: 0.986 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: 'power2.out' }, 1.32);
+    timeline.to('#task-app', { opacity: 1, duration: 0.14 }, 1.43);
+    timeline.to('#desktop-app', { backgroundColor: 'transparent', duration: 0.12 }, 1.61);
+
+    timeline.to(pointer, { x: search.x - 26, y: search.y + 16, duration: 0.63, ease: 'power2.inOut' }, 1.89);
+    timeline.to(pointer, { ...search, duration: 0.12, ease: 'sine.out' }, 2.52);
+    timeline.to('#open-search', { backgroundColor: '#313b4b', duration: 0.08 }, 2.59);
+    press('#open-search', '#414e65', clickTiming.openSearch, '#313b4b');
+    timeline.to('#scrim', { opacity: 1, duration: 0.14 }, 2.82);
+    timeline.fromTo('#search-panel', { opacity: 0, y: -5, scale: 0.992 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: 'power2.out' }, 2.84);
+    timeline.to(pointer, { x: 1437, y: 330, duration: 0.62, ease: 'power2.inOut' }, 3.06);
+    timeline.to('#open-search', { backgroundColor: 'transparent', duration: 0.10 }, 3.16);
+
+    const query = 'terminal';
+    const keys = [3.64, 3.78, 3.91, 4.08, 4.18, 4.29, 4.41, 4.53];
+    timeline.set('#placeholder', { opacity: 0 }, keys[0]);
+    timeline.to('#recent-results', { opacity: 0, duration: 0.13 }, keys[0] + 0.02);
+    keys.forEach((time, index) => timeline.set('#query', { textContent: query.slice(0, index + 1) }, time));
+    timeline.to('#loading', { opacity: 1, duration: 0.09 }, 4.38);
+    timeline.to('#loading', { rotation: 250, duration: 0.43, ease: 'none' }, 4.38);
+    timeline.to('#loading', { opacity: 0, duration: 0.09 }, 4.76);
+    timeline.to('#filtered-results', { opacity: 1, duration: 0.12 }, 4.81);
+
+    timeline.to(pointer, { ...filter, duration: 0.64, ease: 'power2.inOut' }, 5.02);
+    timeline.to('#chats-tab', { backgroundColor: '#2b3546', duration: 0.10 }, 5.62);
+    press('#chats-tab', '#465b76', clickTiming.chatsFilter, '#314763');
+    timeline.to('#all-tab', { backgroundColor: 'transparent', duration: 0.12 }, clickTiming.chatsFilter);
+    timeline.to('#action-results', { opacity: 0, duration: 0.12 }, clickTiming.chatsFilter + 0.07);
+    timeline.to('#chats-tab', { color: '#e3eeff', duration: 0.11 }, clickTiming.chatsFilter);
+
+    timeline.to(pointer, { ...match, duration: 0.53, ease: 'power2.inOut' }, 6.38);
+    timeline.to('#match', { backgroundColor: '#293a50', duration: 0.13 }, 6.85);
+    press('#match', '#3a526f', clickTiming.openResult, '#293a50');
+    timeline.to('#search-panel', { opacity: 0, duration: 0.12 }, 7.28);
+    timeline.to('#scrim', { opacity: 0, duration: 0.16 }, 7.28);
+    timeline.to('#old-content', { opacity: 0, duration: 0.1 }, 7.29);
+    timeline.to('#old-thread', { backgroundColor: 'transparent', duration: 0.13 }, 7.34);
+    timeline.to('#new-thread', { backgroundColor: '#29394d', duration: 0.13 }, 7.34);
+    timeline.set('#thread-title', { textContent: 'VS Code Terminal 演示' }, 7.39);
+    timeline.fromTo('#opened-content', { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.2 }, 7.43);
+    timeline.to(pointer, { x: 1417, y: 617, duration: 0.33, ease: 'power2.out' }, 7.72);
+    for (const at of [3.23, 5.15, 6.21]) {
+      timeline.set('#caret', { opacity: 0 }, at);
+      timeline.set('#caret', { opacity: 1 }, at + 0.24);
+    }
+
+    if (location.protocol === 'file:') {
+      document.body.classList.add('local-preview');
+      const sound = document.querySelector('#mouse-clicks');
+      const fit = () => scene.style.setProperty('--preview-scale', Math.min(innerWidth / 1920, innerHeight / 1080));
+      const sync = () => timeline.time(sound.currentTime);
+      const stop = () => gsap.ticker.remove(sync);
+      const playFrom = seconds => {
+        timeline.pause(seconds);
+        sound.currentTime = seconds;
+        sound.play().catch(() => timeline.play(seconds));
+      };
+      sound.addEventListener('playing', () => gsap.ticker.add(sync));
+      sound.addEventListener('pause', stop);
+      sound.addEventListener('ended', stop);
+      fit();
+      addEventListener('resize', fit);
+      scene.addEventListener('click', () => playFrom(0));
+      addEventListener('keydown', event => {
+        if (event.code !== 'Space') return;
+        event.preventDefault();
+        if (!sound.paused) sound.pause();
+        else if (timeline.progress() === 1) playFrom(0);
+        else if (timeline.paused()) playFrom(timeline.time());
+        else timeline.pause();
+      });
+      timeline.play(0);
+    }
+  </script>
+</body>
+</html>

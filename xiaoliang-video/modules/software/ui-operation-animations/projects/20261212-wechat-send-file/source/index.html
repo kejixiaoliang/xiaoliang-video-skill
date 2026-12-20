@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>微信操作动画 · 发送视频文件</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="wechat-file" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+    <section class="app-window wechat-window" aria-label="微信原创演示界面">
+      <header class="titlebar">
+        <div class="title-identity"><span class="app-mark chat-mark" aria-hidden="true"><i></i></span><strong>微信</strong></div>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </header>
+      <div class="chat-layout">
+        <aside class="chat-sidebar">
+          <div class="chat-sidebar-heading">最近聊天</div>
+          <div class="chat-contact selected"><i class="avatar lavender">周</i><div><strong>小周</strong><span id="chat-preview">方便发一下剪映演示吗？</span></div></div>
+          <div class="chat-contact"><i class="avatar yellow">林</i><div><strong>小林</strong><span>文件已收到</span></div></div>
+          <div class="chat-contact"><i class="avatar sky">群</i><div><strong>教程讨论</strong><span>下次讲表格吧</span></div></div>
+        </aside>
+        <div class="chat-view">
+          <div class="chat-top"><strong>小周</strong><span aria-hidden="true">⋯</span></div>
+          <div class="chat-messages">
+            <div class="message received"><i class="avatar lavender">周</i><span>方便发一下剪映演示吗？</span></div>
+            <div class="message sent"><span>可以，我发你一份。</span><i class="avatar mint">我</i></div>
+            <div class="message sent file-message" id="sent-file"><div class="attached-file"><i class="document-icon video" aria-hidden="true"></i><div><strong>剪映时间线演示.mp4</strong><span>562 KB</span></div></div><i class="avatar mint">我</i></div>
+          </div>
+          <div class="chat-composer">
+            <div class="composer-toolbar"><div class="light-button" id="attach"><i class="folder-icon" aria-hidden="true"></i>文件</div></div>
+            <div id="chat-hint">输入消息…</div>
+            <div id="draft-file" class="attached-file"><i class="document-icon video" aria-hidden="true"></i><div><strong>剪映时间线演示.mp4</strong><span>562 KB</span></div></div>
+            <div class="primary-button" id="send">发送</div>
+          </div>
+        </div>
+      </div>
+      <div class="shot-scrim" id="scrim" aria-hidden="true"></div>
+      <div class="sheet-dialog file-dialog" id="file-dialog">
+        <header><strong>选择文件</strong><span aria-hidden="true">×</span></header>
+        <div class="dialog-path"><i class="folder-icon" aria-hidden="true"></i>此电脑 <span>›</span> 教程素材</div>
+        <div class="picker-rows">
+          <div class="picker-row"><i class="document-icon video" aria-hidden="true"></i><span>Codex 搜索演示.mp4</span><span>893 KB</span></div>
+          <div class="picker-row" id="chosen-video"><i class="document-icon video" aria-hidden="true"></i><span>剪映时间线演示.mp4</span><span>562 KB</span></div>
+          <div class="picker-row"><i class="document-icon video" aria-hidden="true"></i><span>VS Code 终端动画.mp4</span><span>629 KB</span></div>
+        </div>
+        <footer><span class="light-button">取消</span><span class="primary-button" id="open-file">打开</span></footer>
+      </div>
+    </section>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="9" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"attach":1.20,"selectVideo":3.52,"confirm":4.77,"send":6.65}</script>
+  <script>
+    const { timeline, cursor, point, move, click, show, hide, finish } = createDemo();
+    const attach = point('#attach');
+    const video = point('#chosen-video', 332, 30);
+    const open = point('#open-file');
+    const send = point('#send');
+    timeline.set(cursor, { x: 1115, y: 566 }, 0);
+    move({ x: 771, y: 740 }, 0.27, 0.45);
+    move(attach, 0.72, 0.31, 'power3.out');
+    timeline.to('#attach', { backgroundColor: '#E4EDFF', duration: 0.12 }, 0.98);
+    click('attach', attach);
+    show('#scrim', 1.24, 0.19);
+    timeline.fromTo('#file-dialog', { opacity: 0, y: 11, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.27, ease: 'power2.out' }, 1.26);
+    timeline.to('#attach', { backgroundColor: '#FFFBF0', duration: 0.16 }, 1.58);
+    move({ x: 804, y: 611 }, 2.37, 0.44);
+    move(video, 2.81, 0.53);
+    timeline.to('#chosen-video', { backgroundColor: '#E4EDFF', duration: 0.14 }, 3.20);
+    click('selectVideo', video);
+    timeline.to('#chosen-video', { backgroundColor: '#AEDFFF', duration: 0.13 }, 3.53);
+    move(open, 3.99, 0.58);
+    click('confirm', open);
+    hide('#file-dialog', 4.80, 0.14);
+    hide('#scrim', 4.82, 0.17);
+    hide('#chat-hint', 4.85, 0.09);
+    timeline.fromTo('#draft-file', { opacity: 0, y: 9 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 4.91);
+    timeline.to('#send', { backgroundColor: '#2762D5', duration: 0.16 }, 4.93);
+    move({ x: send.x - 122, y: send.y - 36 }, 5.56, 0.58);
+    move(send, 6.14, 0.34, 'power3.out');
+    click('send', send);
+    hide('#draft-file', 6.67, 0.13);
+    show('#chat-hint', 6.76, 0.15);
+    timeline.to('#send', { backgroundColor: '#64748B', duration: 0.14 }, 6.69);
+    timeline.set('#chat-preview', { textContent: '[文件] 剪映时间线演示.mp4' }, 6.78);
+    timeline.fromTo('#sent-file', { opacity: 0, y: 13 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 6.78);
+    move({ x: 1510, y: 747 }, 7.19, 0.44, 'power2.out');
+    finish();
+  </script>
+</body>
+</html>

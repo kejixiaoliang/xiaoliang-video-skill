@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex · 桌面文件归类</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="../../../runtime/workflow.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+  <script src="../../../runtime/workflow.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="desktop-sort" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+    <div id="desktops"></div>
+    <div id="folders"></div>
+    <section id="assistant" class="panel off">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">›_</span><strong>Codex</strong><span class="title-divider"></span><span>桌面</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="content">
+        <div class="subtle">当前目录　/　桌面</div>
+        <div class="welcome"><h1>整理工作区</h1><span class="subtle">24 个文件</span></div>
+        <div class="prompt-box" id="input"><div><span id="typed"></span><i class="pen"></i></div><span class="send-btn" id="send">↑</span></div>
+        <div id="request" class="chat-bubble off">帮我把桌面文件按照类型分类整理。</div>
+        <div id="task" class="off">
+          <b id="status">正在读取桌面…</b>
+          <div class="progress"><i></i></div>
+          <div id="log"></div>
+        </div>
+      </div>
+    </section>
+    <div class="dock"><div class="dock-home"><i></i><i></i><i></i><i></i></div><div class="dock-folder"></div><div class="app-mark" id="codex">›_</div></div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="12" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"launch":1.02,"focus":2.17,"send":5.33}</script>
+  <script>
+    const { timeline: tl, cursor, point, move, show, hide, tap, appear, write, finish } = startWorkflow();
+    const groups = [
+      ['图片','photo',['日落.jpg','山谷.png','窗外.jpg','合照.jpg','封面.png','花海.jpg','海岸.png','天空.jpg']],
+      ['文档','doc',['计划.docx','预算.xlsx','资料.pdf','采访稿.txt','分镜.docx','台本.pdf','书单.xlsx','总结.docx']],
+      ['视频','film',['开场.mp4','航拍.mov','口播.mp4','转场.mov','街景.mp4','特写.mov','预告.mp4','片尾.mov']]
+    ];
+    const files = document.querySelector('#desktops');
+    const colors = ['#ffb79f','#b4dcfa','#e6cbff','#ffdf83'];
+    for (let n = 0; n < 24; n++) {
+      const group = (n + Math.floor(n / 6)) % 3;
+      const [, style, names] = groups[group];
+      const name = names[Math.floor(n / 3)];
+      const icon = document.createElement('div');
+      icon.className = 'desk-file ' + style;
+      icon.dataset.group = group;
+      icon.style.setProperty('--tint',colors[n % 4]);
+      icon.innerHTML = '<div class="picture"><i></i></div><b>' + name + '</b>';
+      files.append(icon);
+    }
+    groups.forEach(([name, style], index) => {
+      document.querySelector('#folders').insertAdjacentHTML('beforeend',
+        '<div class="folder-stack off '+style+'" id="group'+index+'"><div class="folder-body"><i></i></div><b>'+name+'</b><span>8 个文件</span></div>');
+      document.querySelector('#log').insertAdjacentHTML('beforeend',
+        '<div class="record off" id="row'+index+'"><i class="folder-icon"></i>'+name+'<span>8 个文件</span></div>');
+    });
+    const flights = Array.from(files.children, file => {
+      const group = Number(file.dataset.group);
+      const start = point('.desk-file:nth-child(' + (Array.from(files.children).indexOf(file) + 1) + ')');
+      const goal = point('#group' + group, 125, 70);
+      return { file, group, x: goal.x - start.x, y: goal.y - start.y };
+    });
+    tap('launch','#codex');
+    appear('#assistant',1.12);
+    tap('focus','#input',0.64,150,42);
+    tl.to('#input',{borderColor:'#2762D5',duration:0.14},2.19);
+    show('.pen',2.21);
+    write('#typed','帮我把桌面文件按照类型分类整理。',2.51,2.04);
+    move({x:1550,y:842},3.1,0.53);
+    tap('send','#send',0.49);
+    hide(['.welcome','#input'],5.39);
+    appear('#request',5.53);
+    show('#task',5.85);
+    move({x:1784,y:847},5.57,0.46);
+    hide('.desk-file b',6.25,0.35);
+    tl.to('.desk-file',{scale:0.79,y:94,duration:0.47,ease:'power2.inOut'},6.2);
+    const counts = [0,0,0];
+    groups.forEach(([name], group) => {
+      const at = 6.77 + group * 1.13;
+      appear('#group'+group,6.55 + group * 0.08);
+      tl.set('#status',{textContent:'正在归类' + name + '…'},at);
+      for (const flight of flights.filter(item => item.group === group)) {
+        const offset = counts[group]++ * 0.067;
+        const flyAt = at + offset;
+        tl.to(flight.file,{x:flight.x, y:flight.y, scale:0.29, rotation:group % 2 ? -9 : 9, duration:0.61, ease:'power2.inOut'},flyAt);
+        hide(flight.file,flyAt+0.49,0.13);
+      }
+      tl.to('.progress i',{scaleX:(group+1)/3,duration:1.02,ease:'sine.inOut'},at);
+      tl.to('#group'+group+' .folder-body',{scale:1.09,repeat:1,yoyo:true,duration:0.14},at+0.91);
+      show(['#row'+group,'#group'+group+' span'],at+1.02);
+    });
+    tl.set('#status',{textContent:'已整理 24 个文件', color:'#13664c'},10.26);
+    finish();
+  </script>
+</body>
+</html>

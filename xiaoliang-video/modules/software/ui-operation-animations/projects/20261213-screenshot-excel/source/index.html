@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>框选截图，转成 Excel</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="../../../runtime/workflow.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+  <script src="../../../runtime/workflow.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="screenshot-excel" data-start="0" data-duration="14" data-width="1920" data-height="1080">
+    <section class="panel left">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">▧</span><strong>图片查看器</strong><span class="title-divider"></span><span>采购单.png</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="tools"><span>100%</span><div class="light-button" id="snip">✂　截图</div></div>
+      <div id="receipt"><h2>十二月采购单</h2><div id="original"></div><div class="sum">合计　¥ 486.00</div></div>
+    </section>
+    <section class="panel right">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">✦</span><strong>AI 助手</strong><span class="title-divider"></span><span>新对话</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="zone"><div class="big-plus">＋</div>拖入图片或文件</div>
+      <div class="prompt-box" id="input"><div><span id="query"></span><i class="pen"></i></div><span id="send" class="send-btn">↑</span></div>
+      <div class="chat-bubble off" id="bubble">帮我转换成 Excel</div>
+      <div class="answer off"><h3 id="answer-text">正在识别表格…</h3><div class="progress"><i></i></div>
+        <div id="output" class="sheet-file off"><span class="app-mark">X</span><b>采购单.xlsx</b><span id="save" class="primary-button">下载</span></div>
+      </div>
+      <div id="download" class="off"><span class="success">✓　下载完成</span><span class="light-button" id="open">打开文件</span></div>
+    </section>
+    <div class="off" id="clipbox"></div>
+    <div id="snapped" class="off"><div id="mini"></div><span>截图.png</span></div>
+    <section class="panel off" id="excel">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">X</span><strong>Excel</strong><span class="title-divider"></span><span>采购单.xlsx</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="fx"><b>A1</b><i>fx</i>品名</div>
+      <div id="sheet"></div>
+      <div class="foot">采购单</div>
+    </section>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="14" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"snip":1.02,"select":2.04,"drag":4.14,"focus":6.12,"send":8.49,"save":10.77,"open":11.86}</script>
+  <script>
+    const { timeline: tl, cursor, point, move, click, show, hide, tap, appear, write, finish } = startWorkflow();
+    const rows = [['品名','数量','单价（元）','金额（元）'],['笔记本',12,15,180],['文件夹',18,6,108],['白板笔',15,8,120],['便利贴',6,13,78]];
+    const markup = data => '<table>' + data.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</table>';
+    for (const id of ['original','mini']) document.getElementById(id).innerHTML = markup(rows);
+    const grid = [['','A','B','C','D'], ...rows.map((row,i) => [i + 1, ...row]), [6,'合计','','',486]];
+    document.querySelector('#sheet').innerHTML = markup(grid);
+    const bounds = document.querySelector('#original').getBoundingClientRect();
+    const from = point('#original',-9,-9);
+    const to = point('#original',bounds.width+9,bounds.height+9);
+    const drag = point('#original',326,152);
+    const zone = point('.zone');
+    const drop = {x:zone.x, y:zone.y};
+    tl.set('#clipbox',{x:from.x,y:from.y,width:0,height:0});
+    tl.set('#snapped',{x:drag.x-150,y:drag.y-82});
+    tap('snip','#snip',0.65);
+    tl.to('#snip',{backgroundColor:'#AEDFFF',duration:0.1},1.04);
+    move(from,1.23,0.65);
+    click('select',from);
+    show('#clipbox',2.07,0.04);
+    move(to,2.11,1.04);
+    tl.to('#clipbox',{width:to.x-from.x,height:to.y-from.y,duration:1.04,ease:'power2.inOut'},2.11);
+    tl.to('#snip',{backgroundColor:'#FFFBF0',duration:0.13},3.27);
+    move(drag,3.4,0.58);
+    click('drag',drag);
+    show('#snapped',4.21);
+    hide('#clipbox',4.28);
+    move(drop,4.26,1.02);
+    tl.to('#snapped',{x:drop.x-150,y:drop.y-82,duration:1.02,ease:'power2.inOut'},4.26);
+    tl.to('.zone',{backgroundColor:'#dff4ff',borderColor:'#2762D5',duration:0.17},4.91);
+    hide('.zone',5.37);
+    tl.to('#snapped',{x:1442,y:245,duration:0.38,ease:'power3.out'},5.36);
+    tap('focus','#input',0.57,150,45);
+    show('.pen',6.17);
+    write('#query','帮我转换成 Excel',6.42,1.39);
+    tap('send','#send',0.47);
+    hide(['.pen','#query'],8.53);
+    appear('#bubble',8.55);
+    show('.answer',8.85);
+    tl.to('.progress i',{scaleX:1,duration:1.08,ease:'power2.inOut'},8.9);
+    tl.set('#answer-text',{textContent:'已识别 4 行采购记录'},10);
+    appear('#output',10.02);
+    tap('save','#save',0.48);
+    appear('#download',10.86);
+    tap('open','#open',0.45);
+    appear('#excel',11.96);
+    tl.fromTo('#sheet tr:not(:first-child)',{opacity:0,y:7},{opacity:1,y:0,duration:0.16,stagger:0.085},12.17);
+    move({x:1651,y:845},12.22,0.38);
+    finish();
+  </script>
+</body>
+</html>

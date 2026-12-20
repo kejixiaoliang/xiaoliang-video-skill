@@ -1,0 +1,47 @@
+# 跨会话维护与分享
+
+## 先定位再动手
+
+先按[目录与入库规则](library.md)判断状态。试样单独维护，正式模块只收确认版本。
+
+打开本目录上一级的 SKILL.md 和 catalog.json。一个小亮风格、一个总索引、每个模块一份动作清单。工作台只是浏览入口。项目内以 skills/xiaoliang-video 为维护源，.agents/skills/xiaoliang-video 为发现副本。独立分发时直接以解压后的 xiaoliang-video 为准。不要把新规则留在聊天记录、项目日志或工作台页面里。
+
+## 反馈如何归档
+
+1. 先对照本次口播、版本、时间点和实际画面。区分针对一条视频的改动与可反复使用的规则。记下触发条件、旧画面问题、修改动作、如何验收和例外。
+2. 单期取舍保留在当期项目。通用决策写进对应模块的 GUIDE.md。跨模块的协作方式写进 recipes/overview.md。已经有详规时更新原条目，其他位置链接过去。新审美偏好先标待确认，经创作者确认后再改唯一的风格规范和参数，保留历史版本。
+3. 试样通过检查且创作者明确确认该版本入库后，复制可分享源码、参数、预览和必要依赖到包内，使用新 ID 或新版本，原版留档。素材标明合成、实录或仅供参考。不要把客户原片、真实账号、个人头像、凭证、授权不明音乐和机器绝对路径放入分享包。
+4. 素材加入 modules/模块名/catalog.json。每条至少有唯一 id、title、summary、tags、usage、version、kind、preview、source。时长用 seconds，视觉素材加 poster，竖版用 vertical。软件操作另带 keyframes（time 和 path）。文件路径统一相对 Skill 根目录。kind 取 demo、motion、audio。只含规则的模块允许空数组。新增模块在总索引 modules 声明 id、name、icon、summary、guide 和 catalog。不要靠工作台硬编码模块名称。
+5. 用户要求更新某一模块时只加载相关指南和被引用的文件。无法直接复用的画面保留为参考，适配当前脚本、人物、画幅和授权后再用。仅有 Skill 时依然可以独立完成检索和制作，不要求安装工作台。
+
+## 技术约定
+
+## 用自己的镜头替换预览
+
+软件操作库在 modules/software/ui-operation-animations。复制到新的工作目录再做改版。运行 `node scripts/find-ui-shot.mjs --check` 核对操作索引。
+
+九个视觉模块共用 [绘制程序](../runtime/editorial.mjs) 和 [镜头配置](../runtime/shots.json)。从正式模块 catalog.json 或本地试样 index.json 找 ID 和 inputs，再按 ID 读取配置中的 defaults 和 assets。旧 motion-scene 和旧面板保留作版本回溯，不再列入工作台或用来生成新预览。工作台“素材来源”显示制作方式和包内路径。软件项目可从源文件定位同目录下的 exports 和 review。
+
+在浏览器模块中导入 drawMotion。传入已解码的图片、画布或已定位到目标时刻的视频帧，main、second、third 为主画面及后续输入，subject 为带原背景的人物帧，画布用圆形或圆角路径裁切。不要把路径字符串直接传给绘制函数。以预览所用的固定画幅布置画布，成片可提高等比例像素尺寸。示意人物、波形、虚构图表与合成界面只用于设计预览。使用实拍证据时逐一替换输入。
+
+```js
+// 在 Skill 根目录的网页模块中，frame 是当前时刻已解码的画面。
+import {drawMotion} from './runtime/editorial.mjs'
+canvas.width = 1920
+canvas.height = 1080
+drawMotion(canvas, 'screen-focus', '16:9', 2.2,
+  {duration: 5, focusX: 0.62, focusY: 0.42, zoom: 2.15, sub: 'Code'},
+  {main: frame})
+```
+
+含桌面的镜头设为 layout = desktop，横屏直接满幅绘制一次。竖屏的 camera 各项为 [秒点, 横向中心占源宽比例]，用同一个画面平移。步骤切换可逐步设置 centers，局部推近使用 focusX、focusY。不要在 drawMotion 外再包背景或套框。
+
+时间从镜头起点计算。duration 按比例伸缩五秒设计稿，分段要跟不同重音时修改对应 gate 和 pop 的时点，并重新对齐声音。实剪保留原声。步骤用三个短词。标签过长时先缩短文案。真实屏幕录制中鼠标已存在时不要开启 addCursor。
+
+在完整 Skill 根目录运行 `node scripts/render-editorial.mjs 新目录 ffmpeg --proof` 检查两种画幅的预览图。把 --proof 换成模板 ID 单独渲染，省略则生成全部模板预览和封面。人物预览取操作动画的连续五秒与操作音轨，其他静音。FFmpeg 不在 PATH 时把 ffmpeg 换成完整路径。需要 Node.js 22、Chrome 或 Edge、FFmpeg。导出目录使用新路径。浏览器驱动只加载可信的本地项目。
+
+声音使用 runtime/audio.mjs。调用 synth(秒数,事件列表) 获得 48 kHz 单声道 WAV。事件按 [秒点,类型,频率,增益] 排列，现成音色配置见 bank。要改键速就修改事件，保留台词音轨。素材可直接播放，生成工具按需运行。
+
+## 移交检查
+
+在 Skill 根目录运行 node scripts/check-catalog.mjs 和 node scripts/find-ui-shot.mjs --check。执行包维护者另在执行包根目录运行 npm run workbench:build 刷新双击版，运行 tools/sync-skill.ps1 -Update 后无参数重跑比对，再运行 npm test。用工作台查看改动涉及的模块、试听或播放，核对源码和说明。记录实际通过项、未验项和版本。使用 tools/package-skill.mjs 创建本地完整包和工作台套装，解压到独立目录复测，分享前再确认第三方使用范围。

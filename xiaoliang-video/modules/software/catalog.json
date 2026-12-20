@@ -1,0 +1,678 @@
+[
+  {
+    "id": "20261212-vscode-animation",
+    "title": "VS Code 新建终端",
+    "summary": "VS Code 启动 → 新建终端 → 输入命令 → 回显",
+    "kind": "demo",
+    "tags": [
+      "vscode",
+      "打开终端",
+      "新建终端",
+      "运行命令",
+      "输入命令",
+      "编辑器",
+      "集成终端"
+    ],
+    "seconds": 10,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/review/review-menu.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/exports/20261212-vscode-animation_review_16x9_v002.mp4",
+    "keyframes": [
+      {
+        "time": 0.81,
+        "path": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/review/review-desktop.png"
+      },
+      {
+        "time": 3.91,
+        "path": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/review/review-menu.png"
+      },
+      {
+        "time": 6.36,
+        "path": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/review/review-typing.png"
+      },
+      {
+        "time": 8.64,
+        "path": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/review/review-result.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v002"
+  },
+  {
+    "id": "20261212-codex-animation/v003-light",
+    "title": "Codex 输入和发送指令",
+    "summary": "Codex 浅色版聚焦 → 拼音候选 → 发送 → 展开产物",
+    "kind": "demo",
+    "tags": [
+      "codex",
+      "输入框",
+      "发指令",
+      "发送指令",
+      "输入指令",
+      "发送命令",
+      "提示词",
+      "拼音",
+      "中文输入",
+      "展开产物",
+      "产物面板",
+      "对话框"
+    ],
+    "seconds": 11,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/review/review-ime.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/exports/20261212-codex-animation_light_16x9_v003.mp4",
+    "keyframes": [
+      {
+        "time": 0.5,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/review/review-landing.png"
+      },
+      {
+        "time": 1.5,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/review/review-focus.png"
+      },
+      {
+        "time": 2.68,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/review/review-ime.png"
+      },
+      {
+        "time": 5.45,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/review/review-typed.png"
+      },
+      {
+        "time": 6.58,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/review/review-sent.png"
+      },
+      {
+        "time": 10.15,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v003-light/review/review-outputs.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v003"
+  },
+  {
+    "id": "20261212-codex-animation/v002-realistic",
+    "title": "Codex 筛选历史会话",
+    "summary": "Codex 写实版搜索 → 筛选会话 → 打开结果",
+    "kind": "demo",
+    "tags": [
+      "codex",
+      "搜索会话",
+      "搜索历史",
+      "历史对话",
+      "查找会话",
+      "聊天记录",
+      "写实",
+      "筛选会话"
+    ],
+    "seconds": 10,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-matches.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/exports/20261212-codex-animation_realistic_16x9_v002.mp4",
+    "keyframes": [
+      {
+        "time": 0.8,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-desktop.png"
+      },
+      {
+        "time": 2.32,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-workbench.png"
+      },
+      {
+        "time": 3.5,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-search.png"
+      },
+      {
+        "time": 4.3,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-typing.png"
+      },
+      {
+        "time": 5.3,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-matches.png"
+      },
+      {
+        "time": 6.52,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-chats.png"
+      },
+      {
+        "time": 8.64,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v002-realistic/review/review-opened.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v002"
+  },
+  {
+    "id": "20261212-codex-animation/v001-memphis",
+    "title": "Codex 搜索会话",
+    "summary": "Codex 孟菲斯版双击启动 → 搜索会话 → 打开会话",
+    "kind": "demo",
+    "tags": [
+      "codex",
+      "搜索会话",
+      "打开会话",
+      "双击启动",
+      "孟菲斯版"
+    ],
+    "seconds": 10,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/review/review-opened.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/exports/20261212-codex-animation_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.81,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/review/review-desktop.png"
+      },
+      {
+        "time": 3.64,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/review/review-search.png"
+      },
+      {
+        "time": 4.76,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/review/review-typing.png"
+      },
+      {
+        "time": 6.94,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/review/review-filtered.png"
+      },
+      {
+        "time": 8.78,
+        "path": "modules/software/ui-operation-animations/projects/20261212-codex-animation/v001-memphis/review/review-opened.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261212-jianying-animation",
+    "title": "剪映时间线修剪",
+    "summary": "剪映拖入素材 → 修剪片尾 → 移动播放头",
+    "kind": "demo",
+    "tags": [
+      "剪映",
+      "拖入素材",
+      "时间轴",
+      "修剪",
+      "裁剪",
+      "播放头",
+      "尾帧"
+    ],
+    "seconds": 10,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/review/review-dropped.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/exports/20261212-jianying-animation_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.77,
+        "path": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/review/review-start.png"
+      },
+      {
+        "time": 2.86,
+        "path": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/review/review-drag.png"
+      },
+      {
+        "time": 3.53,
+        "path": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/review/review-dropped.png"
+      },
+      {
+        "time": 6.09,
+        "path": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/review/review-trimmed.png"
+      },
+      {
+        "time": 8.89,
+        "path": "modules/software/ui-operation-animations/projects/20261212-jianying-animation/review/review-preview.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261212-browser-search",
+    "title": "浏览器地址栏搜索",
+    "summary": "浏览器地址栏输入 → 选择联想词 → 搜索结果",
+    "kind": "demo",
+    "tags": [
+      "浏览器",
+      "地址栏",
+      "搜索框",
+      "联想词",
+      "关键词",
+      "关键字",
+      "搜索结果"
+    ],
+    "seconds": 8,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-browser-search/review/review-suggestions.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-browser-search/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-browser-search/exports/20261212-browser-search_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.8,
+        "path": "modules/software/ui-operation-animations/projects/20261212-browser-search/review/review-start.png"
+      },
+      {
+        "time": 3.56,
+        "path": "modules/software/ui-operation-animations/projects/20261212-browser-search/review/review-suggestions.png"
+      },
+      {
+        "time": 6.62,
+        "path": "modules/software/ui-operation-animations/projects/20261212-browser-search/review/review-result.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261212-wps-formula-fill",
+    "title": "WPS 公式填充",
+    "summary": "WPS 输入公式 → 回车 → 向下填充",
+    "kind": "demo",
+    "tags": [
+      "wps",
+      "公式",
+      "表格填充",
+      "向下填充",
+      "下拉填充",
+      "填充柄"
+    ],
+    "seconds": 9,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-wps-formula-fill/review/review-filled.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-wps-formula-fill/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-wps-formula-fill/exports/20261212-wps-formula-fill_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.81,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wps-formula-fill/review/review-start.png"
+      },
+      {
+        "time": 2.98,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wps-formula-fill/review/review-formula.png"
+      },
+      {
+        "time": 4.08,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wps-formula-fill/review/review-first-value.png"
+      },
+      {
+        "time": 7.66,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wps-formula-fill/review/review-filled.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261212-windows-file-move",
+    "title": "批量移动文件",
+    "summary": "资源管理器多选 → 拖入文件夹 → 核对文件",
+    "kind": "demo",
+    "tags": [
+      "资源管理器",
+      "多选文件",
+      "批量移动",
+      "移动文件",
+      "拖入文件夹",
+      "文件管理器"
+    ],
+    "seconds": 9,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-windows-file-move/review/review-selected.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-windows-file-move/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-windows-file-move/exports/20261212-windows-file-move_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.78,
+        "path": "modules/software/ui-operation-animations/projects/20261212-windows-file-move/review/review-start.png"
+      },
+      {
+        "time": 3.09,
+        "path": "modules/software/ui-operation-animations/projects/20261212-windows-file-move/review/review-selected.png"
+      },
+      {
+        "time": 5.87,
+        "path": "modules/software/ui-operation-animations/projects/20261212-windows-file-move/review/review-moved.png"
+      },
+      {
+        "time": 7.95,
+        "path": "modules/software/ui-operation-animations/projects/20261212-windows-file-move/review/review-folder.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261212-wechat-send-file",
+    "title": "微信发送文件",
+    "summary": "微信选择附件 → 确认 → 发送文件",
+    "kind": "demo",
+    "tags": [
+      "微信",
+      "发文件",
+      "发送文件",
+      "发送视频",
+      "附件"
+    ],
+    "seconds": 9,
+    "poster": "modules/software/ui-operation-animations/projects/20261212-wechat-send-file/review/review-draft.png",
+    "source": "modules/software/ui-operation-animations/projects/20261212-wechat-send-file/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261212-wechat-send-file/exports/20261212-wechat-send-file_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.83,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wechat-send-file/review/review-start.png"
+      },
+      {
+        "time": 3.86,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wechat-send-file/review/review-picked.png"
+      },
+      {
+        "time": 5.41,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wechat-send-file/review/review-draft.png"
+      },
+      {
+        "time": 7.92,
+        "path": "modules/software/ui-operation-animations/projects/20261212-wechat-send-file/review/review-sent.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261213-desktop-sort",
+    "title": "AI 整理桌面",
+    "summary": "桌面发指令 → 文件按类型飞入文件夹 → 数量核对",
+    "kind": "demo",
+    "tags": [
+      "整理桌面",
+      "桌面文件",
+      "清理桌面",
+      "分类整理",
+      "自动归类",
+      "按类型"
+    ],
+    "seconds": 12,
+    "poster": "modules/software/ui-operation-animations/projects/20261213-desktop-sort/review/review-flying.png",
+    "source": "modules/software/ui-operation-animations/projects/20261213-desktop-sort/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261213-desktop-sort/exports/20261213-desktop-sort_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.53,
+        "path": "modules/software/ui-operation-animations/projects/20261213-desktop-sort/review/review-desktop.png"
+      },
+      {
+        "time": 4.68,
+        "path": "modules/software/ui-operation-animations/projects/20261213-desktop-sort/review/review-prompt.png"
+      },
+      {
+        "time": 8.47,
+        "path": "modules/software/ui-operation-animations/projects/20261213-desktop-sort/review/review-flying.png"
+      },
+      {
+        "time": 11.3,
+        "path": "modules/software/ui-operation-animations/projects/20261213-desktop-sort/review/review-done.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261213-screenshot-excel",
+    "title": "截图转 Excel 表格",
+    "summary": "框选截图 → 拖入助手 → 下载 Excel → 展开数据",
+    "kind": "demo",
+    "tags": [
+      "截图",
+      "excel",
+      "转成表格",
+      "图片转表格",
+      "识别表格",
+      "框选",
+      "采购单"
+    ],
+    "seconds": 14,
+    "poster": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/review/review-drag.png",
+    "source": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/exports/20261213-screenshot-excel_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 3.3,
+        "path": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/review/review-selection.png"
+      },
+      {
+        "time": 4.8,
+        "path": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/review/review-drag.png"
+      },
+      {
+        "time": 8.1,
+        "path": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/review/review-attached.png"
+      },
+      {
+        "time": 11.35,
+        "path": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/review/review-download.png"
+      },
+      {
+        "time": 13.6,
+        "path": "modules/software/ui-operation-animations/projects/20261213-screenshot-excel/review/review-excel.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261213-camping-slides",
+    "title": "一句话生成 PPT",
+    "summary": "输入主题 → 大纲 → 缩略图 → 全屏放映",
+    "kind": "demo",
+    "tags": [
+      "ppt",
+      "幻灯片",
+      "大纲",
+      "演示文稿",
+      "放映"
+    ],
+    "seconds": 14,
+    "poster": "modules/software/ui-operation-animations/projects/20261213-camping-slides/review/review-deck.png",
+    "source": "modules/software/ui-operation-animations/projects/20261213-camping-slides/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261213-camping-slides/exports/20261213-camping-slides_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 3.7,
+        "path": "modules/software/ui-operation-animations/projects/20261213-camping-slides/review/review-prompt.png"
+      },
+      {
+        "time": 6.89,
+        "path": "modules/software/ui-operation-animations/projects/20261213-camping-slides/review/review-outline.png"
+      },
+      {
+        "time": 9.36,
+        "path": "modules/software/ui-operation-animations/projects/20261213-camping-slides/review/review-gear.png"
+      },
+      {
+        "time": 10.69,
+        "path": "modules/software/ui-operation-animations/projects/20261213-camping-slides/review/review-deck.png"
+      },
+      {
+        "time": 13.2,
+        "path": "modules/software/ui-operation-animations/projects/20261213-camping-slides/review/review-screen.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261213-headphone-compare",
+    "title": "AI 浏览器对比耳机",
+    "summary": "AI 浏览器多标签页滚动 → 提取参数 → 对比表",
+    "kind": "demo",
+    "tags": [
+      "浏览器",
+      "标签页",
+      "自动浏览",
+      "比价",
+      "耳机",
+      "参数对比",
+      "提取参数",
+      "对比表",
+      "三款",
+      "商品页"
+    ],
+    "seconds": 15,
+    "poster": "modules/software/ui-operation-animations/projects/20261213-headphone-compare/review/review-table.png",
+    "source": "modules/software/ui-operation-animations/projects/20261213-headphone-compare/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261213-headphone-compare/exports/20261213-headphone-compare_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 3.03,
+        "path": "modules/software/ui-operation-animations/projects/20261213-headphone-compare/review/review-models.png"
+      },
+      {
+        "time": 5.82,
+        "path": "modules/software/ui-operation-animations/projects/20261213-headphone-compare/review/review-reading.png"
+      },
+      {
+        "time": 11,
+        "path": "modules/software/ui-operation-animations/projects/20261213-headphone-compare/review/review-collected.png"
+      },
+      {
+        "time": 14.38,
+        "path": "modules/software/ui-operation-animations/projects/20261213-headphone-compare/review/review-table.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261213-archive-summary",
+    "title": "跨软件生成签到表",
+    "summary": "下载解压 → 拖入 Codex → 发送任务 → 文件回写",
+    "kind": "demo",
+    "tags": [
+      "解压",
+      "下载压缩包",
+      "拖入codex",
+      "拖进codex",
+      "拖到codex",
+      "拖给codex",
+      "丢给codex",
+      "报名名单",
+      "签到表",
+      "跨软件",
+      "原文件夹",
+      "回写"
+    ],
+    "seconds": 18,
+    "poster": "modules/software/ui-operation-animations/projects/20261213-archive-summary/review/review-drag.png",
+    "source": "modules/software/ui-operation-animations/projects/20261213-archive-summary/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261213-archive-summary/exports/20261213-archive-summary_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 1.94,
+        "path": "modules/software/ui-operation-animations/projects/20261213-archive-summary/review/review-share.png"
+      },
+      {
+        "time": 3.95,
+        "path": "modules/software/ui-operation-animations/projects/20261213-archive-summary/review/review-download.png"
+      },
+      {
+        "time": 6.02,
+        "path": "modules/software/ui-operation-animations/projects/20261213-archive-summary/review/review-folder.png"
+      },
+      {
+        "time": 8.52,
+        "path": "modules/software/ui-operation-animations/projects/20261213-archive-summary/review/review-drag.png"
+      },
+      {
+        "time": 12.53,
+        "path": "modules/software/ui-operation-animations/projects/20261213-archive-summary/review/review-prompt.png"
+      },
+      {
+        "time": 17.5,
+        "path": "modules/software/ui-operation-animations/projects/20261213-archive-summary/review/review-result.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  },
+  {
+    "id": "20261213-github-install",
+    "title": "GitHub 下载与安装",
+    "summary": "GitHub 下载 ZIP → 解压 → 终端装依赖 → 启动本地网页 → 拖卡片",
+    "kind": "demo",
+    "tags": [
+      "github",
+      "开源项目",
+      "仓库",
+      "下载zip",
+      "下载源码",
+      "解压",
+      "安装依赖",
+      "装依赖",
+      "npminstall",
+      "npmrun",
+      "devserver",
+      "localhost",
+      "本地预览",
+      "本地网页",
+      "本地运行",
+      "跑起来",
+      "看板"
+    ],
+    "seconds": 26,
+    "poster": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-code.png",
+    "source": "modules/software/ui-operation-animations/projects/20261213-github-install/source/index.html",
+    "preview": "modules/software/ui-operation-animations/projects/20261213-github-install/exports/20261213-github-install_review_16x9_v001.mp4",
+    "keyframes": [
+      {
+        "time": 0.6,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-repo.png"
+      },
+      {
+        "time": 2.6,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-code.png"
+      },
+      {
+        "time": 4.6,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-zip.png"
+      },
+      {
+        "time": 7.2,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-extract.png"
+      },
+      {
+        "time": 9.2,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-folder.png"
+      },
+      {
+        "time": 11.7,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-context.png"
+      },
+      {
+        "time": 14.1,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-install.png"
+      },
+      {
+        "time": 16.2,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-installed.png"
+      },
+      {
+        "time": 17.8,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-dev.png"
+      },
+      {
+        "time": 20.6,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-link.png"
+      },
+      {
+        "time": 22.37,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-board.png"
+      },
+      {
+        "time": 23.28,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-move.png"
+      },
+      {
+        "time": 25.3,
+        "path": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-result.png"
+      }
+    ],
+    "usage": "合成示意",
+    "version": "v001"
+  }
+]

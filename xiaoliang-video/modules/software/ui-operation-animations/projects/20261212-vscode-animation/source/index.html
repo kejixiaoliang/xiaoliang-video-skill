@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VS Code 操作动画 · 新建终端</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="vscode-terminal" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="wallpaper" data-layout-ignore aria-hidden="true">
+      <div class="wall-orbit"></div><div class="wall-band"></div><div class="wall-disc"></div>
+    </div>
+
+    <div class="shortcut" id="shortcut">
+      <div class="app-icon" aria-hidden="true"><i></i><i></i></div>
+      <span>VS Code</span>
+    </div>
+
+    <div class="dock" aria-hidden="true">
+      <div class="dock-home"><i></i><i></i><i></i><i></i></div>
+      <div class="dock-folder"></div>
+      <div class="app-icon small" id="dock-app"><i></i><i></i></div>
+    </div>
+
+    <section class="editor" id="editor" aria-label="VS Code 原创演示界面">
+      <header class="titlebar">
+        <div class="title-identity"><div class="app-icon small" aria-hidden="true"><i></i><i></i></div><strong>VS Code</strong><span class="title-divider"></span><span>demo-app</span></div>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </header>
+      <div class="menubar">
+        <span>文件</span><span>编辑</span><span>视图</span><span id="terminal-menu">终端<i class="chevron" aria-hidden="true"></i></span><span>帮助</span>
+      </div>
+      <div class="workspace">
+        <div class="edit-area">
+          <div class="tabs"><div class="file-tab"><span class="js-mark">JS</span>app.js<i aria-hidden="true"></i></div></div>
+          <div class="breadcrumb"><span>src</span><i aria-hidden="true"></i><span>app.js</span></div>
+          <div class="code" aria-label="JavaScript 示例代码">
+            <div class="code-line"><span class="line-number">1</span><code><b>export function</b> <em>greet</em>(name) {</code></div>
+            <div class="code-line"><span class="line-number">2</span><code>  <b>const</b> message = <s>`Hello, ${</s>name<s>}!`</s></code></div>
+            <div class="code-line"><span class="line-number">3</span><code>  <b>return</b> message</code></div>
+            <div class="code-line"><span class="line-number">4</span><code>}</code></div>
+            <div class="code-line"><span class="line-number">5</span><code></code></div>
+            <div class="code-line active-line"><span class="line-number">6</span><code>console.<em>log</em>(<em>greet</em>(<s>'world'</s>))</code></div>
+          </div>
+          <div class="terminal-slot" data-layout-allow-overflow>
+            <div class="terminal" id="terminal" aria-label="PowerShell 终端">
+              <div class="terminal-head"><span><i class="terminal-symbol" aria-hidden="true">›_</i>终端</span><span class="shell-label">PowerShell<i class="chevron" aria-hidden="true"></i></span></div>
+              <div class="terminal-body">
+                <div class="prompt" id="prompt"><strong>PS</strong> <span class="dir">C:\Projects\demo-app</span>&gt; <span id="command" class="command"></span><i class="caret" id="typing-caret"></i></div>
+                <div id="result"><div class="output-gap"></div><div>Path</div><div>----</div><div>C:\Projects\demo-app</div><div class="output-gap"></div></div>
+                <div class="prompt" id="next-prompt"><strong>PS</strong> <span class="dir">C:\Projects\demo-app</span>&gt; <i class="caret" id="ready-caret"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="files">
+          <div class="files-heading">项目文件 <span aria-hidden="true">···</span></div>
+          <div class="folder root-folder"><i class="chevron" aria-hidden="true"></i>demo-app</div>
+          <div class="folder subfolder"><i class="chevron" aria-hidden="true"></i>src</div>
+          <div class="file-item selected"><span class="js-mark">JS</span>app.js</div>
+          <div class="file-item"><span class="config-mark">{ }</span>package.json</div>
+          <div class="file-item"><span class="markdown-mark">M</span>README.md</div>
+        </aside>
+      </div>
+      <footer class="statusbar"><span><i></i>demo-app</span><span>行 6，列 28<span class="status-divider"></span>UTF-8<span class="status-divider"></span>JavaScript</span></footer>
+      <div class="dropdown" id="dropdown" role="menu">
+        <div class="menu-row" id="new-terminal" role="menuitem"><span>新建终端</span></div>
+        <div class="menu-row" role="menuitem"><span>拆分终端</span></div>
+        <div class="menu-rule"></div>
+        <div class="menu-row" role="menuitem"><span>运行任务…</span></div>
+      </div>
+    </section>
+
+    <div id="ring-one" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-two" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-three" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-four" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="pointer" class="pointer" data-layout-ignore aria-hidden="true"><i></i></div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="10" data-track-index="1"></audio>
+  </main>
+
+  <script id="click-timing" type="application/json">{"launchFirst":1.07,"launchSecond":1.26,"openMenu":3.02,"chooseTerminal":4.03}</script>
+  <script>
+    const scene = document.querySelector('#scene');
+    const shortcut = document.querySelector('#shortcut');
+    const terminalMenu = document.querySelector('#terminal-menu');
+    const newTerminal = document.querySelector('#new-terminal');
+    const pointer = document.querySelector('#pointer');
+    const clickTiming = JSON.parse(document.querySelector('#click-timing').textContent);
+
+    const pointAt = (element, offsetX, offsetY) => {
+      const box = element.getBoundingClientRect();
+      const origin = scene.getBoundingClientRect();
+      return { x: box.left - origin.left + offsetX, y: box.top - origin.top + offsetY };
+    };
+    const shortcutPoint = pointAt(shortcut, 63, 44);
+    const menuPoint = pointAt(terminalMenu, 73, 25);
+    const newTerminalPoint = pointAt(newTerminal, 141, 23);
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { 'vscode-terminal': timeline };
+
+    function click(ring, point, at) {
+      timeline.fromTo(ring, { x: point.x, y: point.y, scale: 0.38, opacity: 0.78 },
+        { x: point.x, y: point.y, scale: 1.25, opacity: 0, duration: 0.27, ease: 'power2.out', immediateRender: false }, at);
+      timeline.to(pointer, { scale: 0.86, duration: 0.042, ease: 'power1.in' }, at);
+      timeline.to(pointer, { scale: 1, duration: 0.085, ease: 'power2.out' }, at + 0.043);
+    }
+
+    timeline.set(pointer, { x: 557, y: 391 }, 0);
+    timeline.to(pointer, { x: 272, y: 186, duration: 0.47, ease: 'power2.inOut' }, 0.28);
+    timeline.to(pointer, { ...shortcutPoint, duration: 0.30, ease: 'power3.out' }, 0.75);
+    timeline.to(shortcut, { backgroundColor: '#AEDFFF', duration: 0.13, ease: 'sine.out' }, 0.94);
+    click('#ring-one', shortcutPoint, clickTiming.launchFirst);
+    click('#ring-two', shortcutPoint, clickTiming.launchSecond);
+    timeline.fromTo('#editor', { opacity: 0, x: -27, y: 23, scale: 0.955 },
+      { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.43, ease: 'power3.out' }, 1.40);
+    timeline.to(shortcut, { backgroundColor: 'transparent', duration: 0.15, ease: 'sine.out' }, 1.55);
+    timeline.to('#dock-app', { backgroundColor: '#2762D5', duration: 0.15, ease: 'sine.out' }, 1.61);
+
+    timeline.to(pointer, { x: 432, y: 203, duration: 0.52, ease: 'power2.inOut' }, 2.15);
+    timeline.to(pointer, { ...menuPoint, duration: 0.25, ease: 'sine.out' }, 2.67);
+    timeline.to(terminalMenu, { backgroundColor: '#E4EDFF', duration: 0.11, ease: 'sine.out' }, 2.85);
+    click('#ring-three', menuPoint, clickTiming.openMenu);
+    timeline.to(terminalMenu, { backgroundColor: '#AEDFFF', duration: 0.09 }, 3.03);
+    timeline.fromTo('#dropdown', { opacity: 0, y: -6, scale: 0.985 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power2.out' }, 3.055);
+    timeline.to(pointer, { ...newTerminalPoint, duration: 0.38, ease: 'power2.inOut' }, 3.44);
+    timeline.to(newTerminal, { backgroundColor: '#AEDFFF', duration: 0.10, ease: 'sine.out' }, 3.73);
+    click('#ring-four', newTerminalPoint, clickTiming.chooseTerminal);
+    timeline.to('#dropdown', { opacity: 0, y: -3, duration: 0.08, ease: 'power1.in' }, 4.085);
+    timeline.to(terminalMenu, { backgroundColor: '#FFFBF0', duration: 0.10 }, 4.09);
+    timeline.fromTo('#terminal', { y: 304, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.30, ease: 'power3.out' }, 4.16);
+    timeline.to(pointer, { x: 850, y: 688, duration: 0.75, ease: 'power2.inOut' }, 4.43);
+    timeline.to('#prompt', { opacity: 1, duration: 0.14, ease: 'sine.out' }, 4.62);
+
+    const command = 'Get-Location';
+    const keystrokes = [5.36, 5.49, 5.58, 5.73, 5.91, 6.04, 6.14, 6.27, 6.41, 6.50, 6.60, 6.73];
+    keystrokes.forEach((at, index) => {
+      timeline.set('#command', { textContent: command.slice(0, index + 1) }, at);
+    });
+    timeline.set('#typing-caret', { opacity: 0 }, 5.13);
+    timeline.set('#typing-caret', { opacity: 1 }, keystrokes[0]);
+    timeline.set('#typing-caret', { opacity: 0 }, 7.26);
+    timeline.set('#result', { opacity: 1 }, 7.39);
+    timeline.set('#next-prompt', { opacity: 1 }, 7.46);
+    for (const at of [7.98, 9.00, 9.55]) {
+      timeline.set('#ready-caret', { opacity: 0 }, at);
+      timeline.set('#ready-caret', { opacity: 1 }, at + 0.45);
+    }
+
+    if (location.protocol === 'file:') {
+      document.body.classList.add('local-preview');
+      const sound = document.querySelector('#mouse-clicks');
+      const fit = () => {
+        scene.style.setProperty('--preview-scale', Math.min(innerWidth / 1920, innerHeight / 1080));
+      };
+      const syncToSound = () => timeline.time(sound.currentTime);
+      const stopSync = () => gsap.ticker.remove(syncToSound);
+      const playFrom = seconds => {
+        timeline.pause(seconds);
+        sound.currentTime = seconds;
+        sound.play().catch(() => timeline.play(seconds));
+      };
+      sound.addEventListener('playing', () => gsap.ticker.add(syncToSound));
+      sound.addEventListener('pause', stopSync);
+      sound.addEventListener('ended', () => {
+        stopSync();
+        timeline.time(timeline.duration());
+      });
+      fit();
+      addEventListener('resize', fit);
+      scene.addEventListener('click', () => playFrom(0));
+      addEventListener('keydown', event => {
+        if (event.code !== 'Space') return;
+        event.preventDefault();
+        if (!sound.paused) sound.pause();
+        else if (timeline.progress() === 1) playFrom(0);
+        else if (timeline.paused()) playFrom(timeline.time());
+        else timeline.pause();
+      });
+      timeline.play(0);
+    }
+  </script>
+</body>
+</html>

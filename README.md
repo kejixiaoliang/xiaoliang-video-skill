@@ -1,0 +1,27 @@
+# 小亮剪辑 Skill
+
+为科技类口播、真实录屏教程和软件操作动画准备的剪辑规则、组件与合成示例。使用小亮孟菲斯风格，支持按任务查找镜头、做单行字幕、安排声画节奏和复核成片。
+
+## 使用
+
+下载仓库，保留整个 [xiaoliang-video](xiaoliang-video/) 目录。使用支持 Skill 的工具时，将这个目录放到工具的技能目录下。也可以直接从 [SKILL.md](xiaoliang-video/SKILL.md) 和 [模块索引](xiaoliang-video/catalog.json) 开始阅读。
+
+例如，可以让剪辑助手处理这样的任务。
+
+> 只有一段操作稿。先从浏览器下载仓库，再打开终端安装依赖。请找出能复用的合成镜头，列出竖屏需要调整的部分，停在安装完成的画面。
+
+在仓库根目录使用 Node.js 22 查询和检查本地样例。
+
+```sh
+cd xiaoliang-video
+node scripts/check-catalog.mjs
+node scripts/find-ui-shot.mjs --check
+node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
+```
+
+## 内容与版本
+
+- [软件操作动画](xiaoliang-video/references/ui_operation_animation.md)中的操作与结果为合成演示。真实测评请按[录屏指南](xiaoliang-video/references/screen_recording.md)保留原始证据。
+- [维护说明](xiaoliang-video/references/maintenance.md)介绍模板、声音和预览渲染。渲染示例还需本机浏览器和 FFmpeg。建议在新目录改编，先检查素材替换与操作时点。
+- 版本号见 [catalog.json](xiaoliang-video/catalog.json)。仓库提供独立 Skill，个人剪辑工程、原始媒体、本地素材库和工作台另行管理。
+- 包内第三方依赖保留原始声明，详见 [GSAP](xiaoliang-video/modules/software/ui-operation-animations/runtime/vendor/gsap.min.js) 文件头。

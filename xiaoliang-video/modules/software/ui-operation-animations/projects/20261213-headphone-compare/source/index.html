@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 浏览器 · 对比三款耳机</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="../../../runtime/workflow.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+  <script src="../../../runtime/workflow.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="headphone-compare" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+    <section class="app-window">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">✦</span><strong>AI 浏览器</strong><span class="title-divider"></span><span>耳机选购</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="columns">
+        <aside>
+          <h2>浏览助手</h2>
+          <div class="sources"><div id="selected"></div>已选 3 个商品链接</div>
+          <div class="chat-bubble off" id="request">帮我对比这三款耳机</div>
+          <div class="off" id="collect"><h3 id="status">正在读取商品页…</h3><div class="progress"><i></i></div><div id="records"></div></div>
+          <div class="primary-button off" id="compare">查看对比表　→</div>
+          <div class="prompt-box" id="input"><div><span id="query"></span><i class="pen"></i></div><span class="send-btn" id="send">↑</span></div>
+        </aside>
+        <article>
+          <div id="tabs"><span class="tab main-tab">选购清单</span></div>
+          <div class="catalog"><div class="heading"><h1>头戴式耳机</h1><span class="subtle">示例商品</span></div><div id="products"></div></div>
+          <div id="pages"></div>
+        </article>
+      </div>
+      <div id="comparison" class="off">
+        <div class="heading"><h1>三款耳机对比</h1><span class="subtle">示例参数</span></div>
+        <div id="matrix"></div>
+        <p class="off" id="summary">轻羽最轻，远行续航最长，静屿的价格最低。</p>
+      </div>
+    </section>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="15" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"focus":1.11,"send":3.61,"compare":11.61}</script>
+  <script>
+    const { timeline: tl, cursor, point, move, click, show, hide, tap, appear, write, finish } = startWorkflow();
+    const models = [
+      {name:'轻羽', code:'A1', price:499, hours:35, grams:185, tone:'#3e7a70', light:'#c6f1db'},
+      {name:'远行', code:'R5', price:699, hours:60, grams:248, tone:'#65569a', light:'#e3d8ff'},
+      {name:'静屿', code:'S2', price:399, hours:42, grams:212, tone:'#b95937', light:'#ffd5b3'}
+    ];
+    const insert = (selector, html) => document.querySelector(selector).insertAdjacentHTML('beforeend',html);
+    const image = model => '<div class="art" style="--tone:'+model.tone+';--light:'+model.light+'"><div class="phones"><i></i><i></i></div></div>';
+    for (const [index,model] of models.entries()) {
+      const title = model.name + ' ' + model.code;
+      const data = '<div class="params"><b>¥ '+model.price+'</b><b>'+model.hours+' 小时</b><b>'+model.grams+' 克</b></div>';
+      insert('#selected',image(model));
+      insert('#tabs','<span class="tab off" id="tab'+index+'">'+title+'</span>');
+      insert('#products','<div class="product">'+image(model)+'<b>'+title+'</b><span>¥ '+model.price+'</span></div>');
+      insert('#records','<div class="record off" id="record'+index+'"><b>✓　'+title+'</b>'+data+'</div>');
+      insert('#pages','<div class="detail off" id="model'+index+'"><div class="scroll"><div class="hero">'+image(model)+'<div><p>无线头戴式耳机</p><h1>'+title+'</h1><strong>¥ '+model.price+'</strong></div></div><div class="spec"><h2>商品参数</h2><div>单次续航<b>'+model.hours+' 小时</b></div><div>机身重量<b>'+model.grams+' 克</b></div></div></div></div>');
+    }
+    const columns = models.map(m=>'<div class="column">'+image(m)+'<strong>'+m.name+' '+m.code+'</strong><b>¥ '+m.price+'</b><b>'+m.hours+' 小时</b><b>'+m.grams+' 克</b></div>');
+    document.querySelector('#matrix').innerHTML = '<div class="column labels"><strong>型号</strong><b>价格</b><b>单次续航</b><b>机身重量</b></div>' + columns.join('');
+    tap('focus','#input',0.68,117,39);
+    show('.pen',1.15);
+    write('#query','帮我对比这三款耳机',1.41,1.46);
+    tap('send','#send',0.51);
+    hide('#input',3.71);
+    appear('#request',3.78);
+    show('#collect',4.02);
+    move({x:551,y:826},4.03,0.38);
+    tl.to('.main-tab',{backgroundColor:'#eeeae7',duration:0.16},4.23);
+    models.forEach((model,i) => {
+      const at = 4.27 + 2.01*i;
+      const page = '#model'+i;
+      appear('#tab'+i,at,0.22);
+      if (i) tl.to('#tab'+(i-1),{backgroundColor:'#eeeae7',duration:0.13},at);
+      appear(page,at+0.13,0.25);
+      tl.to(page+' .scroll',{y:-230,duration:0.55,ease:'power2.inOut'},at+0.69);
+      tl.to(page+' .spec',{backgroundColor:model.light,duration:0.22},at+1.26);
+      appear('#record'+i,at+1.55,0.24);
+      tl.to('.progress i',{scaleX:(i+1)/3,duration:0.34,ease:'sine.inOut'},at+1.51);
+    });
+    tl.set('#status',{textContent:'已提取 3 款耳机的参数'},10.32);
+    show('#compare',10.43);
+    tap('compare','#compare',0.6);
+    appear('#comparison',11.73);
+    tl.fromTo('.column:not(.labels)',{opacity:0,y:18},{opacity:1,y:0,stagger:0.14,duration:0.36,ease:'power2.out'},11.91);
+    tl.to(['.column:nth-child(2) b:last-child','.column:nth-child(3) b:nth-last-child(2)','.column:nth-child(4) b:nth-last-child(3)'],{backgroundColor:'#A5EEDB',duration:0.25,stagger:0.11},12.58);
+    appear('#summary',13.08);
+    move({x:1690,y:852},11.96,0.78);
+    finish();
+  </script>
+</body>
+</html>

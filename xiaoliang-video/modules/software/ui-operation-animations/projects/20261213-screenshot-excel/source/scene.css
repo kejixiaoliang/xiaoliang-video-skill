@@ -1,0 +1,33 @@
+.left,.right { top:91px; bottom:95px; width:829px; }
+.left { left:98px; background:#f1ede6; }
+.left .titlebar { background:var(--sky); }
+.right { right:98px; }
+.tools { display:flex; align-items:center; justify-content:space-between; height:78px; padding:0 28px; border-bottom:2px solid #15151530; }
+#receipt { background:#fffefa; margin:49px 37px; padding:42px 30px 39px; border:2px solid #bbb4a7; box-shadow:4px 6px #ded7cb; }
+h2 { text-align:center; margin-bottom:33px; font-size:39px; letter-spacing:3px; }
+table { border-collapse:collapse; width:100%; text-align:center; font-variant-numeric:tabular-nums; }
+td { border:2px solid #8b8c94; height:76px; font-size:27px; }
+tr:first-child td { font-weight:700; background:#e6edf5; }
+.sum { text-align:right; font-size:27px; margin-top:26px; font-weight:700; }
+#clipbox { position:absolute; border:4px solid var(--blue); background:#2762d51e; box-shadow:0 0 0 2800px #1515153d; }
+.zone { margin:137px 59px; border:3px dashed #838a99; border-radius:19px; height:317px; display:grid; align-content:center; justify-items:center; gap:16px; color:#50566c; font-size:29px; }
+.big-plus { font-size:64px; color:var(--blue); }
+#snapped { position:absolute; left:0; top:0; width:300px; background:var(--paper); border:3px solid; padding:9px; border-radius:13px; box-shadow:5px 6px var(--ink); font-size:19px; }
+#mini { margin-bottom:6px; }
+#mini td { height:25px; font-size:12px; border:1px solid #919498; }
+#input { position:absolute; inset:auto 38px 48px; }
+#bubble { position:absolute; top:373px; right:71px; }
+.answer { position:absolute; top:477px; left:66px; right:66px; }
+.progress { margin:17px 0 22px; }
+#download { position:absolute; top:692px; left:86px; right:87px; display:flex; justify-content:space-between; align-items:center; }
+#excel { inset:64px 145px 78px; background:var(--paper); }
+#excel .titlebar,.foot { background:var(--mint); }
+#excel .app-mark { background:#1a7151; }
+.fx,.foot { display:flex; gap:30px; align-items:center; padding:0 32px; height:67px; border-bottom:2px solid #222; }
+.fx i { color:#17604c; font:italic 29px Georgia; }
+#sheet td { height:92px; font-size:32px; width:23%; background:#fffefa; }
+#sheet tr:first-child td, #sheet td:first-child { background:#f1efe9; height:58px; font:26px var(--mono); }
+#sheet td:first-child { width:8%; }
+#sheet tr:nth-child(2) td:not(:first-child),#sheet tr:last-child td:not(:first-child) { background:#d5f4ea; font-weight:700; }
+#sheet tr:nth-child(2) td:nth-child(2) { outline:4px solid var(--blue); outline-offset:-4px; }
+.foot { position:absolute; bottom:0; width:100%; border-top:2px solid; font-weight:650; }

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文件资源管理器动画 · 移动多个文件</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="files-move" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+    <section class="app-window files-window" aria-label="Windows 文件资源管理器原创演示界面">
+      <header class="titlebar">
+        <div class="title-identity"><span class="app-mark files-mark" aria-hidden="true"><i class="folder-icon"></i></span><strong>文件资源管理器</strong></div>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </header>
+      <div class="explorer-toolbar"><span class="explorer-navigation" aria-hidden="true">‹　›　↑</span><div class="explorer-path"><span>此电脑</span><span>›</span><strong id="folder-name">下载</strong></div><span class="explorer-search"><i class="magnify-icon" aria-hidden="true"></i><span id="search-label">搜索下载</span></span></div>
+      <div class="explorer-workspace">
+        <aside class="explorer-sidebar">
+          <strong>快速访问</strong>
+          <div><i class="folder-icon" aria-hidden="true"></i>桌面</div>
+          <div id="downloads"><i class="folder-icon" aria-hidden="true"></i>下载</div>
+          <div><i class="folder-icon" aria-hidden="true"></i>文档</div>
+          <div id="destination"><i class="folder-icon" aria-hidden="true"></i>教程素材</div>
+        </aside>
+        <div class="explorer-main">
+          <div class="explorer-actions"><span>＋ 新建</span><span>排序⌄</span><span>查看⌄</span></div>
+          <div class="file-grid file-cols"><span>名称</span><span>类型</span><span>大小</span></div>
+          <div class="file-list" id="original-list">
+            <div id="moving-files"></div>
+            <div class="file-grid file-row"><span><i class="document-icon" aria-hidden="true"></i>课程笔记.pdf</span><span>PDF 文档</span><span>420 KB</span></div>
+            <div class="file-grid file-row"><span><i class="document-icon image" aria-hidden="true"></i>封面草图.png</span><span>PNG 图像</span><span>212 KB</span></div>
+            <div class="file-grid file-row"><span><i class="document-icon" aria-hidden="true"></i>配音稿.txt</span><span>文本文档</span><span>4 KB</span></div>
+          </div>
+          <div class="file-list target-file-list" id="target-list"></div>
+        </div>
+      </div>
+      <footer class="explorer-status" id="selection-status">6 个项目</footer>
+    </section>
+    <div class="file-ghost" id="file-ghost" aria-hidden="true"><i class="document-icon video"></i><span>移动 3 个文件</span></div>
+    <div id="shift-key" class="shift-key" aria-hidden="true">Shift</div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="9" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"first":1.14,"third":2.46,"drag":3.60,"openFolder":6.74}</script>
+  <script>
+    const entries = [['Codex 搜索演示.mp4', '893 KB'], ['剪映时间线演示.mp4', '562 KB'], ['VS Code 终端动画.mp4', '629 KB']];
+    for (const [id, container] of [['source-file', '#moving-files'], ['moved-file', '#target-list']]) {
+      document.querySelector(container).innerHTML = entries.map(([name, size], index) => `<div class="file-grid file-row" id="${id}-${index}"><span><i class="document-icon video" aria-hidden="true"></i>${name}</span><span>MP4 视频</span><span>${size}</span></div>`).join('');
+    }
+    const { timeline, cursor, point, move, click, show, hide, finish } = createDemo();
+    const first = point('#source-file-0', 290, 32);
+    const third = point('#source-file-2', 278, 32);
+    const target = point('#destination', 145, 29);
+    const movingRows = '#moving-files .file-row';
+    const moveGroup = (position, at, duration, ease = 'power2.inOut') => {
+      move(position, at, duration, ease);
+      timeline.to('#file-ghost', { x: position.x + 14, y: position.y + 18, duration, ease }, at);
+    };
+    timeline.set(cursor, { x: 1050, y: 646 }, 0);
+    timeline.set('#file-ghost', { x: third.x + 14, y: third.y + 18 }, 0);
+    move(first, 0.25, 0.77);
+    click('first', first);
+    timeline.to('#source-file-0', { backgroundColor: '#AEDFFF', duration: 0.11 }, 1.15);
+    timeline.set('#selection-status', { textContent: '已选择 1 个项目' }, 1.15);
+    move(third, 1.74, 0.54);
+    show('#shift-key', 2.21, 0.11);
+    click('third', third);
+    timeline.to(movingRows, { backgroundColor: '#AEDFFF', duration: 0.11 }, 2.47);
+    timeline.set('#selection-status', { textContent: '已选择 3 个项目' }, 2.48);
+    hide('#shift-key', 2.78, 0.13);
+    click('drag', third);
+    show('#file-ghost', 3.70, 0.14);
+    moveGroup({ x: third.x - 176, y: third.y + 29 }, 3.73, 0.51, 'power2.in');
+    moveGroup({ x: target.x + 65, y: target.y + 159 }, 4.24, 0.55, 'sine.inOut');
+    moveGroup(target, 4.79, 0.42, 'power3.out');
+    timeline.to('#destination', { backgroundColor: '#A5EEDB', duration: 0.18 }, 5.03);
+    hide('#file-ghost', 5.44, 0.11);
+    timeline.to('#moving-files', { opacity: 0, height: 0, duration: 0.26, ease: 'power2.out' }, 5.46);
+    timeline.set('#selection-status', { textContent: '3 个项目' }, 5.60);
+    timeline.to('#destination', { backgroundColor: 'transparent', duration: 0.15 }, 5.65);
+    move({ x: target.x + 52, y: target.y + 54 }, 5.84, 0.36);
+    move(target, 6.23, 0.34);
+    click('openFolder', target);
+    timeline.to('#destination', { backgroundColor: '#AEDFFF', duration: 0.14 }, 6.76);
+    timeline.to('#downloads', { backgroundColor: 'transparent', duration: 0.14 }, 6.76);
+    timeline.set('#folder-name', { textContent: '教程素材' }, 6.77);
+    timeline.set('#search-label', { textContent: '搜索教程素材' }, 6.77);
+    hide('#original-list', 6.75, 0.11);
+    show('#target-list', 6.84, 0.22);
+    move({ x: target.x + 99, y: target.y + 112 }, 7.28, 0.46);
+    finish();
+  </script>
+</body>
+</html>

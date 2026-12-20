@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从 GitHub 下载并运行开源项目</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="../../../runtime/workflow.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+  <script src="../../../runtime/workflow.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="github-install" data-start="0" data-duration="26" data-width="1920" data-height="1080">
+    <section id="web" class="panel">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark"><svg class="ico repo" viewBox="0 0 24 24"><path d="M4 19V5a3 3 0 0 1 3-3h13v16H7a2 2 0 0 0 0 4h13M18 18v4M8 7h7M8 11h3"/></svg></span><strong>GitHub</strong><span class="title-divider"></span><span>studio-demo / dayboard</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="nav"><b>←　→　↻</b><div><svg class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3"/></svg>github.com/studio-demo/dayboard</div><span class="downloads"><svg class="ico down" viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></span><strong>⋮</strong></div>
+      <div class="repo-head"><div class="identity"><svg class="ico repo" viewBox="0 0 24 24"><path d="M4 19V5a3 3 0 0 1 3-3h13v16H7a2 2 0 0 0 0 4h13M18 18v4M8 7h7M8 11h3"/></svg><span>studio-demo / <b>dayboard</b></span><small>Public</small></div><div class="repo-actions"><span><svg class="ico branch" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm1 0c7 0 11-2 11-6m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6Z"/></svg> Fork</span><span><svg class="ico star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg> Star</span></div></div>
+      <div class="tabs"><b><svg class="ico code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg> Code</b><span>◉　Issues</span><span><svg class="ico branch" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm1 0c7 0 11-2 11-6m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6Z"/></svg> Pull requests</span><span>▷　Actions</span></div>
+      <div class="github">
+        <article>
+          <div class="tools"><span><svg class="ico branch" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm1 0c7 0 11-2 11-6m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6Z"/></svg> main ▾</span><div class="find"><svg class="ico search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg> Go to file</div><b id="code"><svg class="ico code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg> Code ▾</b></div>
+          <div class="listing"><div class="commit"><strong>studio-demo</strong> Release v1.0.0 <small>昨天</small></div>
+            <div><svg class="ico folder" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2ZM2 10h20"/></svg><strong>public</strong><span>Add favicon</span><small>2 天前</small></div><div><svg class="ico folder" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2ZM2 10h20"/></svg><strong>src</strong><span>Update board layout</span><small>昨天</small></div><div><svg class="ico file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg><strong>index.html</strong><span>Add app entry</span><small>上周</small></div><div><svg class="ico file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg><strong>package-lock.json</strong><span>Update packages</span><small>昨天</small></div><div><svg class="ico file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg><strong>package.json</strong><span>Release v1.0.0</span><small>昨天</small></div><div><svg class="ico file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></svg><strong>README.md</strong><span>Add quick start</span><small>昨天</small></div>
+          </div>
+          <div class="off pop" id="clone">
+            <div class="tab-line"><b>Local</b><span>Codespaces</span></div>
+            <h3><svg class="ico code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg> Clone</h3>
+            <div class="tab-line"><b>HTTPS</b><span>SSH</span><span>GitHub CLI</span></div>
+            <div class="url">https://github.com/studio-demo/dayboard.git</div>
+            <p><svg class="ico term" viewBox="0 0 24 24"><path d="M2 4h20v16H2Zm4 5 3 3-3 3m6 0h5"/></svg> Open with GitHub Desktop</p>
+            <p id="zip"><svg class="ico zip" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M10 3v2m2 1v2m-2 1v2m2 1v2m-3 1h4v4H9Z"/></svg> Download ZIP</p>
+          </div>
+        </article>
+        <aside><h3>About</h3><div class="cover"><span class="brand"><svg class="ico board" viewBox="0 0 24 24"><path d="M3 4h18v16H3Zm5 5v6m4-6v3m4-3v7"/></svg></span>Dayboard<span></span></div><p>一个轻量的开源任务看板。</p><div class="tags"><span>kanban</span><span>vite</span></div>
+          <div class="guide"><b>快速启动</b><small>需要 Node.js 和 npm</small><code>npm install<br>npm run dev</code></div>
+        </aside>
+      </div>
+      <div id="download" class="off pop"><h3>下载内容</h3><div class="saved"><svg class="ico zip" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M10 3v2m2 1v2m-2 1v2m2 1v2m-3 1h4v4H9Z"/></svg><div><b>dayboard-main.zip</b><p id="transfer">正在下载…</p></div><span class="off" id="locate"><svg class="ico folder" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2ZM2 10h20"/></svg> 在文件夹中显示</span></div><div class="progress"><i></i></div></div>
+    </section>
+    <section class="panel off" id="files">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark"><svg class="ico folder" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2ZM2 10h20"/></svg></span><strong>文件资源管理器</strong><span class="title-divider"></span><span>下载</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="nav"><b>←　→　↑</b><div>此电脑　›　下载<span id="path" class="off">　›　dayboard-main</span></div></div>
+      <div class="ribbon"><span>＋　新建 ▾</span><span>排序 ▾</span><span>查看 ▾</span><b id="extract"><svg class="ico zip" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M10 3v2m2 1v2m-2 1v2m2 1v2m-3 1h4v4H9Z"/></svg> 全部解压缩</b></div>
+      <div class="grid"><aside><span>主页</span><span>桌面</span><b><svg class="ico down" viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v5h16v-5"/></svg> 下载</b><span>文档</span><span>图片</span></aside>
+        <article>
+          <div class="entry labels">名称<span>类型</span></div>
+          <div id="zipped"><div class="entry chosen"><svg class="ico zip" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M10 3v2m2 1v2m-2 1v2m2 1v2m-3 1h4v4H9Z"/></svg> dayboard-main.zip<span>压缩文件夹</span></div></div>
+          <div class="off entry" id="folder"><i class="folder-icon"></i>dayboard-main<span>文件夹</span></div>
+          <div id="sources" class="off"><div class="entry"><i class="folder-icon"></i>public<span>文件夹</span></div><div class="entry"><i class="folder-icon"></i>src<span>文件夹</span></div><div class="entry"><i class="document-icon"></i>index.html<span>HTML 文档</span></div><div class="entry"><i class="document-icon"></i>package-lock.json<span>JSON 文件</span></div><div class="entry"><i class="document-icon"></i>package.json<span>JSON 文件</span></div><div class="entry"><i class="document-icon"></i>README.md<span>Markdown 文件</span></div></div>
+          <div id="blank"></div>
+        </article>
+      </div>
+      <div class="shot-scrim" id="shade"></div>
+      <div class="sheet-dialog" id="dialog"><h2>提取压缩文件夹</h2><p>将文件提取到此位置</p><div class="dest">D:&#92;下载</div><div class="options">☑　完成时显示提取的文件</div><div class="progress off"><i></i></div><div id="confirm" class="primary-button">提取</div></div>
+      <div class="pop off" id="context"><p>查看<span>›</span></p><p>排序方式<span>›</span></p><p>刷新</p><p id="openTerm"><svg class="ico term" viewBox="0 0 24 24"><path d="M2 4h20v16H2Zm4 5 3 3-3 3m6 0h5"/></svg> 在终端中打开</p><p>显示更多选项</p></div>
+    </section>
+    <section class="panel off" id="terminal">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark"><svg class="ico term" viewBox="0 0 24 24"><path d="M2 4h20v16H2Zm4 5 3 3-3 3m6 0h5"/></svg></span><strong>Windows PowerShell</strong><span class="title-divider"></span><span>dayboard-main</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <article>
+        <div class="command">PS D:&#92;下载&#92;dayboard-main&gt; <b id="install"></b><i class="caret" id="caret1"></i></div>
+        <div id="busy" class="off"><b id="spin">/</b> <span id="pkg">resolving dependencies</span></div>
+        <div id="installed" class="off">added 64 packages, and audited 65 packages in 2s<br>found <em>0 vulnerabilities</em></div>
+        <div id="devLine" class="command off">PS D:&#92;下载&#92;dayboard-main&gt; <b id="dev"></b><i class="caret" id="caret2"></i></div>
+        <div id="logs" class="off">&gt; dayboard@1.0.0 dev<br>&gt; vite</div>
+        <div id="ready" class="off"><strong>VITE</strong>　ready in <b>318 ms</b></div>
+        <div id="live" class="off"><em>➜</em>　Local:　<a id="link">http://localhost:5173/</a></div>
+        <div id="ctrl" class="off">按住 Ctrl 并单击以打开链接</div>
+      </article>
+    </section>
+    <section class="panel off" id="preview">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark"><svg class="ico board" viewBox="0 0 24 24"><path d="M3 4h18v16H3Zm5 5v6m4-6v3m4-3v7"/></svg></span><strong>Dayboard</strong><span class="title-divider"></span><span>小亮的选题看板</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="nav"><b>←　→　↻</b><div>localhost:5173</div><span class="downloads"><svg class="ico down" viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></span><strong>⋮</strong></div>
+      <div id="loader"></div>
+      <div id="board" class="off">
+        <div class="top"><span class="brand"><svg class="ico board" viewBox="0 0 24 24"><path d="M3 4h18v16H3Zm5 5v6m4-6v3m4-3v7"/></svg></span><strong>Dayboard</strong><span></span><h1>小亮的选题看板</h1><b>＋　新建卡片</b></div>
+        <div class="lanes">
+          <div class="lane"><h2>选题池 <small>2</small> <span>＋</span></h2>
+            <div class="card"><div class="art"><i></i><i></i><i></i><i></i></div><b>AI 旅行规划实测</b><small>工具测评</small></div>
+            <div class="card"><b>一张截图生成表格</b><small>效率技巧</small></div>
+          </div>
+          <div class="lane"><h2>制作中 <small id="making">2</small><span>＋</span></h2>
+            <div id="task" class="card"><b>如何安装开源项目</b><small>实操教程</small></div>
+            <div id="stay" class="card"><b>让 AI 整理桌面</b><small>工作流</small></div>
+          </div>
+          <div class="lane" id="done"><h2>已完成 <small id="finished">1</small><span>＋</span></h2>
+            <div class="card"><b>三款 AI 搜索工具对比</b><small>工具测评</small></div>
+            <div id="target"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script type="application/json" id="keys">{"firstEnter":14.23,"secondEnter":17.97,"commands":[["#install","npm install",[12.79,12.91,13,13.16,13.29,13.38,13.49,13.62,13.72,13.85,13.94]],["#dev","npm run dev",[16.58,16.7,16.78,16.91,17.01,17.13,17.19,17.3,17.42,17.53,17.62]]]}</script>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="26" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"code":1.23,"zip":2.74,"locate":4.81,"extract":6.23,"confirm":7.52,"select":9.41,"open":9.61,"context":10.8,"terminal":11.91,"visit":20.87,"grab":22.65,"drop":23.83}</script>
+  <script>
+    const { timeline: tl, cursor, point, move, click, show, hide, tap, appear, write, finish } = startWorkflow();
+    const hover = (selector, at, color='#daeaff') => tl.to(selector,{backgroundColor:color,duration:0.13},at);
+    hover('#code',1.01,'#126432');
+    tap('code','#code',0.79);
+    appear('#clone',1.34,0.25);
+    hover('#zip',2.4);
+    tap('zip','#zip',0.86);
+    hide('#clone',2.86);
+    hover('#code',2.87,'#1d843e');
+    hover('#web .downloads',2.94,'#c8dcff');
+    appear('#download',3.05);
+    tl.to('#download .progress i',{scaleX:1,duration:0.84,ease:'sine.inOut'},3.14);
+    tl.set('#transfer',{textContent:'1.8 MB · 已完成'},4.0);
+    show('#locate',4.01);
+    hover('#locate',4.57,'#cde2ff');
+    tap('locate','#locate',0.78);
+    hide('#download',4.94);
+    appear('#files',5.03);
+    hover('#extract',6.01,'#c9deff');
+    tap('extract','#extract',0.85);
+    show('#shade',6.33);
+    appear('#dialog',6.42);
+    tap('confirm','#confirm',0.73);
+    tl.set('#confirm',{textContent:'提取中…'},7.63);
+    show('#dialog .progress',7.66);
+    tl.to('#dialog .progress i',{scaleX:1,duration:0.71,ease:'power1.inOut'},7.72);
+    hide(['#dialog','#shade','#extract'],8.5);
+    tl.to('#zipped',{y:68,duration:0.22,ease:'power2.out'},8.51);
+    tl.to('#zipped .entry',{backgroundColor:'#fffefa',duration:0.17},8.5);
+    show('#folder',8.61);
+    tap('select','#folder',0.8,213,36);
+    hover('#folder',9.42);
+    click('open',point('#folder',213,36));
+    hide(['#folder','#zipped'],9.71,0.08);
+    show(['#path','#sources'],9.8);
+    tap('context','#blank',0.73);
+    appear('#context',10.91,0.19);
+    hover('#openTerm',11.68);
+    tap('terminal','#openTerm',0.52);
+    hide('#context',12);
+    appear('#terminal',12.14);
+    move({x:1517,y:710},12.34,0.72);
+    const keys = JSON.parse(document.querySelector('#keys').textContent);
+    tl.set('#caret1',{opacity:0},12.49);
+    tl.set('#caret1',{opacity:1},12.68);
+    
+    tl.set('#caret1',{opacity:0},keys.firstEnter);
+    tl.set('#caret2',{opacity:0},keys.secondEnter);
+    keys.commands.forEach(([selector,command,times])=>{
+      Array.from(command).forEach((_,i)=>tl.set(selector,{textContent:command.slice(0,i+1)},times[i]));
+    });
+    show('#busy',14.32);
+    Array.from('—\\|/—\\|/—\\|/').forEach((char,i)=>tl.set('#spin',{textContent:char},14.36+0.105*i));
+    tl.set('#pkg',{textContent:'installing packages…'},14.88);
+    tl.set('#pkg',{textContent:'auditing packages…'},15.48);
+    hide('#busy',15.73,0.08);
+    show('#installed',15.84);
+    show('#devLine',16.35);
+    show('#logs',18.09);
+    appear('#ready',18.6,0.25);
+    show('#live',18.91);
+    move(point('#link',273,27),19.41,0.84);
+    tl.set('#link',{textDecoration:'underline'},20.18);
+    show('#ctrl',20.21);
+    click('visit',point('#link',273,27));
+    hide('#ctrl',20.97);
+    appear('#preview',21.03);
+    tl.to('#loader',{scaleX:1,duration:0.44},21.14);
+    hide('#loader',21.6);
+    show('#board',21.46);
+    tl.fromTo('.lane',{opacity:0,y:22},{opacity:1,y:0,stagger:0.075,duration:0.28,ease:'power2.out'},21.48);
+    const grip = point('#task',245,69);
+    const goal = point('#target',245,69);
+    move(grip,21.89,0.61);
+    click('grab',grip);
+    tl.to('#task',{rotation:2.2,scale:1.035,boxShadow:'8px 12px 0px #15151555',duration:0.17},22.69);
+    tl.to('#target',{borderColor:'#328870',backgroundColor:'#9fe7d2',duration:0.22},22.85);
+    const middle = {x:(goal.x+grip.x)*0.5,y:grip.y+37};
+    for(const [target,offset] of [[cursor,{x:0,y:0}],['#task',grip]]) {
+      tl.to(target,{x:middle.x-offset.x,y:middle.y-offset.y,duration:0.46,ease:'power1.in'},22.78);
+      tl.to(target,{x:goal.x-offset.x,y:goal.y-offset.y,duration:0.47,ease:'power1.out'},23.24);
+    }
+    tl.to('#stay',{y:-164,duration:0.35,ease:'power2.inOut'},23.26);
+    click('drop',goal);
+    tl.to('#task',{scale:1,rotation:0,boxShadow:'4px 4px 0px #151515',duration:0.19},23.84);
+    hide('#target',23.87);
+    tl.set('#making',{textContent:'1'},23.89);
+    tl.set('#finished',{textContent:'2'},23.89);
+    tl.to('#finished',{scale:1.32,backgroundColor:'#a5eedb',duration:0.17,yoyo:true,repeat:1},23.9);
+    move({x:1695,y:851},24.11,0.58);
+    finish();
+  </script>
+</body>
+</html>

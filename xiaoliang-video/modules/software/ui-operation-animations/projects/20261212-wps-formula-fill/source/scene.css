@@ -1,0 +1,24 @@
+.wps-window .titlebar { background: var(--mint); }
+.sheet-mark { background: #285F48; }
+.sheet-tabs { flex: none; display: flex; align-items: center; gap: 39px; height: 67px; padding: 0 29px; border-bottom: 2px solid #1515153B; background: #FFFDFA; }
+.sheet-tabs strong { display: flex; align-items: center; align-self: stretch; border-bottom: 4px solid #285F48; color: #285F48; }
+.formula-panel { flex: none; display: grid; grid-template-columns: 151px 57px 1fr; align-items: center; height: 61px; padding: 0 18px; background: var(--paper); border-bottom: 2px solid #15151565; }
+#name-box { display: grid; place-items: center; min-height: 40px; border: 2px solid #15151550; border-radius: 6px; font: 25px var(--mono); }
+.formula-panel i { color: #285F48; text-align: center; font: italic 26px Georgia, serif; }
+#formula { height: 42px; padding: 4px 13px; border: 2px solid #15151550; border-radius: 6px; background: #FFFDFA; color: #174994; font: 27px var(--mono); }
+.grid-wrap { position: relative; flex: 1; overflow: hidden; background: #FFFDFA; }
+table { width: 100%; table-layout: fixed; border-spacing: 0; color: var(--ink); font-size: 27px; }
+.numbers { width: 81px; }.items { width: 400px; }.numeric { width: 256px; }.totals { width: 302px; }
+th, td { border-right: 2px solid #15151532; border-bottom: 2px solid #15151532; }
+th { text-align: center; background: #F2EEE8; color: #4D566D; font: 23px var(--mono); }
+thead tr { height: 50px; }
+tbody tr { height: 65px; }
+td { padding: 0 22px; }
+.field-labels td { background: #E8F6EE; font-weight: 750; }
+.field-labels td:last-child { background: #FFFDFA; }
+.numeric-cell { text-align: right; font: 31px var(--mono); font-variant-numeric: tabular-nums; }
+.total-cell { background: #F2F8F3; }
+.range, .next-cell { position: absolute; z-index: 1; border: 4px solid var(--blue); opacity: 0; pointer-events: none; }
+.range i { position: absolute; width: 13px; height: 13px; bottom: -8px; right: -8px; border: 2px solid var(--paper); background: var(--ink); }
+.sheet-footer { flex: none; height: 57px; display: flex; align-items: center; justify-content: space-between; padding-inline: 20px; border-top: 3px solid var(--ink); background: var(--paper); color: #46516A; font-size: 22px; }
+.sheet-page { padding: 6px 14px; border: 2px solid #285F48; border-radius: 9px; background: var(--mint); color: var(--ink); font-weight: 650; }

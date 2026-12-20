@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一句话生成露营 PPT</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="../../../runtime/workflow.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+  <script src="../../../runtime/workflow.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="camping-slides" data-start="0" data-duration="14" data-width="1920" data-height="1080">
+    <section class="app-window">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">P</span><strong>AI 演示文稿</strong><span class="title-divider"></span><span>新建演示</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div id="home">
+        <div class="stack"><i></i><i></i><i>✦</i></div>
+        <h1>今天想讲点什么？</h1>
+        <div id="input" class="prompt-box"><div><span id="topic"></span><i class="pen"></i></div><span id="generate" class="primary-button">生成演示文稿</span></div>
+      </div>
+      <div id="outline" class="off"><h2>周末露营计划</h2><div id="topics"></div><div class="progress"><i></i></div></div>
+      <div id="studio" class="off">
+        <div class="strip"><b>周末露营计划.pptx</b><div id="play" class="primary-button">▶　从头放映</div></div>
+        <div class="previews"></div><div class="stage"></div>
+      </div>
+    </section>
+    <div id="screen" class="off"></div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="14" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"focus":1.05,"create":4.31,"play":11.03}</script>
+  <script>
+    const { timeline: tl, cursor, point, move, click, show, hide, tap, appear, write, finish } = startWorkflow();
+    const pages = [
+      ['周末去露营','两天一夜 · 湖畔营地','cover'],
+      ['行程安排','周六搭营，周日看日出','route'],
+      ['装备清单','帐篷、睡袋和营灯','gear'],
+      ['费用预算','4 人同行，每人 150 元','cost']
+    ];
+    const landscape = '<div class="sun"></div><div class="peak"></div><div class="lake"></div><div class="bank"></div><div class="pine p1"></div><div class="pine p2"></div><div class="pine p3"></div><div class="tent"><i></i></div>';
+    const details = [
+      landscape,
+      '<div class="days"><div><b>周六</b>09:00　集合出发<br>11:30　搭建帐篷<br>17:00　湖边野餐</div><div><b>周日</b>06:00　湖边日出<br>08:00　营地早餐<br>10:00　收拾返程</div></div>',
+      '<div class="equipment"><div><i class="camp"></i>双人帐篷 × 2</div><div><i class="bag"></i>睡袋 × 4</div><div><i class="lamp"></i>营灯 × 2</div></div>',
+      '<div class="costs"><b>营位　240 元<i></i></b><b>餐食　200 元<i></i></b><b>交通　160 元<i></i></b></div>'
+    ];
+    pages.forEach(([heading,caption,style],i) => {
+      const slide = '<div class="slide '+style+'"><h2>'+heading+'</h2><p>'+caption+'</p>'+details[i]+'</div>';
+      document.querySelector('#topics').insertAdjacentHTML('beforeend','<div class="line off"><b>'+heading+'</b><span>'+caption+'</span></div>');
+      document.querySelector('.previews').insertAdjacentHTML('beforeend','<div class="thumb off">'+slide+'</div>');
+      document.querySelector('.stage').insertAdjacentHTML('beforeend','<div class="page off">'+slide+'</div>');
+      if (i === 0) document.querySelector('#screen').innerHTML = slide;
+    });
+    tap('focus','#input',0.59,195,53);
+    tl.to('#input',{borderColor:'#2762D5',duration:0.13},1.09);
+    show('.pen',1.13);
+    write('#topic','做一份周末露营计划，4 页 PPT',1.44,2.04);
+    tap('create','#generate',0.62);
+    hide('#home',4.42,0.22);
+    appear('#outline',4.64);
+    move({x:1759,y:645},4.68,0.48);
+    tl.fromTo('.line',{opacity:0,x:-22},{opacity:1,x:0,duration:0.33,ease:'power2.out',stagger:0.34},4.98);
+    tl.to('.progress i',{scaleX:1,duration:2.03,ease:'sine.inOut'},4.88);
+    hide('#outline',7.14);
+    appear('#studio',7.29);
+    pages.forEach((page,i) => {
+      const at = 7.43 + i * 0.78;
+      const thumb = '.thumb:nth-child(' + (i+1) + ')';
+      const card = '.page:nth-child(' + (i+1) + ')';
+      appear(thumb,at,0.26);
+      tl.set(thumb,{outlineColor:'#2762D5'},at);
+      if (i) {
+        hide('.page:nth-child(' + i + ')',at,0.15);
+        tl.set('.thumb:nth-child(' + i + ')',{outlineColor:'transparent'},at);
+      }
+      tl.fromTo(card,{opacity:0,x:18},{opacity:1,x:0,duration:0.24,ease:'power2.out'},at);
+    });
+    tap('play','#play',0.67);
+    appear('#screen',11.13,0.36);
+    hide(cursor,11.24,0.25);
+    tl.fromTo('#screen .sun',{y:70},{y:0,duration:0.95,ease:'power2.out'},11.17);
+    tl.fromTo('#screen .tent',{y:56,opacity:0},{y:0,opacity:1,duration:0.55,ease:'back.out(1.35)'},11.43);
+    tl.fromTo('#screen h2, #screen p',{x:-44,opacity:0},{x:0,opacity:1,duration:0.48,stagger:0.13},11.52);
+    finish();
+  </script>
+</body>
+</html>

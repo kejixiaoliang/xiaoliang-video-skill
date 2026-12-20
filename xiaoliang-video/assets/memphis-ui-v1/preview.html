@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小亮孟菲斯界面 · 功能面板</title>
+<style>
+  body { margin: 0; background: #fffbf0; color: #151515; font: 15px system-ui; }
+  main { min-height: 100svh; display: grid; justify-items: center; align-content: start; gap: 12px; padding-top: 14px; }
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-inline: 10px; }
+  canvas { max-width: 96vw; max-height: 83svh; width: auto; height: auto; border: 2px solid #151515; }
+  button, select { background: #a5eedb; border: 2px solid #151515; border-radius: 8px; padding: 5px 10px; color: inherit; }
+</style>
+<main>
+  <div class="controls">
+    <button id="play" type="button">播放</button>
+    <label>画幅 <select id="aspect"><option>9:16</option><option>16:9</option></select></label>
+    <label>时间 <input id="time" type="range" min="0" max="4" step="0.0333333333" value="0"></label>
+  </div>
+  <canvas aria-label="原创素材整理示意，人物为合成取景占位"></canvas>
+</main>
+<script type="module" src="/preview.mjs"></script>
+</html>

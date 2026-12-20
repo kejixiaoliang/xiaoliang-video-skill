@@ -1,0 +1,65 @@
+.off { opacity: 0; }
+.panel {
+  position: absolute;
+  background: #fffefa;
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 10px 11px var(--ink);
+  overflow: hidden;
+}
+.panel > .titlebar { height: 70px; }
+.app-mark { font-family: var(--mono); }
+h1, h2, h3, p { margin: 0; }
+.prompt-box {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 15px 18px 15px 26px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 6px var(--ink);
+  font-size: 29px;
+  line-height: 1.55;
+}
+.send-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  background: var(--blue);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  color: var(--paper);
+  font: 700 36px/1 var(--mono);
+}
+.pen { display: inline-block; width: 3px; height: 32px; vertical-align: -5px; background: var(--blue); opacity: 0; }
+.chat-bubble {
+  width: fit-content;
+  max-width: 95%;
+  margin-left: auto;
+  background: var(--sky);
+  border: 2px solid var(--ink);
+  padding: 15px 21px;
+  line-height: 1.55;
+  font-size: 28px;
+  border-radius: 18px 18px 4px 18px;
+}
+.subtle { color: #50566c; font-size: 23px; }
+.progress { background: #e4e6ea; height: 14px; border-radius: 7px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--blue); transform-origin: left; transform: scaleX(0); }
+.success { color: #13664c; font-weight: 700; }
+.sheet-file { display: flex; align-items: center; gap: 18px; padding: 21px; border: 2px solid var(--ink); border-radius: 15px; background: #edfbf7; }
+.sheet-file b { font-size: 26px; }
+.sheet-file .app-mark { width: 55px; height: 62px; font-size: 31px; background: #20765c; }
+.sheet-file .primary-button { margin-left: auto; }
+.file-row { display: flex; align-items: center; gap: 22px; padding: 20px 24px; font-size: 26px; border-radius: 10px; }
+.file-row .subtle { margin-left: auto; font: 23px var(--mono); }
+.file-row .document-icon { transform: scale(1.25); }
+#scene .primary-button { min-height: 54px; padding-inline: 23px; font-size: 24px; }
+#scene .dock { height: 80px; gap: 32px; padding: 0 32px; }
+#scene .dock .app-mark { width: 51px; height: 51px; font-size: 28px; }
+.dock-folder { transform: scale(1.2); }
+.dock-home { transform: scale(1.23); }

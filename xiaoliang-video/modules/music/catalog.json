@@ -1,0 +1,17 @@
+[
+  {
+    "id": "daylight",
+    "title": "晴空手记",
+    "summary": "96 BPM，四小节原创合成伴奏。可循环，教程中按口播降低音量。",
+    "tags": [
+      "daylight",
+      "配乐"
+    ],
+    "seconds": 10,
+    "kind": "audio",
+    "version": "v001",
+    "usage": "原创合成",
+    "source": "runtime/audio.mjs",
+    "preview": "modules/music/daylight.wav"
+  }
+]

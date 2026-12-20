@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跨软件操作 · 读书会签到表</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="../../../runtime/workflow.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+  <script src="../../../runtime/workflow.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="archive-summary" data-start="0" data-duration="18" data-width="1920" data-height="1080">
+    <div class="dock"><div class="dock-home"><i></i><i></i><i></i><i></i></div><div id="browserIcon" class="app-mark">◎</div><div class="dock-folder"></div><div class="app-mark" id="codex">›_</div></div>
+    <section id="browser" class="panel off">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">◎</span><strong>浏览器</strong><span class="title-divider"></span><span>文件分享</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="nav"><b>←　→　↻</b><div>share.example / bookclub</div><b>↓</b></div>
+      <section class="share">
+        <div class="books"><i></i><i></i><i></i><strong>✦</strong></div>
+        <h1>周末读书会</h1>
+        <p class="subtle">小满分享了 1 个压缩包</p>
+        <div class="archive"><span>ZIP</span><b>读书会.zip</b><small>32 KB</small></div>
+        <div id="download" class="primary-button">↓　下载文件</div>
+      </section>
+      <div id="transfer" class="sheet-dialog">
+        <b id="transferText">正在下载读书会.zip</b>
+        <div class="progress"><i></i></div>
+        <div id="extract" class="light-button off">解压到当前文件夹</div>
+      </div>
+    </section>
+    <section id="explorer" class="panel off">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">▤</span><strong>文件资源管理器</strong><span class="title-divider"></span><span>下载</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div class="nav"><b>←　→　↑</b><div>此电脑　›　下载<span class="off" id="crumb">　›　读书会</span></div></div>
+      <div class="files">
+        <div class="file-row headings">名称<span class="subtle">大小</span></div>
+        <div class="list" id="downloads">
+          <div id="folder" class="file-row off"><i class="folder-icon"></i>读书会</div>
+          <div class="file-row"><span class="zip">ZIP</span>读书会.zip<span class="subtle">32 KB</span></div>
+          <div id="unpack" class="sheet-dialog"><b>正在解压读书会.zip</b><div class="progress"><i></i></div></div>
+        </div>
+        <div class="list off" id="inside">
+          <div class="file-row" id="csv"><i class="app-mark">X</i>报名名单.csv<span class="subtle">18 KB</span></div>
+          <div class="file-row"><i class="document-icon"></i>活动说明.txt<span class="subtle">21 KB</span></div>
+          <div class="file-row off" id="newfile"><i class="app-mark">X</i>签到表.xlsx<span class="subtle">24 KB</span></div>
+        </div>
+      </div>
+      <div id="fileCount">1 个项目</div>
+    </section>
+    <section id="assistant" class="panel">
+      <header class="titlebar"><div class="title-identity"><span class="app-mark">›_</span><strong>Codex</strong><span class="title-divider"></span><span>新任务</span></div><span class="window-controls"><i></i><i></i><i></i></span></header>
+      <div id="welcome"><span class="app-mark">›_</span><h1>今天要做什么？</h1><p class="subtle">输入任务，或拖入文件</p></div>
+      <div id="compose">
+        <div id="attached" class="off"><i class="app-mark">X</i>报名名单.csv　×</div>
+        <div id="input" class="prompt-box"><div><span id="query"></span><i class="pen"></i></div><span id="send" class="send-btn">↑</span></div>
+      </div>
+      <div id="zone" class="off"><b>松开以添加文件</b></div>
+      <div id="chat" class="off">
+        <div class="chat-bubble"><small>▤　报名名单.csv</small>统计报名人数，生成签到表</div>
+        <div class="reading"><b id="status">正在读取报名名单…</b><div class="progress"><i></i></div></div>
+        <div id="groups" class="off">
+          <div>文学组<i></i><b>8 人</b></div>
+          <div>历史组<i></i><b>5 人</b></div>
+          <div>科普组<i></i><b>3 人</b></div>
+        </div>
+        <div class="sheet-file off" id="result"><i class="app-mark">X</i><b>签到表.xlsx</b><span class="success">✓ 已保存到原文件夹</span></div>
+      </div>
+    </section>
+    <div class="off" id="ghost"><i class="app-mark">X</i>报名名单.csv</div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="18" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"open":0.9,"download":2.26,"extract":4.21,"select":6.22,"enter":6.42,"grab":7.65,"drop":9.2,"focus":10.06,"send":12.99}</script>
+  <script>
+    const { timeline: tl, cursor, point, move, click, show, hide, tap, appear, write, finish } = startWorkflow();
+    tap('open','#browserIcon',0.54);
+    appear('#browser',1.02,0.38);
+    tap('download','#download',0.71);
+    appear('#transfer',2.38);
+    tl.to('#transfer .progress i',{scaleX:1,duration:0.88},2.55);
+    tl.set('#transferText',{textContent:'读书会.zip　✓ 下载完成'},3.45);
+    show('#extract',3.46);
+    tap('extract','#extract',0.51);
+    hide('#transfer',4.31);
+    appear('#explorer',4.4);
+    show('#unpack',4.54);
+    tl.to('#unpack .progress i',{scaleX:1,duration:0.65},4.61);
+    hide('#unpack',5.3);
+    appear('#folder',5.39);
+    tl.set('#fileCount',{textContent:'2 个项目'},5.42);
+    tap('select','#folder',0.55,145,41);
+    tl.to('#folder',{backgroundColor:'#aedfff',duration:0.09},6.22);
+    click('enter',point('#folder',145,41));
+    hide('#downloads',6.5);
+    show(['#inside','#crumb'],6.58);
+    const origin = point('#csv',188,42);
+    const end = point('#input',278,40);
+    move(origin,7.06,0.47);
+    click('grab',origin);
+    tl.to('#csv',{backgroundColor:'#aedfff',duration:0.15},7.65);
+    tl.set('#ghost',{x:origin.x,y:origin.y},7.74);
+    show('#ghost',7.75);
+    for(const target of [cursor,'#ghost']) {
+      tl.to(target,{x:end.x,duration:1.27,ease:'power2.inOut'},7.8);
+      tl.to(target,{y:end.y,duration:1.27,ease:'sine.inOut'},7.8);
+    }
+    show('#zone',8.39);
+    click('drop',end);
+    hide(['#ghost','#zone'],9.21);
+    appear('#attached',9.32);
+    tap('focus','#input',0.39,103,43);
+    show('.pen',10.11);
+    write('#query','统计报名人数，生成签到表',10.31,1.95);
+    tap('send','#send',0.59);
+    hide(['#welcome','#compose'],13.03);
+    appear('#chat',13.14);
+    move({x:1741,y:859},13.29,0.49);
+    tl.to('.reading i',{scaleX:1,duration:1.09,ease:'sine.inOut'},13.32);
+    tl.set('#status',{textContent:'共 16 人报名，分为 3 组'},14.43);
+    show('#groups',14.46);
+    tl.fromTo('#groups i',{scaleX:0},{scaleX:1,duration:0.53,stagger:0.11,ease:'power2.out'},14.51);
+    appear('#result',15.33);
+    appear('#newfile',15.53);
+    tl.set('#fileCount',{textContent:'3 个项目'},15.61);
+    tl.to('#csv',{backgroundColor:'#fffefa',duration:0.18},15.46);
+    finish();
+  </script>
+</body>
+</html>

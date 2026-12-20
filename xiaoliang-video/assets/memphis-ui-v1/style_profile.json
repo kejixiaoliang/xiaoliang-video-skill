@@ -1,0 +1,46 @@
+{
+  "id": "xiaoliang-memphis-ui",
+  "version": 1,
+  "status": "approved",
+  "approved_on": "2026-12-02",
+  "scope": "全片唯一视觉规范。真实产品界面保留原色和交互证据，包装沿用小亮风格。",
+  "colors": {
+    "ivory": "#fffbf0",
+    "white": "#fffefa",
+    "ink": "#151515",
+    "blue": "#2762d5",
+    "mint": "#a5eedb",
+    "turquoise": "#2ec4b6",
+    "yellow": "#ffda57",
+    "sky": "#aedfff",
+    "pink": "#ffacc9",
+    "lilac": "#dfc7ff",
+    "orange": "#ffd0ac"
+  },
+  "state_palette": [
+    "mint",
+    "yellow",
+    "sky",
+    "pink",
+    "lilac"
+  ],
+  "portrait_9x16": {
+    "x": 673,
+    "y": 1167,
+    "size": 306,
+    "radius": 50
+  },
+  "caption_9x16": {
+    "center_x": 540,
+    "center_y": 1607,
+    "max_text_width": 846,
+    "font_size": 50,
+    "weight": 600
+  },
+  "preview_aspects": [
+    "9:16",
+    "16:9"
+  ],
+  "name": "小亮孟菲斯风格",
+  "alias": "小亮风格"
+}

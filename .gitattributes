@@ -1,0 +1,7 @@
+# Preserve release bytes on Windows and other platforms.
+xiaoliang-video/** -text
+*.mp4 binary
+*.wav binary
+*.webp binary
+*.jpg binary
+*.png binary

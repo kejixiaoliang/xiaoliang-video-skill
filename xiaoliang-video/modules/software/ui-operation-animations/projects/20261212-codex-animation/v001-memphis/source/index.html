@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex 桌面端操作动画 · 搜索会话</title>
+  <link rel="stylesheet" href="../../../../runtime/desktop.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../../runtime/vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="codex-search" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="wallpaper" aria-hidden="true" data-layout-ignore>
+      <div class="wall-orbit"></div><div class="wall-band"></div><div class="wall-disc"></div>
+    </div>
+    <div class="shortcut" id="shortcut">
+      <div class="codex-icon" aria-hidden="true"><i></i><b></b></div>
+      <span>Codex</span>
+    </div>
+    <div class="dock" aria-hidden="true">
+      <div class="dock-home"><i></i><i></i><i></i><i></i></div>
+      <div class="dock-folder"></div>
+      <div class="codex-icon small" id="dock-app"><i></i><b></b></div>
+    </div>
+
+    <section class="codex-window" id="codex-window" aria-label="Codex 桌面端原创演示界面">
+      <header class="titlebar">
+        <div class="title-identity"><div class="codex-icon small" aria-hidden="true"><i></i><b></b></div><strong>Codex</strong></div>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </header>
+      <div class="codex-workspace">
+        <aside class="sidebar">
+          <div class="sidebar-header"><strong>会话</strong><div class="new-chat"><i aria-hidden="true"></i>新会话</div></div>
+          <div id="search-button" class="search-button"><i class="magnifier" aria-hidden="true"></i>搜索会话</div>
+          <div class="section-label">最近会话</div>
+          <div class="session-list">
+            <div id="sidebar-result" class="session"><i class="chat-symbol" aria-hidden="true"></i>VS Code 终端动画</div>
+            <div class="session"><i class="chat-symbol" aria-hidden="true"></i>Visual Studio 项目设置</div>
+            <div class="session"><i class="chat-symbol" aria-hidden="true"></i>VS 扩展整理</div>
+            <div class="session"><i class="chat-symbol" aria-hidden="true"></i>剪辑脚本清单</div>
+          </div>
+        </aside>
+        <div class="chat-pane">
+          <div class="chat-heading"><span id="chat-title">新会话</span></div>
+          <div id="welcome" class="welcome">
+            <div class="codex-icon" aria-hidden="true"><i></i><b></b></div>
+            <h1>今天想做什么？</h1>
+          </div>
+          <div id="conversation" class="conversation" aria-label="已打开的会话">
+            <div class="message user-message">
+              <div class="message-author">你</div>
+              <div class="message-content">在 VS Code 里怎么打开终端？</div>
+            </div>
+            <div class="message assistant-message">
+              <div class="message-author"><span class="codex-icon small" aria-hidden="true"><i></i><b></b></span>Codex</div>
+              <div class="message-content">点击「终端 → 新建终端」。在底部面板输入 <code>Get-Location</code> 并回车，就能看到当前目录。</div>
+            </div>
+          </div>
+          <div class="composer" aria-hidden="true"><span id="composer-label">输入任务…</span><div class="composer-controls"><i class="attach"></i><i class="send-arrow"></i></div></div>
+        </div>
+      </div>
+      <div id="scrim" class="scrim" aria-hidden="true"></div>
+      <div id="search-dialog" class="search-dialog" aria-label="搜索会话">
+        <div class="search-header"><strong>搜索会话</strong><span>Esc</span></div>
+        <div class="search-field">
+          <i class="magnifier" aria-hidden="true"></i>
+          <div class="search-input"><span id="placeholder">输入关键词</span><span id="query"></span><i id="search-caret" class="search-caret"></i></div>
+        </div>
+        <div class="result-count" id="result-count">4 条会话</div>
+        <div id="search-results" class="search-results">
+          <div class="search-row" id="target-row">
+            <div class="result-row"><i class="chat-symbol" aria-hidden="true"></i><div class="result-description"><strong class="result-title"></strong><span>在 VS Code 里怎么打开终端？</span></div><i class="open-arrow" aria-hidden="true"></i></div>
+          </div>
+          <div class="search-row"><div class="result-row"><i class="chat-symbol" aria-hidden="true"></i><div class="result-description"><strong class="result-title"></strong><span>配置项目与调试环境</span></div></div></div>
+          <div class="search-row"><div class="result-row"><i class="chat-symbol" aria-hidden="true"></i><div class="result-description"><strong class="result-title"></strong><span>整理常用扩展</span></div></div></div>
+          <div class="search-row"><div class="result-row"><i class="chat-symbol" aria-hidden="true"></i><div class="result-description"><strong class="result-title"></strong><span>梳理短视频分镜</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="ring-one" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-two" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-three" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-four" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="pointer" class="pointer" data-layout-ignore aria-hidden="true"><i></i></div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="10" data-track-index="1"></audio>
+  </main>
+
+  <script id="click-timing" type="application/json">{"launchFirst":1.08,"launchSecond":1.27,"openSearch":2.98,"openResult":7.15}</script>
+  <script>
+    const scene = document.querySelector('#scene');
+    const shortcut = document.querySelector('#shortcut');
+    const searchButton = document.querySelector('#search-button');
+    const targetRow = document.querySelector('#target-row');
+    const pointer = document.querySelector('#pointer');
+    const clickTiming = JSON.parse(document.querySelector('#click-timing').textContent);
+    const resultTitles = ['VS Code 终端动画', 'Visual Studio 项目设置', 'VS 扩展整理', '剪辑脚本清单'];
+    const rows = Array.from(document.querySelectorAll('.search-row'), (row, index) => {
+      const title = row.querySelector('.result-title');
+      const match = document.createElement('mark');
+      const remainder = document.createElement('span');
+      remainder.textContent = resultTitles[index];
+      title.append(match, remainder);
+      return { row, match, remainder, title: resultTitles[index] };
+    });
+
+    const pointAt = (element, offsetX, offsetY) => {
+      const box = element.getBoundingClientRect();
+      const origin = scene.getBoundingClientRect();
+      return { x: box.left - origin.left + offsetX, y: box.top - origin.top + offsetY };
+    };
+    const shortcutPoint = pointAt(shortcut, 63, 44);
+    const searchPoint = pointAt(searchButton, 153, 29);
+    const resultPoint = pointAt(targetRow, 434, 35);
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { 'codex-search': timeline };
+
+    function click(ring, point, at) {
+      timeline.fromTo(ring, { ...point, scale: 0.38, opacity: 0.78 },
+        { ...point, scale: 1.25, opacity: 0, duration: 0.27, ease: 'power2.out', immediateRender: false }, at);
+      timeline.to(pointer, { scale: 0.86, duration: 0.042, ease: 'power1.in' }, at);
+      timeline.to(pointer, { scale: 1, duration: 0.085, ease: 'power2.out' }, at + 0.043);
+    }
+
+    timeline.set(pointer, { x: 573, y: 391 }, 0);
+    timeline.to(pointer, { x: 272, y: 190, duration: 0.48, ease: 'power2.inOut' }, 0.28);
+    timeline.to(pointer, { ...shortcutPoint, duration: 0.30, ease: 'power3.out' }, 0.76);
+    timeline.to(shortcut, { backgroundColor: '#AEDFFF', duration: 0.13, ease: 'sine.out' }, 0.94);
+    click('#ring-one', shortcutPoint, clickTiming.launchFirst);
+    click('#ring-two', shortcutPoint, clickTiming.launchSecond);
+    timeline.fromTo('#codex-window', { opacity: 0, x: -24, y: 20, scale: 0.955 },
+      { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.44, ease: 'power3.out' }, 1.41);
+    timeline.to(shortcut, { backgroundColor: 'transparent', duration: 0.15, ease: 'sine.out' }, 1.54);
+    timeline.to('#dock-app', { backgroundColor: '#2762D5', duration: 0.14, ease: 'sine.out' }, 1.61);
+
+    timeline.to(pointer, { x: searchPoint.x - 19, y: searchPoint.y + 19, duration: 0.63, ease: 'power2.inOut' }, 2.11);
+    timeline.to(pointer, { ...searchPoint, duration: 0.12, ease: 'sine.out' }, 2.74);
+    timeline.to(searchButton, { backgroundColor: '#E4EDFF', duration: 0.12, ease: 'sine.out' }, 2.78);
+    click('#ring-three', searchPoint, clickTiming.openSearch);
+    timeline.to('#scrim', { opacity: 1, duration: 0.18, ease: 'sine.out' }, 3.025);
+    timeline.fromTo('#search-dialog', { opacity: 0, y: -13, scale: 0.982 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out' }, 3.04);
+    timeline.to(pointer, { x: 1490, y: 348, duration: 0.74, ease: 'power2.inOut' }, 3.42);
+    timeline.to(searchButton, { backgroundColor: '#FFFBF0', duration: 0.12, ease: 'sine.out' }, 3.58);
+    timeline.set('#search-caret', { opacity: 0 }, 3.88);
+    timeline.set('#search-caret', { opacity: 1 }, 4.14);
+
+    const query = 'VS Code';
+    const keystrokes = [4.28, 4.49, 4.65, 4.90, 5.04, 5.15, 5.29];
+    let previousMatches = rows.length;
+    timeline.set('#placeholder', { opacity: 0 }, keystrokes[0]);
+    keystrokes.forEach((at, index) => {
+      const text = query.slice(0, index + 1);
+      timeline.set('#query', { textContent: text }, at);
+      const filter = text.trim().toLowerCase();
+      const count = rows.filter(result => result.title.toLowerCase().startsWith(filter)).length;
+      for (const result of rows) {
+        if (result.title.toLowerCase().startsWith(filter)) {
+          const length = text.endsWith(' ') && result.title.charAt(text.length - 1) === ' ' ? text.length : filter.length;
+          timeline.set(result.match, { textContent: result.title.slice(0, length) }, at + 0.04);
+          timeline.set(result.remainder, { textContent: result.title.slice(length) }, at + 0.04);
+        }
+      }
+      if (previousMatches !== count) {
+        const disappearing = rows.filter(result => {
+          const name = result.title.toLowerCase();
+          return name.startsWith(text.slice(0, -1).trim().toLowerCase()) && !name.startsWith(filter);
+        });
+        timeline.to(disappearing.map(result => result.row), { height: 0, opacity: 0, duration: 0.18, ease: 'power2.out' }, at + 0.055);
+        timeline.set('#result-count', { textContent: `${count} 条会话` }, at + 0.09);
+        previousMatches = count;
+      }
+    });
+
+    timeline.set('#search-caret', { opacity: 0 }, 5.83);
+    timeline.set('#search-caret', { opacity: 1 }, 6.14);
+    timeline.to(pointer, { ...resultPoint, duration: 0.63, ease: 'power2.inOut' }, 6.25);
+    timeline.to('#target-row .result-row', { backgroundColor: '#AEDFFF', duration: 0.13, ease: 'sine.out' }, 6.80);
+    click('#ring-four', resultPoint, clickTiming.openResult);
+    timeline.to('#search-dialog', { opacity: 0, y: -5, duration: 0.16, ease: 'power1.in' }, 7.20);
+    timeline.to('#scrim', { opacity: 0, duration: 0.18, ease: 'sine.in' }, 7.22);
+    timeline.to('#welcome', { opacity: 0, duration: 0.12, ease: 'sine.in' }, 7.24);
+    timeline.set('#chat-title', { textContent: 'VS Code 终端动画' }, 7.35);
+    timeline.set('#composer-label', { textContent: '继续对话…' }, 7.35);
+    timeline.to('#sidebar-result', { backgroundColor: '#AEDFFF', duration: 0.18, ease: 'sine.out' }, 7.35);
+    timeline.fromTo('#conversation', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.29, ease: 'power2.out' }, 7.41);
+    timeline.to(pointer, { x: 1246, y: 666, duration: 0.48, ease: 'power2.out' }, 7.73);
+
+    if (location.protocol === 'file:') {
+      document.body.classList.add('local-preview');
+      const sound = document.querySelector('#mouse-clicks');
+      const fit = () => scene.style.setProperty('--preview-scale', Math.min(innerWidth / 1920, innerHeight / 1080));
+      const sync = () => timeline.time(sound.currentTime);
+      const stopSync = () => gsap.ticker.remove(sync);
+      const playFrom = seconds => {
+        timeline.pause(seconds);
+        sound.currentTime = seconds;
+        sound.play().catch(() => timeline.play(seconds));
+      };
+      sound.addEventListener('playing', () => gsap.ticker.add(sync));
+      sound.addEventListener('pause', stopSync);
+      sound.addEventListener('ended', stopSync);
+      fit();
+      addEventListener('resize', fit);
+      scene.addEventListener('click', () => playFrom(0));
+      addEventListener('keydown', event => {
+        if (event.code !== 'Space') return;
+        event.preventDefault();
+        if (!sound.paused) sound.pause();
+        else if (timeline.progress() === 1) playFrom(0);
+        else if (timeline.paused()) playFrom(timeline.time());
+        else timeline.pause();
+      });
+      timeline.play(0);
+    }
+  </script>
+</body>
+</html>

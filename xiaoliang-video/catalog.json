@@ -1,0 +1,128 @@
+{
+  "name": "小亮剪辑",
+  "version": "0.5.2",
+  "style": {
+    "name": "小亮风格",
+    "fullName": "小亮孟菲斯风格",
+    "profile": "assets/memphis-ui-v1/style_profile.json",
+    "guide": "references/style_memphis_ui.md"
+  },
+  "rules": [
+    "SKILL.md",
+    "references/style_memphis_ui.md",
+    "references/editing_workflows.md",
+    "references/ui_operation_animation.md",
+    "references/screen_recording.md",
+    "references/editing_review.md",
+    "references/asset_interface.md",
+    "references/maintenance.md",
+    "recipes/overview.md",
+    "references/library.md"
+  ],
+  "modules": [
+    {
+      "id": "software",
+      "name": "软件操作",
+      "icon": "cursor",
+      "summary": "从操作文字制作带真实交互节奏的全动画。",
+      "guide": "modules/software/GUIDE.md",
+      "catalog": "modules/software/catalog.json"
+    },
+    {
+      "id": "motion",
+      "name": "动效组件",
+      "icon": "spark",
+      "summary": "用开场、任务进度和结果特写讲清一件事。",
+      "guide": "modules/motion/GUIDE.md",
+      "catalog": "modules/motion/catalog.json"
+    },
+    {
+      "id": "effects",
+      "name": "音效",
+      "icon": "wave",
+      "summary": "初剪主动标记点击、输入和反馈，配声后随完整口播验收。",
+      "guide": "modules/effects/GUIDE.md",
+      "catalog": "modules/effects/catalog.json"
+    },
+    {
+      "id": "music",
+      "name": "音乐",
+      "icon": "music",
+      "summary": "选配背景音乐并安排人声、停顿和段落。",
+      "guide": "modules/music/GUIDE.md",
+      "catalog": "modules/music/catalog.json"
+    },
+    {
+      "id": "masks",
+      "name": "蒙版",
+      "icon": "mask",
+      "summary": "圆形或圆角小窗保留人物和背景，避开操作目标。",
+      "guide": "modules/masks/GUIDE.md",
+      "catalog": "modules/masks/catalog.json"
+    },
+    {
+      "id": "transitions",
+      "name": "转场",
+      "icon": "swap",
+      "summary": "用共同对象交接前后镜头。",
+      "guide": "modules/transitions/GUIDE.md",
+      "catalog": "modules/transitions/catalog.json"
+    },
+    {
+      "id": "recording",
+      "name": "真实录屏",
+      "icon": "monitor",
+      "summary": "按口播主张选取原生录屏，核对实操证据、可读性与遮挡。",
+      "guide": "modules/recording/GUIDE.md",
+      "catalog": "modules/recording/catalog.json"
+    },
+    {
+      "id": "presenter",
+      "name": "人物合成",
+      "icon": "person",
+      "summary": "以操作为主画面，讲解者在小窗内出入。",
+      "guide": "modules/presenter/GUIDE.md",
+      "catalog": "modules/presenter/catalog.json"
+    },
+    {
+      "id": "diagrams",
+      "name": "图解动画",
+      "icon": "chart",
+      "summary": "用流程、路径和图表表达关系。",
+      "guide": "modules/diagrams/GUIDE.md",
+      "catalog": "modules/diagrams/catalog.json"
+    },
+    {
+      "id": "comparison",
+      "name": "对比展示",
+      "icon": "columns",
+      "summary": "按相同尺度展示前后变化。",
+      "guide": "modules/comparison/GUIDE.md",
+      "catalog": "modules/comparison/catalog.json"
+    },
+    {
+      "id": "speech",
+      "name": "口播粗剪",
+      "icon": "mic",
+      "summary": "定位口误与重复，检查删句后的声音和画面衔接。",
+      "guide": "modules/speech/GUIDE.md",
+      "catalog": "modules/speech/catalog.json"
+    },
+    {
+      "id": "subtitles",
+      "name": "字幕",
+      "icon": "captions",
+      "summary": "单行断句、原声对齐、安全区和产品名首提策略。",
+      "guide": "modules/subtitles/GUIDE.md",
+      "catalog": "modules/subtitles/catalog.json"
+    },
+    {
+      "id": "typography",
+      "name": "文字强调",
+      "icon": "type",
+      "summary": "跟随重音划掉旧选项，突出行动词。",
+      "guide": "modules/typography/GUIDE.md",
+      "catalog": "modules/typography/catalog.json"
+    }
+  ]
+}

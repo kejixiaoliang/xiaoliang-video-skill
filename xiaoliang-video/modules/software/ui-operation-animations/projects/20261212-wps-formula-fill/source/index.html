@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WPS 表格操作动画 · 公式与填充</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="../../../runtime/common.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+  <script src="../../../runtime/motion.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="wps-fill" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+    <section class="app-window wps-window" aria-label="WPS 表格原创演示界面">
+      <header class="titlebar">
+        <div class="title-identity"><span class="app-mark sheet-mark" aria-hidden="true">表</span><strong>WPS 表格</strong><span class="title-divider"></span><span class="title-context">文具采购清单.xlsx</span></div>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </header>
+      <div class="sheet-tabs"><strong>开始</strong><span>插入</span><span>数据</span><span>公式</span></div>
+      <div class="formula-panel"><span id="name-box">A1</span><i>fx</i><div id="formula"></div></div>
+      <div class="grid-wrap" id="grid-wrap">
+        <table aria-label="文具采购清单">
+          <colgroup><col class="numbers"><col class="items"><col class="numeric"><col class="numeric"><col class="totals"><col class="extra"></colgroup>
+          <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+          <tbody id="table-body">
+            <tr class="field-labels"><th>1</th><td>品名</td><td>单价（元）</td><td>数量</td><td>金额（元）</td><td></td></tr>
+          </tbody>
+        </table>
+        <div id="range" class="range" aria-hidden="true"><i id="fill-handle"></i></div>
+        <div id="next-cell" class="next-cell" aria-hidden="true"></div>
+      </div>
+      <footer class="sheet-footer"><span class="sheet-page">采购清单</span><span>100%</span></footer>
+    </section>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="9" data-track-index="1"></audio>
+  </main>
+  <script id="click-timing" type="application/json">{"edit":1.12,"select":4.17,"fill":5.33}</script>
+  <script>
+    const records = [['笔记本', 12.5, 3], ['签字笔', 4, 5], ['笔袋', 18, 2], ['文件夹', 6.5, 4]];
+    const body = document.querySelector('#table-body');
+    for (let index = 0; index < 8; index++) {
+      const row = index + 2;
+      const item = records[index];
+      const content = item ? `<td>${item[0]}</td><td class="numeric-cell">${item[1].toFixed(2)}</td><td class="numeric-cell">${item[2]}</td>` : '<td></td><td></td><td></td>';
+      body.insertAdjacentHTML('beforeend', `<tr><th>${row}</th>${content}<td class="numeric-cell total-cell" id="d${row}"></td><td></td></tr>`);
+    }
+    const { timeline, cursor, point, move, click, type, show, hide, finish } = createDemo();
+    const origin = point('#grid-wrap', 0, 0);
+    const cellOrigin = point('#d2', 0, 0);
+    const d2 = document.querySelector('#d2').getBoundingClientRect();
+    const locationInGrid = { left: cellOrigin.x - origin.x, top: cellOrigin.y - origin.y, width: d2.width, height: d2.height };
+    gsap.set('#range', locationInGrid);
+    gsap.set('#next-cell', { ...locationInGrid, top: locationInGrid.top + d2.height });
+    const cellPoint = point('#d2', 133, 33);
+    const handle = point('#fill-handle', 6, 6);
+    const fillEnd = { x: handle.x, y: handle.y + d2.height * 3 };
+
+    timeline.set(cursor, { x: 706, y: 601 }, 0);
+    move(cellPoint, 0.25, 0.69);
+    click('edit', cellPoint);
+    show('#range', 1.13, 0.10);
+    timeline.set('#name-box', { textContent: 'D2' }, 1.14);
+    timeline.set('#d2', { color: '#174994', textAlign: 'left' }, 2.01);
+    type(['#formula', '#d2'], '=B2*C2', [2.03, 2.18, 2.33, 2.46, 2.61, 2.77]);
+    timeline.set('#d2', { textContent: (records[0][1] * records[0][2]).toFixed(2), color: '#151515', textAlign: 'right' }, 3.23);
+    timeline.set('#formula', { textContent: '' }, 3.23);
+    timeline.set('#name-box', { textContent: 'D3' }, 3.23);
+    timeline.set('#range', { opacity: 0 }, 3.23);
+    timeline.set('#next-cell', { opacity: 1 }, 3.23);
+
+    move({ x: cellPoint.x + 44, y: cellPoint.y + 12 }, 3.54, 0.20, 'power2.out');
+    move(cellPoint, 3.75, 0.26);
+    click('select', cellPoint);
+    timeline.set('#next-cell', { opacity: 0 }, 4.18);
+    timeline.set('#name-box', { textContent: 'D2' }, 4.18);
+    timeline.set('#formula', { textContent: '=B2*C2' }, 4.18);
+    show('#range', 4.18, 0.09);
+    move(handle, 4.49, 0.56);
+    timeline.to('#fill-handle', { backgroundColor: '#2762D5', duration: 0.12 }, 4.99);
+    click('fill', handle);
+    move(fillEnd, 5.49, 0.92);
+    timeline.to('#range', { height: d2.height * records.length, backgroundColor: '#AEDFFF58', duration: 0.92, ease: 'power2.inOut' }, 5.49);
+    for (const [index, item] of records.entries()) {
+      if (index === 0) continue;
+      timeline.set(`#d${index + 2}`, { innerHTML: `<span>${(item[1] * item[2]).toFixed(2)}</span>` }, 6.55);
+    }
+    timeline.set('#name-box', { textContent: 'D2:D5' }, 6.55);
+    timeline.to('#fill-handle', { backgroundColor: '#151515', duration: 0.16 }, 6.58);
+    move({ x: fillEnd.x + 77, y: fillEnd.y + 21 }, 6.94, 0.39, 'power2.out');
+    finish();
+  </script>
+</body>
+</html>

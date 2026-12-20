@@ -1,0 +1,376 @@
+[
+  {
+    "id": "memphis-opener",
+    "defaults": {
+      "title": "一句话",
+      "sub": "做个网站",
+      "duration": 5
+    },
+    "assets": {}
+  },
+  {
+    "id": "panel",
+    "defaults": {
+      "title": "整理项目文件",
+      "sub": "文件清单.xlsx",
+      "duration": 5,
+      "steps": [
+        "读取资料",
+        "按类型整理",
+        "生成清单"
+      ]
+    },
+    "assets": {}
+  },
+  {
+    "id": "evidence-card",
+    "defaults": {
+      "title": "项目已启动",
+      "sub": "Dayboard",
+      "duration": 5,
+      "camera": [
+        [
+          0,
+          0.508
+        ],
+        [
+          0.96,
+          0.508
+        ],
+        [
+          1.92,
+          0.783
+        ]
+      ]
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-result.png"
+    },
+    "layout": "desktop"
+  },
+  {
+    "id": "portrait-pip",
+    "defaults": {
+      "title": "幻灯片放映",
+      "sub": "查看最终效果",
+      "duration": 5,
+      "size": 0.122,
+      "side": "right",
+      "shape": "circle",
+      "hidden": false,
+      "camera": [
+        [
+          0,
+          0.444
+        ],
+        [
+          1.19,
+          0.444
+        ],
+        [
+          1.91,
+          0.836
+        ],
+        [
+          2.16,
+          0.836
+        ],
+        [
+          2.53,
+          0.685
+        ]
+      ],
+      "slideTitle": "周末去露营",
+      "slideSub": "两天一夜 · 湖畔营地"
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-camping-slides/exports/20261213-camping-slides_review_16x9_v001.mp4"
+    },
+    "start": 9,
+    "layout": "desktop"
+  },
+  {
+    "id": "portrait-rounded",
+    "defaults": {
+      "title": "下载项目",
+      "sub": "选择 Download ZIP",
+      "duration": 5,
+      "size": 0.122,
+      "side": "right",
+      "shape": "rounded",
+      "hidden": false,
+      "camera": [
+        [
+          0,
+          0.613
+        ],
+        [
+          1.36,
+          0.613
+        ],
+        [
+          2.33,
+          0.515
+        ],
+        [
+          2.83,
+          0.515
+        ],
+        [
+          3.53,
+          0.731
+        ],
+        [
+          4.04,
+          0.731
+        ],
+        [
+          4.63,
+          0.789
+        ]
+      ]
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/exports/20261213-github-install_review_16x9_v001.mp4"
+    },
+    "start": 0,
+    "layout": "desktop"
+  },
+  {
+    "id": "portrait-split",
+    "defaults": {
+      "title": "安装依赖",
+      "sub": "在终端输入 npm install",
+      "duration": 5,
+      "size": 0.114,
+      "side": "right",
+      "shape": "rounded",
+      "hidden": false,
+      "camera": [
+        [
+          0,
+          0.293
+        ],
+        [
+          0.59,
+          0.293
+        ],
+        [
+          1.6,
+          0.377
+        ],
+        [
+          2.41,
+          0.377
+        ],
+        [
+          3.02,
+          0.29
+        ]
+      ]
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/exports/20261213-github-install_review_16x9_v001.mp4"
+    },
+    "start": 12,
+    "layout": "desktop"
+  },
+  {
+    "id": "result-to-host",
+    "defaults": {
+      "title": "任务看板",
+      "sub": "拖动卡片，更新进度",
+      "duration": 5,
+      "size": 0.122,
+      "side": "left",
+      "shape": "circle",
+      "hidden": false,
+      "top": true,
+      "camera": [
+        [
+          0,
+          0.495
+        ],
+        [
+          1.78,
+          0.495
+        ],
+        [
+          2.71,
+          0.785
+        ]
+      ]
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/exports/20261213-github-install_review_16x9_v001.mp4"
+    },
+    "start": 21,
+    "layout": "desktop"
+  },
+  {
+    "id": "mask-switch",
+    "defaults": {
+      "title": "新建终端",
+      "sub": "选中菜单后输入命令",
+      "duration": 5,
+      "size": 0.122,
+      "side": "right",
+      "shape": "circle",
+      "hidden": false,
+      "camera": [
+        [
+          0,
+          0.266
+        ],
+        [
+          1.23,
+          0.266
+        ],
+        [
+          1.96,
+          0.193
+        ]
+      ]
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/exports/20261212-vscode-animation_review_16x9_v002.mp4"
+    },
+    "start": 3,
+    "layout": "desktop"
+  },
+  {
+    "id": "chapter-divider",
+    "defaults": {
+      "title": "上手实测",
+      "sub": "02",
+      "duration": 5
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-board.png"
+    },
+    "layout": "desktop"
+  },
+  {
+    "id": "screen-focus",
+    "defaults": {
+      "title": "下载项目",
+      "sub": "Code",
+      "duration": 5,
+      "zoom": 2.15,
+      "focusX": 0.619,
+      "focusY": 0.417,
+      "addCursor": false
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-repo.png"
+    },
+    "layout": "desktop"
+  },
+  {
+    "id": "click-loupe",
+    "defaults": {
+      "title": "选择下载方式",
+      "sub": "Download ZIP",
+      "duration": 5,
+      "zoom": 2.15,
+      "focusX": 0.455,
+      "focusY": 0.795,
+      "addCursor": false
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-code.png"
+    },
+    "layout": "desktop"
+  },
+  {
+    "id": "guided-steps",
+    "defaults": {
+      "duration": 5,
+      "steps": [
+        "下载",
+        "解压",
+        "启动"
+      ],
+      "centers": [
+        0.514,
+        0.602,
+        0.221
+      ]
+    },
+    "assets": {
+      "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-code.png",
+      "second": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-extract.png",
+      "third": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-board.png"
+    },
+    "layout": "desktop"
+  },
+  {
+    "id": "paper-flow",
+    "defaults": {
+      "title": "自动整理",
+      "sub": "项目资料",
+      "duration": 5
+    },
+    "assets": {}
+  },
+  {
+    "id": "opinion-fork",
+    "defaults": {
+      "title": "模型运行在哪里？",
+      "sub": "推理请求",
+      "duration": 5,
+      "labelA": "本地运行",
+      "labelB": "云端调用"
+    },
+    "assets": {}
+  },
+  {
+    "id": "data-bars",
+    "defaults": {
+      "title": "每次处理用时",
+      "sub": "分钟",
+      "duration": 5,
+      "valueA": 42,
+      "valueB": 13,
+      "labelA": "手动整理",
+      "labelB": "AI 辅助"
+    },
+    "assets": {}
+  },
+  {
+    "id": "comparison-wipe",
+    "defaults": {
+      "title": "线稿",
+      "sub": "上色后",
+      "duration": 5
+    },
+    "assets": {}
+  },
+  {
+    "id": "dual-proof",
+    "defaults": {
+      "title": "晨光",
+      "sub": "日落",
+      "duration": 5
+    },
+    "assets": {}
+  },
+  {
+    "id": "speech-cut",
+    "defaults": {
+      "title": "打开项目",
+      "sub": "运行一下",
+      "duration": 5
+    },
+    "assets": {}
+  },
+  {
+    "id": "type-mark",
+    "defaults": {
+      "title": "从零开发",
+      "sub": "先找开源项目",
+      "duration": 5
+    },
+    "assets": {}
+  }
+]

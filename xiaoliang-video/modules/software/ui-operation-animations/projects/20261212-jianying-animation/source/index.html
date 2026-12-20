@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>剪映操作动画 · 拖入素材与裁剪</title>
+  <link rel="stylesheet" href="../../../runtime/desktop.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../runtime/vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="jianying-trim" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="wallpaper" data-layout-ignore aria-hidden="true">
+      <div class="wall-orbit"></div><div class="wall-band"></div><div class="wall-disc"></div>
+    </div>
+    <section class="cut-window" aria-label="剪映操作原创演示界面">
+      <header class="titlebar">
+        <div class="title-identity"><span class="cut-mark" aria-hidden="true"><i></i><i></i></span><strong>剪映</strong><span class="title-divider"></span><span>软件操作演示</span></div>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </header>
+      <div class="upper-workspace">
+        <section class="media-bin" aria-label="素材库">
+          <div class="pane-title"><span>媒体素材</span><span class="small-button"><i class="plus-icon" aria-hidden="true"></i>导入</span></div>
+          <div id="media-card" class="media-card">
+            <div class="media-image film-frame" data-frame="56"><span class="media-length">00:10</span></div>
+            <span>Codex 搜索演示.mp4</span>
+          </div>
+        </section>
+        <section class="preview-pane" aria-label="视频预览">
+          <div class="pane-title"><span>预览</span><span class="aspect-label">16:9</span></div>
+          <div class="monitor">
+            <div class="monitor-picture">
+              <div class="preview-empty" id="preview-empty"><i aria-hidden="true"></i><span>时间线暂无素材</span></div>
+              <div class="film-frame preview-image" id="preview-image" data-frame="0" data-preview-frame="0"></div>
+            </div>
+          </div>
+          <div class="preview-bar"><button aria-label="播放" type="button"><i class="play-icon" aria-hidden="true"></i></button><span id="preview-time">00:00:00:00</span></div>
+        </section>
+      </div>
+      <section class="cut-timeline" aria-label="时间线">
+        <div class="pane-title timeline-title"><span>时间线</span><span class="snap-control"><i aria-hidden="true"></i>吸附</span></div>
+        <div class="timeline-tracks">
+          <div class="track-heading top-track-heading"><span>V1</span>主视频</div>
+          <div class="track-heading audio-heading"><span>A1</span>音频</div>
+          <div class="track-area">
+            <div class="ruler" id="ruler" aria-hidden="true"></div>
+            <div class="video-lane" id="video-lane">
+              <div id="lane-hint">将素材拖到这里</div>
+              <div id="drop-target" aria-hidden="true"></div>
+              <div id="clip" class="clip-video" data-duration-seconds="10">
+                <div class="clip-caption"><strong>Codex 搜索演示.mp4</strong><span id="clip-length">00:10:00</span></div>
+                <div class="clip-thumbnails" aria-hidden="true">
+                  <div class="film-frame" data-frame="6"></div><div class="film-frame" data-frame="16"></div><div class="film-frame" data-frame="26"></div><div class="film-frame" data-frame="36"></div><div class="film-frame" data-frame="46"></div><div class="film-frame" data-frame="56"></div><div class="film-frame" data-frame="66"></div><div class="film-frame" data-frame="76"></div><div class="film-frame" data-frame="86"></div><div class="film-frame" data-frame="96"></div>
+                </div>
+                <div class="trim-handle" id="trim-handle" aria-hidden="true"><i></i></div>
+              </div>
+            </div>
+            <div class="audio-lane"></div>
+            <div class="snap-guide" id="snap-guide" aria-hidden="true"></div>
+            <div class="playhead" id="playhead" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div id="drag-ghost" class="drag-ghost" aria-hidden="true"><div class="film-frame" data-frame="56"></div><span>Codex 搜索演示.mp4</span></div>
+    <div id="ring-one" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-two" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="ring-three" class="click-ring" data-layout-ignore aria-hidden="true"></div>
+    <div id="pointer" class="pointer" data-layout-ignore aria-hidden="true"><i></i></div>
+    <div id="resize-pointer" class="resize-pointer" data-layout-ignore aria-hidden="true"><i></i></div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="10" data-track-index="1"></audio>
+  </main>
+
+  <script id="click-timing" type="application/json">{"grabMedia":1.05,"grabTail":4.87,"scrubStart":7.28}</script>
+  <script>
+    const scene = document.querySelector('#scene');
+    const pointer = document.querySelector('#pointer');
+    const resizePointer = document.querySelector('#resize-pointer');
+    const media = document.querySelector('#media-card');
+    const lane = document.querySelector('#video-lane');
+    const ruler = document.querySelector('#ruler');
+    const clip = document.querySelector('#clip');
+    const durationLabel = document.querySelector('#clip-length');
+    const preview = document.querySelector('#preview-image');
+    const previewTime = document.querySelector('#preview-time');
+    const pixelsPerSecond = 92;
+    const originalSeconds = 10;
+    const trimmedSeconds = 7;
+    const clickTiming = JSON.parse(document.querySelector('#click-timing').textContent);
+
+    function setFrame(frame, index) {
+      const column = index % 10;
+      const row = Math.floor(index / 10);
+      frame.style.backgroundPosition = `${column / 9 * 100}% ${row / 9 * 100}%`;
+    }
+    document.querySelectorAll('[data-frame]').forEach(frame => setFrame(frame, Number(frame.dataset.frame)));
+    for (let seconds = 0; seconds <= 16; seconds += 2) {
+      const tick = document.createElement('span');
+      tick.textContent = `00:${String(seconds).padStart(2, '0')}`;
+      tick.style.left = `${seconds * pixelsPerSecond}px`;
+      ruler.append(tick);
+    }
+
+    const pointAt = (element, offsetX, offsetY) => {
+      const box = element.getBoundingClientRect();
+      const origin = scene.getBoundingClientRect();
+      return { x: box.left - origin.left + offsetX, y: box.top - origin.top + offsetY };
+    };
+    const mediaPoint = pointAt(media, 122, 97);
+    const dropPoint = pointAt(lane, 46, 52);
+    const tailBefore = pointAt(clip, originalSeconds * pixelsPerSecond - 7, 47);
+    const tailAfter = { x: tailBefore.x - (originalSeconds - trimmedSeconds) * pixelsPerSecond, y: tailBefore.y };
+    const rulerFirst = pointAt(ruler, 4.4 * pixelsPerSecond, 17);
+    const rulerLast = pointAt(ruler, 6.6 * pixelsPerSecond, 17);
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { 'jianying-trim': timeline };
+
+    function click(ring, point, at, cursor = pointer) {
+      timeline.fromTo(ring, { ...point, scale: 0.38, opacity: 0.78 },
+        { ...point, scale: 1.25, opacity: 0, duration: 0.26, ease: 'power2.out', immediateRender: false }, at);
+      timeline.to(cursor, { scale: 0.87, duration: 0.044, ease: 'power1.in' }, at);
+      timeline.to(cursor, { scale: 1, duration: 0.082, ease: 'power2.out' }, at + 0.045);
+    }
+    function moveWithMedia(point, duration, ease, at) {
+      timeline.to(pointer, { ...point, duration, ease }, at);
+      timeline.to('#drag-ghost', { x: point.x - 46, y: point.y - 44, duration, ease }, at);
+    }
+    function timecode(seconds) {
+      const totalFrames = Math.round(seconds * 30);
+      return `00:${String(Math.floor(totalFrames / 30)).padStart(2, '0')}:${String(totalFrames % 30).padStart(2, '0')}`;
+    }
+    const trim = { seconds: originalSeconds };
+    const player = { seconds: 0 };
+    function updateTrim() {
+      clip.style.width = `${trim.seconds * pixelsPerSecond}px`;
+      clip.dataset.durationSeconds = trim.seconds.toFixed(2);
+      durationLabel.textContent = timecode(trim.seconds);
+    }
+    function updatePlayer() {
+      const index = Math.round(player.seconds * 10);
+      setFrame(preview, index);
+      preview.dataset.previewFrame = index;
+      previewTime.textContent = `00:${timecode(player.seconds)}`;
+      document.querySelector('#playhead').style.transform = `translateX(${player.seconds * pixelsPerSecond}px)`;
+    }
+
+    timeline.set(pointer, { x: 620, y: 485 }, 0);
+    timeline.set('#drag-ghost', { x: mediaPoint.x - 46, y: mediaPoint.y - 44 }, 0);
+    timeline.to(pointer, { x: 437, y: 388, duration: 0.39, ease: 'power2.inOut' }, 0.27);
+    timeline.to(pointer, { ...mediaPoint, duration: 0.31, ease: 'power3.out' }, 0.66);
+    timeline.to(media, { backgroundColor: '#E4EDFF', duration: 0.16, ease: 'sine.out' }, 0.89);
+    click('#ring-one', mediaPoint, clickTiming.grabMedia);
+    timeline.to('#drag-ghost', { opacity: 1, duration: 0.14, ease: 'sine.out' }, 1.19);
+    moveWithMedia({ x: mediaPoint.x + 38, y: mediaPoint.y + 125 }, 0.52, 'power2.in', 1.22);
+    moveWithMedia({ x: dropPoint.x + 84, y: dropPoint.y - 77 }, 0.72, 'sine.inOut', 1.74);
+    timeline.to('#drop-target', { opacity: 1, duration: 0.15, ease: 'sine.out' }, 2.45);
+    timeline.to('#snap-guide', { opacity: 1, duration: 0.12, ease: 'sine.out' }, 2.61);
+    moveWithMedia(dropPoint, 0.42, 'power3.out', 2.48);
+    timeline.to('#drag-ghost', { opacity: 0, duration: 0.10, ease: 'sine.in' }, 3.03);
+    timeline.to(['#snap-guide', '#drop-target', '#lane-hint', '#preview-empty'], { opacity: 0, duration: 0.12, ease: 'sine.in' }, 3.03);
+    timeline.to(['#clip', '#preview-image'], { opacity: 1, duration: 0.17, ease: 'sine.out' }, 3.04);
+
+    timeline.to(pointer, { x: tailBefore.x - 110, y: tailBefore.y - 9, duration: 0.83, ease: 'power2.inOut' }, 3.57);
+    timeline.to(pointer, { ...tailBefore, duration: 0.22, ease: 'power3.out' }, 4.40);
+    timeline.set(pointer, { opacity: 0 }, 4.63);
+    timeline.set(resizePointer, { ...tailBefore, opacity: 1 }, 4.63);
+    timeline.to('#trim-handle', { backgroundColor: '#2762D5', duration: 0.12, ease: 'sine.out' }, 4.63);
+    click('#ring-two', tailBefore, clickTiming.grabTail, resizePointer);
+    timeline.to(trim, { seconds: trimmedSeconds, duration: 0.95, ease: 'power2.inOut', onUpdate: updateTrim }, 5.01);
+    timeline.to(resizePointer, { ...tailAfter, duration: 0.95, ease: 'power2.inOut' }, 5.01);
+    timeline.to('#trim-handle', { backgroundColor: '#AEDFFF', duration: 0.12, ease: 'sine.out' }, 6.11);
+    timeline.set(resizePointer, { opacity: 0 }, 6.23);
+    timeline.set(pointer, { ...tailAfter, opacity: 1 }, 6.23);
+
+    timeline.to(pointer, { ...rulerFirst, duration: 0.60, ease: 'power2.inOut' }, 6.51);
+    click('#ring-three', rulerFirst, clickTiming.scrubStart);
+    timeline.to(player, { seconds: 4.4, duration: 0.10, ease: 'power3.out', onUpdate: updatePlayer }, 7.30);
+    timeline.to(pointer, { ...rulerLast, duration: 0.74, ease: 'sine.inOut' }, 7.53);
+    timeline.to(player, { seconds: 6.6, duration: 0.74, ease: 'sine.inOut', onUpdate: updatePlayer }, 7.53);
+    timeline.to(pointer, { x: rulerLast.x + 54, y: rulerLast.y + 37, duration: 0.31, ease: 'power2.out' }, 8.41);
+
+    if (location.protocol === 'file:') {
+      document.body.classList.add('local-preview');
+      const sound = document.querySelector('#mouse-clicks');
+      const fit = () => scene.style.setProperty('--preview-scale', Math.min(innerWidth / 1920, innerHeight / 1080));
+      const sync = () => timeline.time(sound.currentTime);
+      const stop = () => gsap.ticker.remove(sync);
+      const playFrom = seconds => {
+        timeline.pause(seconds);
+        sound.currentTime = seconds;
+        sound.play().catch(() => timeline.play(seconds));
+      };
+      sound.addEventListener('playing', () => gsap.ticker.add(sync));
+      sound.addEventListener('pause', stop);
+      sound.addEventListener('ended', stop);
+      fit();
+      addEventListener('resize', fit);
+      scene.addEventListener('click', () => playFrom(0));
+      addEventListener('keydown', event => {
+        if (event.code !== 'Space') return;
+        event.preventDefault();
+        if (!sound.paused) sound.pause();
+        else if (timeline.progress() === 1) playFrom(0);
+        else if (timeline.paused()) playFrom(timeline.time());
+        else timeline.pause();
+      });
+      timeline.play(0);
+    }
+  </script>
+</body>
+</html>

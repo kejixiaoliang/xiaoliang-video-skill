@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex 浅色桌面端 · 输入和发送</title>
+  <link rel="stylesheet" href="../../../../runtime/desktop.css">
+  <link rel="stylesheet" href="scene.css">
+  <script src="../../../../runtime/vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="scene" data-composition-id="codex-light-input" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+    <div class="window-bar" aria-hidden="true">
+      <i class="glyph split"></i><i class="back"></i><i class="forward"></i><span>File</span><span>Edit</span><span>View</span><span>Help</span>
+      <div class="window-controls-light"><i></i><i></i><i></i></div>
+    </div>
+    <div class="app-shell">
+      <nav class="tool-rail" aria-label="应用导航">
+        <span class="rail-icon current"><i class="glyph home"></i></span>
+        <span class="rail-icon"><i class="glyph media"></i></span>
+        <span class="rail-icon"><i class="glyph calendar"></i></span>
+        <span class="rail-icon"><i class="glyph books"></i></span>
+        <span class="rail-icon"><i class="glyph orbit"></i></span>
+        <span class="rail-icon"><b>···</b></span>
+        <span class="rail-line"></span>
+        <span class="rail-icon"><i class="glyph branch"></i></span>
+        <span class="rail-icon"><i class="glyph tiles"></i></span>
+        <span class="rail-icon"><i class="glyph folder"></i></span>
+        <span class="rail-spacer"></span>
+        <span class="rail-icon"><i class="glyph download"></i></span>
+        <span class="rail-icon"><i class="avatar"></i></span>
+      </nav>
+      <aside class="projects" aria-label="项目和会话">
+        <div class="mode-row"><strong>Codex</strong><i class="down"></i><i class="glyph bell"></i><i class="glyph search"></i></div>
+        <div class="quick"><i class="glyph compose"></i>New chat</div>
+        <div class="quick"><i class="glyph orbit"></i>Dot</div>
+        <div class="project-list">
+          <div class="project"><i class="glyph folder"></i>Design Notes</div>
+          <div class="project"><i class="glyph folder"></i>素材管理</div>
+          <div class="project"><i class="glyph folder"></i>Motion Tests</div>
+          <div class="project"><i class="glyph folder"></i>开发笔记</div>
+          <div class="project"><i class="glyph folder"></i>Demo Workspace</div>
+          <div class="project"><i class="glyph folder"></i>录屏素材</div>
+          <div id="project-home" class="project selected"><i class="glyph folder"></i>Video Lab</div>
+          <div id="new-thread" class="project child new-thread">生成文件清单</div>
+          <div class="project child">讨论软件操作动画</div>
+          <div class="project child">检查样片导出</div>
+          <div class="project child">准备剪辑交接</div>
+          <div class="project child muted">Show more</div>
+          <div class="project following"><i class="glyph folder"></i>Style Library</div>
+          <div class="project"><i class="glyph folder"></i>Frame Tests</div>
+          <div class="project"><i class="glyph folder"></i>Sandbox</div>
+          <div class="project"><i class="glyph folder"></i>Archive</div>
+          <i class="scroll-thumb" aria-hidden="true"></i>
+        </div>
+      </aside>
+      <section class="main-pane" aria-label="Codex 对话区">
+        <div class="thread-bar">
+          <div id="thread-label" class="thread-label">生成文件清单<i class="down"></i></div>
+          <div class="thread-icons"><span id="output-button"><i class="glyph details"></i></span><span><i class="glyph split"></i></span></div>
+        </div>
+        <div id="landing" class="landing">
+          <div class="agent-mark" aria-hidden="true"><i></i><b></b></div>
+          <h1>What should we work on in <span>Video Lab</span>?</h1>
+        </div>
+        <div id="thread" class="thread">
+          <div class="user-message">生成文件清单</div>
+          <div id="activity" class="activity"><i class="glyph folder"></i><span>Read project files</span></div>
+          <div id="answer" class="answer">
+            <p>文件清单已生成，按脚本、素材和导出目录整理。</p>
+            <div class="file-chip"><i class="glyph document"></i><span>project-files.md</span></div>
+          </div>
+        </div>
+        <div id="composer-area" class="composer-area">
+          <div id="environment" class="environment"><i class="glyph laptop"></i>This computer<i class="glyph folder"></i>Video Lab</div>
+          <div id="composer" class="composer">
+            <div id="input" class="input">
+              <span id="hint">Do anything</span><span id="text"></span><span id="phonetic"></span><i id="input-caret" class="input-caret"></i>
+              <div id="candidates" class="candidates"><b id="candidate"></b><span id="alternatives"></span></div>
+            </div>
+            <div class="composer-tools"><i class="glyph plus"></i><span>Approve for me</span><div class="composer-spacer"></div><span class="model">GPT-6.2 Sol <span>High</span></span><i class="glyph mic"></i><div id="submit" class="submit"><i id="waveform" class="glyph waveform"></i><i id="send" class="glyph send"></i><i id="stop" class="glyph stop"></i></div></div>
+          </div>
+        </div>
+        <aside id="output-panel" class="output-panel" aria-label="Outputs and Sources">
+          <div class="panel-heading">Outputs<i class="glyph plus"></i></div>
+          <div class="panel-entry"><i class="glyph document"></i>project-files.md</div>
+          <div class="panel-heading sources">Sources<i class="glyph plus"></i></div>
+          <div class="panel-entry"><i class="glyph folder"></i>Video Lab</div>
+        </aside>
+      </section>
+    </div>
+    <div class="taskbar-light" aria-hidden="true"><div class="task-center"><i class="windows-mark"></i><div class="os-search"><i class="glyph search"></i>搜索</div><i class="app-tile browser"></i><i class="app-tile explorer"></i><i class="app-tile running">›_</i><i class="app-tile terminal">&gt;_</i></div><div class="os-tray"><i class="down"></i><span>中</span><i class="glyph wifi"></i><span>10:42</span></div></div>
+    <div id="pointer" class="pointer" aria-hidden="true" data-layout-ignore><i></i></div>
+    <audio id="mouse-clicks" src="mouse-clicks.wav" preload="auto" data-start="0" data-duration="11" data-track-index="1"></audio>
+  </main>
+
+  <script id="click-timing" type="application/json">{"focus":1.19,"submit":5.91,"showOutput":9.16}</script>
+  <script>
+    const scene = document.querySelector('#scene');
+    const pointer = document.querySelector('#pointer');
+    const clickTiming = JSON.parse(document.querySelector('#click-timing').textContent);
+    const timeline = gsap.timeline({ paused: true });
+    window.__timelines = { 'codex-light-input': timeline };
+
+    function pointAt(selector, horizontal = 0.5, vertical = 0.5) {
+      const box = document.querySelector(selector).getBoundingClientRect();
+      const frame = scene.getBoundingClientRect();
+      return { x: box.left - frame.left + box.width * horizontal, y: box.top - frame.top + box.height * vertical };
+    }
+    const field = pointAt('#input', 0.105, 0.45);
+    const send = pointAt('#submit');
+    const outputs = pointAt('#output-button');
+
+    timeline.set(pointer, { x: 466, y: 573 }, 0);
+    timeline.to(pointer, { x: field.x - 76, y: field.y - 39, duration: 0.71, ease: 'power2.inOut' }, 0.22);
+    timeline.to(pointer, { ...field, duration: 0.15, ease: 'sine.out' }, 0.93);
+    timeline.to('#composer', { borderColor: '#bdcad9', duration: 0.16 }, clickTiming.focus);
+    timeline.set('#input-caret', { opacity: 1 }, clickTiming.focus);
+    timeline.to(pointer, { x: field.x + 375, y: field.y - 72, duration: 0.53, ease: 'power2.inOut' }, 1.37);
+
+    const groups = [
+      { phonetic: 'shengcheng', candidate: '生成', alternatives: '2 声称', times: [1.86, 1.94, 2.03, 2.09, 2.17, 2.25, 2.35, 2.42, 2.49, 2.58], commit: 2.76 },
+      { phonetic: 'wenjian', candidate: '文件', alternatives: '2 稳健', times: [2.94, 3.01, 3.12, 3.20, 3.29, 3.39, 3.49], commit: 3.65 },
+      { phonetic: 'qingdan', candidate: '清单', alternatives: '2 清淡', times: [3.85, 3.94, 4.03, 4.15, 4.23, 4.33, 4.42], commit: 4.56 },
+    ];
+    let entered = '';
+    timeline.set('#hint', { opacity: 0 }, groups[0].times[0]);
+    for (const group of groups) {
+      group.times.forEach((at, index) => timeline.set('#phonetic', { textContent: group.phonetic.slice(0, index + 1) }, at));
+      const readyAt = group.times.at(-1) + 0.015;
+      timeline.set('#candidate', { textContent: `1 ${group.candidate}` }, readyAt);
+      timeline.set('#alternatives', { textContent: group.alternatives }, readyAt);
+      timeline.set('#candidates', { opacity: 1 }, readyAt);
+      entered += group.candidate;
+      timeline.set('#text', { textContent: entered }, group.commit);
+      timeline.set('#phonetic', { textContent: '' }, group.commit);
+      timeline.set('#candidates', { opacity: 0 }, group.commit);
+    }
+    timeline.set('#waveform', { opacity: 0 }, 2.76);
+    timeline.set('#send', { opacity: 1 }, 2.76);
+    timeline.to('#submit', { backgroundColor: '#263850', duration: 0.15 }, 2.76);
+    timeline.to(pointer, { ...send, duration: 0.69, ease: 'power2.inOut' }, 4.91);
+    timeline.to('#submit', { backgroundColor: '#384e6d', duration: 0.11 }, 5.61);
+    timeline.set('#submit', { backgroundColor: '#1b293e' }, clickTiming.submit);
+
+    timeline.to('#landing', { opacity: 0, duration: 0.13 }, 5.96);
+    timeline.to('#environment', { opacity: 0, duration: 0.13 }, 5.96);
+    timeline.set('#text', { textContent: '' }, 5.98);
+    timeline.set('#hint', { opacity: 1, textContent: 'Work with Codex' }, 5.98);
+    timeline.set('#input-caret', { opacity: 0 }, 5.98);
+    timeline.set('#send', { opacity: 0 }, 5.98);
+    timeline.set('#stop', { opacity: 1 }, 5.98);
+    timeline.to('#project-home', { backgroundColor: 'transparent', duration: 0.17 }, 6.02);
+    timeline.to('#new-thread', { height: 38, opacity: 1, duration: 0.17, ease: 'power2.out' }, 6.02);
+    timeline.to(['#thread', '#thread-label'], { opacity: 1, duration: 0.16 }, 6.07);
+    timeline.to(pointer, { x: send.x - 147, y: send.y - 216, duration: 0.45, ease: 'sine.out' }, 6.23);
+    timeline.to('#activity', { opacity: 1, duration: 0.14 }, 6.73);
+    timeline.to('#answer', { opacity: 1, y: 0, duration: 0.23, ease: 'power2.out' }, 7.27);
+    timeline.set('#stop', { opacity: 0 }, 7.5);
+    timeline.set('#waveform', { opacity: 1 }, 7.5);
+    timeline.to('#submit', { backgroundColor: '#3566a6', duration: 0.13 }, 7.50);
+    timeline.to('#output-button', { opacity: 1, duration: 0.15 }, 7.66);
+    timeline.to(pointer, { x: outputs.x - 55, y: outputs.y + 36, duration: 0.78, ease: 'power2.inOut' }, 8.06);
+    timeline.to(pointer, { ...outputs, duration: 0.15, ease: 'sine.out' }, 8.84);
+    timeline.to('#output-button', { backgroundColor: '#e2e9f3', duration: 0.12 }, 8.94);
+    timeline.fromTo('#output-panel', { x: 9, opacity: 0 }, { x: 0, opacity: 1, duration: 0.19, ease: 'power2.out' }, clickTiming.showOutput + 0.03);
+    timeline.to('#thread', { x: -150, duration: 0.21, ease: 'power2.out' }, clickTiming.showOutput + 0.03);
+    timeline.to('#composer-area', { x: -150, duration: 0.21, ease: 'power2.out' }, clickTiming.showOutput + 0.03);
+    timeline.to(pointer, { x: outputs.x - 156, y: outputs.y + 239, duration: 0.43, ease: 'power2.out' }, 9.45);
+
+    if (location.protocol === 'file:') {
+      document.body.classList.add('local-preview');
+      const sound = document.querySelector('#mouse-clicks');
+      const fit = () => scene.style.setProperty('--preview-scale', Math.min(innerWidth / 1920, innerHeight / 1080));
+      const sync = () => timeline.time(sound.currentTime);
+      const stop = () => gsap.ticker.remove(sync);
+      const playFrom = seconds => {
+        timeline.pause(seconds);
+        sound.currentTime = seconds;
+        sound.play().catch(() => timeline.play(seconds));
+      };
+      sound.addEventListener('playing', () => gsap.ticker.add(sync));
+      sound.addEventListener('pause', stop);
+      sound.addEventListener('ended', stop);
+      fit();
+      addEventListener('resize', fit);
+      scene.addEventListener('click', () => playFrom(0));
+      addEventListener('keydown', event => {
+        if (event.code !== 'Space') return;
+        event.preventDefault();
+        if (!sound.paused) sound.pause();
+        else if (timeline.progress() === 1) playFrom(0);
+        else if (timeline.paused()) playFrom(timeline.time());
+        else timeline.pause();
+      });
+      timeline.play(0);
+    }
+  </script>
+</body>
+</html>

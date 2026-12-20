@@ -1,0 +1,27 @@
+#desktops { position:absolute; left:48px; top:130px; display:grid; grid-template-columns:repeat(6,164px); grid-auto-rows:185px; gap:12px 7px; z-index:2; }
+.desk-file, .folder-stack { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; }
+.desk-file b, .folder-stack b { padding:3px 9px; background:#fffbf0ed; border-radius:7px; font-size:23px; font-weight:600; }
+.picture { width:99px; height:79px; border:3px solid var(--ink); border-radius:10px; background:var(--tint); position:relative; box-shadow:4px 5px var(--ink); overflow:hidden; }
+.photo .picture::before { content:''; position:absolute; width:22px; height:22px; border-radius:50%; top:10px; right:12px; background:var(--paper); }
+.photo .picture i { position:absolute; inset:0; background:#34795e; clip-path:polygon(0 78%,34% 32%,64% 75%,84% 51%,100% 70%,100% 100%,0 100%); }
+.doc .picture { width:67px; height:79px; background:#fbfcff; }
+.doc .picture::before { content:''; position:absolute; left:10px; top:16px; width:38px; height:5px; background:var(--blue); box-shadow:0 13px var(--ink),0 26px var(--ink),0 39px var(--ink); }
+.film .picture { background:#3d3456; }
+.film .picture::before { content:''; position:absolute; inset:6px; border-block:5px dashed var(--lilac); }
+.film .picture i { position:absolute; left:37px; top:22px; border:15px solid transparent; border-left:23px solid var(--paper); }
+#folders { position:absolute; top:57px; left:48px; display:flex; gap:60px; }
+.folder-stack { width:250px; justify-content:flex-start; }
+.folder-body { width:115px; height:85px; margin-top:19px; background:var(--yellow); border:4px solid; border-radius:12px; box-shadow:5px 6px var(--ink); position:relative; }
+.folder-body::before { content:''; position:absolute; top:-17px; left:1px; width:46px; height:16px; border:4px solid; border-bottom:0; border-radius:9px 9px 0 0; background:inherit; }
+.folder-body i { position:absolute; inset:14px -4px -4px; border:4px solid; border-radius:10px; background:#ffe494; transform:skew(-6deg); }
+.folder-stack span { font:600 21px "Microsoft YaHei UI"; opacity:0; }
+#assistant { inset:172px 73px auto auto; width:740px; height:648px; z-index:3; }
+.content { padding:38px; }
+.welcome { margin-top:103px; text-align:center; }
+.welcome h1 { font-size:43px; margin-bottom:14px; }
+#input { position:absolute; inset:auto 36px 64px; height:115px; }
+#request { position:absolute; right:36px; top:183px; }
+#task { position:absolute; inset:300px 45px auto; font-size:29px; }
+.progress { margin-block:23px 19px; }
+.record { display:flex; align-items:center; gap:18px; padding:12px 3px; border-bottom:2px solid #15151527; font-size:25px; }
+.record span { margin-left:auto; color:#50566c; }
