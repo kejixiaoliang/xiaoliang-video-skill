@@ -14,9 +14,22 @@ node scripts/smart-reframe.mjs --video screen.mp4 --out review-01
 node scripts/smart-reframe.mjs --video screen.mp4 --srt voice.srt --voice voice.wav --guide regions.json --out review-02
 ```
 
-- **全自动。** 每秒 10 次检查高亮光标、移动箭头和局部变化。合并相邻落点，忽略短暂干扰，尝试保留前后文。长距离同向移动择优合并。急跨屏时可在相邻采样之间直接切换取景，时间轴连续，报告标出切点。找不到可靠目标时保持中心并提示人工指定。隐藏光标、滚动、游戏或密集动画易误判。
-- **口播。** 输入与片段共用零点、已对齐的[单行 SRT](../scripts/captions.mjs)。临近字幕起点可调整启动时间，遇到“看清”“分辨率”等细节提示且目标稳定时可轻推，停顿时可回稳。仅提供音频不会推断语义或重音。SRT 用于控制镜头，不烧进画面。需要保留录屏原声时使用 `--keep-audio`，与 `--voice` 互斥。独立口播和画面需预先对齐，时长差不得超过 80 毫秒。
+- **指针。** 每秒 10 次检查高亮光标、黑白箭头的尖端、轮廓与尾部、局部变化。先以最大宽度 640 像素分析。检测不足且原片宽于 800 像素时再以最高 1920 像素复查箭头。滚动或静止时仍可保留明显箭头。细小指针、文字图标、手形、遮挡和密集动画可能误判。普通箭头取景会考虑识别到的箭身右缘，快速运动仍需检查相邻帧。
+- **操作。** 结合相邻采样区分停留、局部反馈、疑似拖动、快速经过及整页变化。长拖动尝试合并为一次缓移，能同框就停稳。整页变化期间避免额外推近。急跨屏时可能直接换取景，报告标出切点。检测不到可靠目标时保留中心并提示复核。
 - **关键控件。** 自动识别无法保证菜单完整。需要锁定文字、人物窗避让或指定动作回执时，用引导表标明必须看见的区域。多个相邻动作尽量合并为一段。相隔很远时预留转移时间，无法同时容纳时拆分并重看。
+
+### 按口播安排镜头
+
+优先使用与画面共用零点、已对齐的[单行 SRT](../scripts/captions.mjs)。只有中文口播时可指定本机 faster-whisper 模型目录。两种方式互斥。单传 `--voice` 只配音。独立口播需预先与画面对齐，时长差不超过 80 毫秒。保留录屏原声用 `--keep-audio`，与 `--voice` 互斥。
+
+```powershell
+node scripts/smart-reframe.mjs --video screen.mp4 --voice voice.wav --asr-model ./models/whisper-turbo --python python --out voice-01
+node scripts/smart-reframe.mjs --video narrated.mp4 --asr-model ./models/whisper-turbo --keep-audio --plan-only --out voice-02
+```
+
+自动识别需另备 Python 环境（已验证 faster-whisper 1.2.1）和可信的多语种 CTranslate2 模型目录，含 model.bin、tokenizer.json、config.json 及配套文件。可用 `--python` 指向该环境的解释器。脚本不下载模型，CPU 离线处理，优先读独立口播，否则读录屏第一条音轨。识别与是否输出声音分别控制。建议按单段处理，解码后的音频在内存中分析。缺少模型时可省略识别选项改用 SRT 或只按画面取景。
+
+按词时点和短语规则判断讲解意图。讲到分辨率、数值等细节且目标稳定时可轻推。对比、全貌、否定指令、阅读结果和选择菜单时尽量保留上下文。拖动或滚动时避免叠加放大。画面提供位置，语音提示时机。脚本无法仅凭控件名称定位屏幕坐标，也不判断语气、实际点击或操作成功。口音、技术词和长句可能导致误识别，重要步骤用已核对的 SRT 或引导表。不会把字幕烧入画面。
 
 ### 引导表
 
@@ -31,11 +44,14 @@ node scripts/smart-reframe.mjs --video screen.mp4 --srt voice.srt --voice voice.
 
 ### 验收信号
 
+先看 `pointers` 的箭头位置和 `actions` 的候选操作区间，再核对 `speechSource`、`speech` 中的类别与 anchor 秒点。自动识别的 cue 号按有效分段从 1 编排。转写原文不写入计划。候选点在画内的比例只反映已检出位置，漏检需对照原片抽查。
+
 打开输出目录。camera.json 记录源哈希、归一化构图、候选点、转移秒点、速度、复核项和音轨策略，camera.ffgraph 为数值取景指令。只分析时生成这两份文件。正式运行另生成 portrait.mp4 及解码检查通过后才写出的 verified.json。画面时序按输出帧率采样，升帧不会补出源片缺失的操作。不要把技术验证当作画面审美或隐私验收。
 
 | 报告提示 | 如何处理 |
 |---|---|
-| no_reliable_target、weak_tracking、candidate_outside | 目视检查候选时点。箭头可能被遮住，变化也可能来自背景。补区域或改用手工取景。 |
+| no_speech、uncertain_speech、uncertain_term | 未听清的部分不触发语义推近。核对口播与时间轴，必要时改传已校对字幕。 |
+| no_reliable_target、weak_tracking、candidate_outside、arrow_clipped | 目视检查候选时点。箭头可能被遮住或右缘被裁，变化也可能来自背景。补区域或改用手工取景。 |
 | review_cut、fast_pan、quick_reverse、frequent_moves、short_hold | 正常速度复看换向和落点。合并动作或拉长过渡，快速切换单独验收。速度以每秒跨过的画幅比例计，直接切换另计。 |
 | split_required、guide_clipped、reading_motion、insufficient_time | 缩小必看区、留出提前移动时间，或拆成两镜。逐帧检查按下和文字出现时刻。 |
 | small_text | 按提供的字高估算输出不足 26 像素。真机确认，必要时单独做近景。未提供字高时不做字号推断。 |

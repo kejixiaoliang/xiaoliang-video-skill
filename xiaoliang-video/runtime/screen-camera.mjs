@@ -1,3 +1,5 @@
+import {classifyActions,compactFollow} from './screen-intent.mjs';
+import {speechIntent} from './screen-speech.mjs';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const median=a=>a.sort((a,b)=>a-b)[a.length>>1];
 const smooth=u=>u*u*u*(10+u*(-15+6*u));
@@ -97,7 +99,7 @@ function joinDrags(keys,points,span,duration){
   for(let i=1;i<keys.length-1;){
     const a=keys[i-1],b=keys[i],c=keys[i+1];
     const left=a.view[0],right=c.view[0],dir=Math.sign(right-left);
-    if(b.cut||c.cut||b.reason!=='highlight'||c.reason!=='highlight'||
+    if(b.cut||c.cut||!['highlight','arrow'].includes(b.reason)||b.reason!==c.reason||
       c.start-b.end>2.4||Math.abs(right-left)<1.2*span||
       (b.view[0]-left)*dir<=0||(right-b.view[0])*dir<=0){i++;continue}
     const track=points.filter(p=>p.time>=b.start&&p.time<=c.end);
@@ -130,10 +132,15 @@ export function planCamera({width,height,duration,samples,cues=[],guide=[],fps=6
   const {span}=geometry(width,height);
   if(!Number.isFinite(duration)||duration<=0||![30,60].includes(fps))throw Error('时长或帧率无效');
   const locks=guideShots(guide,cues,duration);
-  const events=observations(samples,span);
-  const highlights=[];
+  const actions=classifyActions(samples,span,duration);
+  const speech=cues.map(speechIntent);
+  const actionAt=t=>actions.find(a=>a.start<=t&&a.end>t)?.role;
+  const events=observations(samples,span).filter(p=>p.kind!=='change'||actionAt(p.time)!=='viewport-motion');
+  const pointers=[];
   for(let i=0;i<samples.length;i++){
-    if(samples[i].kind==='highlight')highlights.push({time:(i+.5)/10,x:samples[i].x,y:samples[i].y});
+    const s=samples[i];
+    if(s.kind==='highlight'||s.kind==='arrow'&&s.outline)
+      pointers.push({time:(i+.5)/10,x:s.x,y:s.y,right:s.kind==='arrow'?s.right:undefined,kind:s.kind});
   }
   // Look ahead within a continuous action. A return trip inside one crop
   // should not launch two opposing pans. Preserve the whole group when it fits.
@@ -151,6 +158,7 @@ export function planCamera({width,height,duration,samples,cues=[],guide=[],fps=6
   const flags=[];
   const warn=(code,time,detail)=>flags.push({code,time:+time.toFixed(3),detail});
   if(!events.length&&!locks.length)warn('no_reliable_target',0,'保持中心，需人工定位');
+  for(const c of speech)if(c.role==='uncertain')warn('uncertain_term',c.anchor,'关键词置信度低，保持原取景');
   let keys=[];
   function add(view,time,reason,lead=0){
     const prev=keys.at(-1);
@@ -175,14 +183,20 @@ export function planCamera({width,height,duration,samples,cues=[],guide=[],fps=6
       const nearby=events.slice(i,i+3).filter(q=>q.time<until&&q.time-p.time<=.81);
       const safe=p.x>=l+w*.018&&p.x<=l+w*.982&&p.y>=top&&p.y<=top+h;
       const zoomed=w<span*.995;
-      const cue=cues.find(c=>c.start<=p.time*1000&&c.end>p.time*1000);
+      const cue=speech.find(c=>c.start<=p.time&&c.end>p.time);
+      const action=actionAt(p.time);
       const group=band(i,until);
-      const detail=cue&&/放大|细节|参数|字号|看清|数值|分辨率/.test(cue.text)&&p.kind!=='change'&&group.width<span*.73;
+      const moving=action==='viewport-motion'||action==='drag-like'||['drag','scroll'].includes(cue?.role);
+      const detail=cue?.role==='detail'&&p.time>=cue.anchor-.24&&!moving&&
+        p.kind!=='change'&&group.width<span*.73&&group.dwell>=.36;
       const pause=cues.some(c=>c.end/1000<=p.time&&p.time-c.end/1000<.55)&&!cue;
       // A settled cluster after crossing to another panel deserves a modest
       // push-in. Single points, flicker, and slow scrolling do not.
-      const settle=!safe&&!cue&&p.kind!=='change'&&group.dwell>=1.6&&group.width<span*.44;
-      const widen=zoomed&&!detail&&(pause||group.width>span*.84);
+      const settle=!safe&&!cue&&action==='dwell'&&p.kind==='highlight'&&group.dwell>=1.6&&group.width<span*.44;
+      const widen=zoomed&&!detail&&(pause||group.width>span*.84||cue?.role==='overview');
+      // Ignore brief excursions while a menu, feedback or input is being read.
+      if(!safe&&!detail&&(action==='local-feedback'||['input','select','result','hold'].includes(cue?.role))&&
+        nearby.slice(1).some(q=>q.x>=l&&q.x<=l+w)&&Math.abs(p.x-l-w/2)<w*.71)continue;
       if(safe&&!(detail&&!zoomed)&&!widen)continue;
       if(safe&&p.kind==='change')continue;
       const target=frame(group.x,p.y,detail?span/1.09:settle?span/1.055:span,span);
@@ -191,8 +205,8 @@ export function planCamera({width,height,duration,samples,cues=[],guide=[],fps=6
       // A quick return to the current safe area is usually a fly-by.
       if(!detail&&nearby.length<2&&Math.abs(centre-l-w/2)<span*.65)continue;
       const before=keys.length;
-      const anchor=cues.find(c=>Math.abs(c.start/1000-p.time)<.36);
-      const at=anchor?Math.max(lockEnd,anchor.start/1000):p.time;
+      const anchor=detail?cue:speech.find(c=>!['hold','uncertain','narration','scroll','drag'].includes(c.role)&&Math.abs(c.anchor-p.time)<.36);
+      const at=anchor?Math.max(lockEnd,anchor.anchor,p.time-.36):p.time;
       const lead=Math.min(1.04,Math.max(.14,Math.abs(centre-l-w/2)/span*.96));
       add(target,at,detail?'speech-detail':anchor?'speech':widen?'pull-back':settle?'settle':p.kind,lead);
       if(keys.length>before){
@@ -200,9 +214,9 @@ export function planCamera({width,height,duration,samples,cues=[],guide=[],fps=6
         k.start=Math.max(k.start,lockEnd);
         // A cursor can cross a portrait viewport between two samples. Keep the
         // departure and arrival readable instead of whipping across the desktop.
-        if(p.kind==='highlight'&&Math.abs(centre-l-w/2)>span*.68){
+        if(p.kind!=='change'&&Math.abs(centre-l-w/2)>span*.68){
           const inside=(x,v)=>x>=v[0]&&x<=v[0]+v[2];
-          const path=highlights.filter(s=>s.time>=k.start&&s.time<Math.min(k.end,until));
+          const path=pointers.filter(s=>s.time>=k.start&&s.time<Math.min(k.end,until));
           const j=path.findIndex((s,n)=>n>0&&s.time-path[n-1].time<=.15&&
             Math.abs(s.x-path[n-1].x)>span*.56&&inside(path[n-1].x,prev.view)&&inside(s.x,target)&&
             !inside(s.x,prev.view)&&!inside(path[n-1].x,target));
@@ -223,9 +237,9 @@ export function planCamera({width,height,duration,samples,cues=[],guide=[],fps=6
   for(const g of locks){
     follow(g.start-1.1);
     const [x,y,w,h]=g.box;
-    const cue=cues.find(c=>c.cue===g.cue);
+    const cue=speech.find(c=>c.cue===g.cue);
     const desired=g.zoom??(g.textPx&&g.textPx*1920/height<30?1.14:
-      cue&&/数值|选项|分辨率|细节/.test(cue.text)?1.08:1);
+      cue?.role==='detail'?1.08:1);
     const zoom=Math.max(1,Math.min(desired,span/(w+span*.06),1/(h+.04)));
     if(w>span)warn('split_required',g.start,'单镜无法覆盖引导区');
     const prev=keys.at(-1)?.view;
@@ -238,19 +252,25 @@ export function planCamera({width,height,duration,samples,cues=[],guide=[],fps=6
     lockEnd=g.end;
   }
   follow(duration);
-  if(!locks.length&&!cues.length){
-    joinDrags(keys,highlights,span,duration);
-    keys=protectEdges(keys,highlights,duration);
+  if(!locks.length&&(!cues.length||speech.every(c=>['drag','scroll','narration'].includes(c.role)))){
+    joinDrags(keys,pointers,span,duration);
+    const compact=pointers.every(p=>p.kind==='arrow')&&events.some(e=>e.kind==='arrow')&&
+      compactFollow(pointers,span,duration,viewAt);
+    if(compact){
+      keys=compact;
+      for(let j=flags.length-1;j>=0;j--)if(['review_cut','insufficient_time'].includes(flags[j].code))flags.splice(j,1);
+    }else keys=protectEdges(keys,pointers,duration);
   }
-  const tracked=events.filter(p=>p.kind!=='highlight').concat(highlights).sort((a,b)=>a.time-b.time);
+  const tracked=events.filter(p=>p.kind==='change'||(p.kind==='arrow'&&!samples[Math.floor(p.time*10)]?.outline))
+    .concat(pointers).sort((a,b)=>a.time-b.time);
   const stat=audit(keys,{duration,fps,locks,height,events:tracked},warn);
   if(samples.length&&samples.filter(s=>s.kind==='none').length>samples.length*.55)
     warn('weak_tracking',0,'多数时点没有可靠指针或局部变化，复核或指定区域');
-  return {width,height,duration,fps,keys,flags,stat,events,locks};
+  return {width,height,duration,fps,keys,flags,stat,events,locks,actions,speech};
 }
 export function audit(keys,{duration,fps,locks=[],height,events=[]},warn){
   let peak=0,travel=0,missed=0,lastSign=0,turn=-10;
-  const misses=[];
+  const misses=[],edges=[];
   const n=Math.round(duration*fps);
   for(let i=1;i<keys.length;i++){
     const p=keys[i-1].view,k=keys[i],v=k.view;
@@ -282,12 +302,14 @@ export function audit(keys,{duration,fps,locks=[],height,events=[]},warn){
     }
     if(clipped)warn('guide_clipped',g.start,clipped);
     if(small<26)warn('small_text',g.start,Math.round(small));
-    if(keys.slice(1).some(k=>k.start<g.end&&k.end>g.start+.05))warn('reading_motion',g.start,'引导区间内有移动');
+    if(keys.slice(1).some(k=>k.start<g.end-1e-6&&k.end>g.start+.05))warn('reading_motion',g.start,'引导区间内有移动');
   }
   for(const p of events){
     const [x,y,w,h]=viewAt(keys,p.time);
     if(p.x<x||p.x>x+w||p.y<y||p.y>y+h){missed++;misses.push(p.time)}
+    else if(p.right>x+w)edges.push(p.time);
   }
   if(missed)warn('candidate_outside',misses[0],misses);
+  if(edges.length)warn('arrow_clipped',edges[0],edges);
   return {frames:n,cuts:cuts.size,peakScreensPerSecond:+peak.toFixed(4),travelScreens:+travel.toFixed(4),candidates:events.length,missed};
 }

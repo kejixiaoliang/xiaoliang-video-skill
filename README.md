@@ -21,6 +21,20 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.10.0 普通箭头跟随和语音运镜
+
+电脑录屏转竖屏时，自动复查停留、滚动中的黑白箭头。结合指针轨迹和画面变化判断何时保持、何时移动，避免整页滚动时再叠加放大。可查看 `camera.json` 中的指针位置、操作区间、口播提示和检查结果。箭头检出与局部反馈都需要对照原片确认。
+
+在 `xiaoliang-video` 目录运行。前两条只需 Node.js 22 和支持相关滤镜的 FFmpeg。第三条直接分析中文口播，需另备安装了 faster-whisper 的 Python 环境和本地多语种模型，脚本不会下载模型。
+
+```sh
+node scripts/smart-reframe.mjs --video screen.mp4 --out preview-01
+node scripts/smart-reframe.mjs --video screen.mp4 --voice voice.wav --srt voice.srt --out preview-02
+node scripts/smart-reframe.mjs --video screen.mp4 --voice voice.wav --asr-model ./models/whisper-turbo --python python --out preview-03
+```
+
+有校对字幕时优先传 SRT。自动识别与 SRT 二选一。两种方式均要求口播已与录屏对齐。程序按讲解短语和可见目标安排镜头，不保存识别原文。查看[录屏指南](xiaoliang-video/references/screen_recording.md#按口播安排镜头)了解原音轨、低置信度处理和手动区域。
+
 ### v0.9.0 真实录屏智能取景
 
 把已经剪好的电脑录屏转成 9:16 竖屏。镜头根据光标和局部变化判断何时移动。同一组操作尽量保持构图，长距离拖动尽量一次跟完。可用已对齐的 SRT 提示讲解重点，或指定菜单和结果必须保留的区域。

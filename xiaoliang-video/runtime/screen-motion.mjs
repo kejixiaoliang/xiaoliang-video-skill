@@ -14,9 +14,10 @@ export function motionDetector(w,h){
         l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
         sx+=x;sy+=y;changed+=diff[j];
         if(y===t)top++;
-        for(const a of [j-w,j+w,x?j-1:-1,x<w-1?j+1:-1]){
-          if(mask[a]===type){mask[a]=0;queue[n++]=a}
-        }
+        if(mask[j-w]===type){mask[j-w]=0;queue[n++]=j-w}
+        if(mask[j+w]===type){mask[j+w]=0;queue[n++]=j+w}
+        if(x&&mask[j-1]===type){mask[j-1]=0;queue[n++]=j-1}
+        if(x<w-1&&mask[j+1]===type){mask[j+1]=0;queue[n++]=j+1}
       }
       const dx=r-l+1,dy=b-t+1,fill=n/(dx*dy);
       if(dx<4||dy<6||dy>h*.18||dx>w*.1||dy/dx<.82||dy/dx>2.35||fill<.24||fill>.84)continue;
@@ -33,11 +34,30 @@ export function motionDetector(w,h){
           if(type===3?v>85:v<154){border++;if(type===3?v>146:v<100)good++}
         }
       }
-      if(border<dy*.55||good<border*.38)continue;
+      if(border<dy*.55)continue;
       const near=last&&Math.hypot(last.x*w-tipX,last.y*h-t)<dy*.8;
-      if(type!==1&&changed<n*.16&&!near)continue;
+      // A scroll changes most of the background, but a pointer still has a
+      // straight leading edge, widening head and notched lower stem.
+      let shape=0;
+      if(type!==1&&dy>=9&&dy/dx>=1.08&&dy/dx<=2.22){
+        let edge=0,head=0,stem=0,spill=0;
+        const rows=new Uint8Array(dy);
+        for(let k=0;k<n;k++){
+          const j=queue[k],row=((j/w)|0)-t,col=j%w-l;
+          const u=(col+.5)/dx,v=(row+.5)/dy;
+          if(col<=dx*.07&&v<.76)rows[row]=1;
+          if(v<.67&&u<1.45*v+.04)head++;
+          else if(v>.74&&u>.25&&u<.88)stem++;
+          if((v<.6&&u>1.58*v+.12+1/dx)||(v>.87&&u<.23))spill++;
+        }
+        for(const m of rows)edge+=m;
+        if(edge>=Math.floor(dy*.61)&&head>dx*dy*.24&&stem>=dx*dy*.025&&spill<n*.048&&fill<.68)
+          shape=2+Math.min(1,n/220);
+      }
+      if(good<border*(shape ? .17 : .38))continue;
+      if(type!==1&&!shape&&changed<n*.16&&!near)continue;
       const score=(type===1?5:1)+(arrow?1:0)+Math.min(1,changed/n)+Math.min(dy/18,1)+(near ? .4 : 0);
-      list.push({x:tipX/w,y:t/h,score,kind:type===1?'highlight':'arrow'});
+      list.push({x:tipX/w,y:t/h,right:Math.min(1,(r+4)/w),score:score+shape,shape,kind:type===1?'highlight':'arrow'});
     }
     return list;
   }
@@ -57,15 +77,12 @@ export function motionDetector(w,h){
         cells[Math.floor((i%w)*cols/w)+cols*Math.floor(Math.floor(i/w)*rows/h)]++;
       }
     }
-    const candidates=[...components(1),...components(2),...components(3)].sort((a,b)=>b.score-a.score);
+    const highlighted=components(1).sort((a,b)=>b.score-a.score);
+    const candidates=highlighted.length?highlighted:[...components(2),...components(3)].sort((a,b)=>b.score-a.score);
     previous=Buffer.from(rgb);
     const active=count/size;
     const first=candidates[0];
-    if(first&&(first.kind==='highlight'||(active<.12&&first.score>=3.08))){
-      last=first;
-      return {kind:first.kind,x:first.x,y:first.y,active};
-    }
-    last=null;
+    let local;
     // Only consider spatially concentrated changes. A scroll or playing video
     // should not turn the entire screen into a high-confidence target.
     if(active>.00018&&active<.064){
@@ -75,8 +92,14 @@ export function motionDetector(w,h){
         if(Math.abs(i%cols-peak%cols)>2||Math.abs(Math.floor(i/cols)-Math.floor(peak/cols))>2)return;
         sx+=v*(i%cols+.5);sy+=v*(Math.floor(i/cols)+.5);total+=v;
       });
-      if(total>=.58*count)return {kind:'change',x:sx/total/cols,y:sy/total/rows,active};
+      if(total>=.58*count)local=[sx/total/cols,sy/total/rows];
     }
+    if(first&&(first.kind==='highlight'||first.shape||(active<.12&&first.score>=3.08))){
+      last=first;
+      return {kind:first.kind,x:first.x,y:first.y,right:first.right,active,outline:!!first.shape,local};
+    }
+    last=null;
+    if(local)return {kind:'change',x:local[0],y:local[1],active,local};
     return {kind:'none',active};
   };
 }
