@@ -36,7 +36,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v002"
+    "version": "v002",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "ff2f6aa8a28c932f619b4e9bc9693ced42869764a8bcd49cb9bf0daf7e42f745",
+    "share": {
+      "id": "20261212-vscode-animation",
+      "version": "v002",
+      "sha256": "ff2f6aa8a28c932f619b4e9bc9693ced42869764a8bcd49cb9bf0daf7e42f745",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261212-codex-animation/v003-light",
@@ -88,7 +97,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v003"
+    "version": "v003",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "9e50deb67fc3f6e7a61df04b48a4534d0178ede83e64b6ab95ce5d0fb4202fd4",
+    "share": {
+      "id": "20261212-codex-animation/v003-light",
+      "version": "v003",
+      "sha256": "9e50deb67fc3f6e7a61df04b48a4534d0178ede83e64b6ab95ce5d0fb4202fd4",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261212-codex-animation/v002-realistic",
@@ -140,7 +158,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v002"
+    "version": "v002",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "8517c69ee45eb607b82802d04471ac3bbb5c05787d750db7e0d6f93009b59f2f",
+    "share": {
+      "id": "20261212-codex-animation/v002-realistic",
+      "version": "v002",
+      "sha256": "8517c69ee45eb607b82802d04471ac3bbb5c05787d750db7e0d6f93009b59f2f",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261212-codex-animation/v001-memphis",
@@ -181,7 +208,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "6b7e65414290be7275d1c8adbfe39941b08cb17516e05c81ced3546f8a2fe0a5",
+    "share": {
+      "id": "20261212-codex-animation/v001-memphis",
+      "version": "v001",
+      "sha256": "6b7e65414290be7275d1c8adbfe39941b08cb17516e05c81ced3546f8a2fe0a5",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261212-jianying-animation",
@@ -224,7 +260,19 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "7b5b06e79bc7a54244b718ce2e6a60821f78ae2541e7b9a8490c4497134d9a24",
+    "share": {
+      "id": "20261212-jianying-animation",
+      "version": "v001",
+      "sha256": "7b5b06e79bc7a54244b718ce2e6a60821f78ae2541e7b9a8490c4497134d9a24",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    },
+    "dependencies": [
+      "modules/software/ui-operation-animations/projects/20261212-jianying-animation/source/codex-frames.webp"
+    ]
   },
   {
     "id": "20261212-browser-search",
@@ -259,7 +307,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "0f0b506c26fe332448fb1bfcb4837ca79e3e38814990a0b881461592cf6cb87d",
+    "share": {
+      "id": "20261212-browser-search",
+      "version": "v001",
+      "sha256": "0f0b506c26fe332448fb1bfcb4837ca79e3e38814990a0b881461592cf6cb87d",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261212-wps-formula-fill",
@@ -297,7 +354,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "20090b28b700a6d528844902e56d72c21d5c32cc3a7a851ccf035a7ad83bcd6b",
+    "share": {
+      "id": "20261212-wps-formula-fill",
+      "version": "v001",
+      "sha256": "20090b28b700a6d528844902e56d72c21d5c32cc3a7a851ccf035a7ad83bcd6b",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261212-windows-file-move",
@@ -335,7 +401,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "fdc8d879ab89c9c8ed928ce43361b4055f1fcbdf762eceef98d73f3688c55bc7",
+    "share": {
+      "id": "20261212-windows-file-move",
+      "version": "v001",
+      "sha256": "fdc8d879ab89c9c8ed928ce43361b4055f1fcbdf762eceef98d73f3688c55bc7",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261212-wechat-send-file",
@@ -372,7 +447,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "10f272d605b2a517b254574695b1eed94e0910bea264e2f7c1b3d29cbc0c6e81",
+    "share": {
+      "id": "20261212-wechat-send-file",
+      "version": "v001",
+      "sha256": "10f272d605b2a517b254574695b1eed94e0910bea264e2f7c1b3d29cbc0c6e81",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261213-desktop-sort",
@@ -410,7 +494,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "7014f0977cee36ebd033ffa62c38a9be5773e37bae736164d8acbbe80d16daf1",
+    "share": {
+      "id": "20261213-desktop-sort",
+      "version": "v001",
+      "sha256": "7014f0977cee36ebd033ffa62c38a9be5773e37bae736164d8acbbe80d16daf1",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261213-screenshot-excel",
@@ -453,7 +546,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "98a76594b6773d13b24354bd2a12e69a35b33d838208ea310b2580f62cb3f47a",
+    "share": {
+      "id": "20261213-screenshot-excel",
+      "version": "v001",
+      "sha256": "98a76594b6773d13b24354bd2a12e69a35b33d838208ea310b2580f62cb3f47a",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261213-camping-slides",
@@ -494,7 +596,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "64cdb2fa45c32ba80c355a3caead295aed3076661e3a686c15c79519003af58a",
+    "share": {
+      "id": "20261213-camping-slides",
+      "version": "v001",
+      "sha256": "64cdb2fa45c32ba80c355a3caead295aed3076661e3a686c15c79519003af58a",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261213-headphone-compare",
@@ -536,7 +647,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "6226cff565bc43b4df7bfb4fafd1103e99a363105e7e7b922dbd6352081b2f43",
+    "share": {
+      "id": "20261213-headphone-compare",
+      "version": "v001",
+      "sha256": "6226cff565bc43b4df7bfb4fafd1103e99a363105e7e7b922dbd6352081b2f43",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261213-archive-summary",
@@ -588,7 +708,16 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "29d3a438c4314cc4474ef0857ea83c0d189df66ea509f2e1db3ebed0adc4bc6a",
+    "share": {
+      "id": "20261213-archive-summary",
+      "version": "v001",
+      "sha256": "29d3a438c4314cc4474ef0857ea83c0d189df66ea509f2e1db3ebed0adc4bc6a",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "20261213-github-install",
@@ -673,6 +802,15 @@
       }
     ],
     "usage": "合成示意",
-    "version": "v001"
+    "version": "v001",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "6942d24fe6641f01bf54605fd88ff9655ecb89fe1a23cf5c3f7b25a317b38df7",
+    "share": {
+      "id": "20261213-github-install",
+      "version": "v001",
+      "sha256": "6942d24fe6641f01bf54605fd88ff9655ecb89fe1a23cf5c3f7b25a317b38df7",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   }
 ]

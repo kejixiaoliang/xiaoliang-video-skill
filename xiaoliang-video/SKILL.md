@@ -9,7 +9,7 @@ description: 用于科技小亮 AGI 的真人口播、口播加真实录屏、�
 
 ## 跨会话使用
 
-先看[目录和入库规则](references/library.md)。默认只从正式模块索引取材。新动效进试样区，创作者确认具体版本才能入库。
+先看[目录和入库规则](references/library.md)。只有核验过的 canReuse 为 true 才能自动选材。可预览、可公开、已入库各自判断。历史待核实样例仅作动作参考。新试样在本地制作，创作者确认具体版本才能入库。
 
 先按本轮范围判断要看哪些模块。读[总索引](catalog.json)，只打开涉及模块的 GUIDE.md 和 catalog.json。按动作及证据匹配内容，不要一次加载全部样片。需要跨模块时参考[组合示例](recipes/overview.md)。
 
@@ -23,6 +23,8 @@ description: 用于科技小亮 AGI 的真人口播、口播加真实录屏、�
 - **做镜头或全片。** 先记「口播触发、主对象、动作、末态」。优先从原片选能支持当前镜头的输入。开头、难讲的镜头和人物交接优先做带原声短样。含实录时按一个固定主窗取景，默认使用录屏中的画面流。[剪辑工作流](references/editing_workflows.md) · [口播加录屏](references/screen_recording.md) · [素材与组件](references/asset_interface.md)
 - **审片或精修。** 定位版本、问题秒点及相邻镜头。按创作者最新反馈确定范围，截图指出一例时查全片同类项。确认只做包装时，以已审镜头、取景、口播和字幕时序为底版，按具体动作设计贴纸、转场与声音。[审片与节奏复查](references/editing_review.md)
 - **只导出。** 从指定或最近确认的版本输出新副本，核对目标规格、时序和音轨。分清高分辨率源素材重渲与成片放大。[分辨率与交付核验](references/editing_workflows.md#按指定规格另行导出)
+
+复剪或导出前按[底版核验](references/editing_workflows.md#底版核验)区分指定文件、指定版本与最近确认版。不要根据 final 文件名、快照号或技术验收推断通过。成片调用 [drawMotion](references/maintenance.md#用自己的镜头替换预览) 时只填本期输入，缺证据先报告缺口，不能切回示例填充。
 
 ## 制作时要落到画面的要求
 

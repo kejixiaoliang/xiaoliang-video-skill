@@ -12,6 +12,15 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/music/daylight.wav"
+    "preview": "modules/music/daylight.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "745f56f1ca5f833d30fcd4964dc1ec497660b83a2789b3fe13c2fd353c3cf220",
+    "share": {
+      "id": "daylight",
+      "version": "v001",
+      "sha256": "745f56f1ca5f833d30fcd4964dc1ec497660b83a2789b3fe13c2fd353c3cf220",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   }
 ]

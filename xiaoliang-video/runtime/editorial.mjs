@@ -6,10 +6,43 @@ const {ink:K,white:W,ivory:I,blue:B,yellow:Y,sky:S,pink:P,mint:G,lilac:L,orange:
 const pi=Math.PI, clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
 const smooth=x=>clamp(x)**2*(3-2*clamp(x));
 const spring=x=>1-(1-clamp(x))**3*Math.cos(5.2*clamp(x));
+// Only an explicit preview can read the demonstration content in shots.json.
+function production(spec,options,assets){
+ const {id,defaults}=spec;
+ const required=[...Object.keys(spec.assets)];
+ if(['dual-proof','comparison-wipe'].includes(id))required.push('main','second');
+ if(id==='chapter-divider')required.push('second');
+ if(defaults.shape&&options.hidden!==true)required.push('subject');
+ for(const key of required){
+   const img=assets[key];
+   if(!img||!(Number(img.videoWidth||img.naturalWidth||img.width)>0&&Number(img.videoHeight||img.naturalHeight||img.height)>0))
+     throw Error(id+' 缺少已解码的 '+key);
+ }
+ if(id==='speech-cut')throw Error('speech-cut 是波形示意，仅支持 preview');
+ const opt={centers:[.5,.5,.5]};
+ for(const key of ['duration','shape','size','side','top','zoom','hidden','addCursor'])
+   if(Object.hasOwn(defaults,key))opt[key]=defaults[key];
+ Object.assign(opt,options);
+ const word=s=>typeof s==='string'&&s.trim().length>0;
+ const keys=defaults.shape||['chapter-divider','guided-steps','screen-focus','click-loupe'].includes(id)?[]:['title','sub'];
+ if(['data-bars','opinion-fork'].includes(id))keys.push('labelA','labelB');
+ if(id==='data-bars'){
+   keys.push('source');
+   for(const k of ['valueA','valueB'])if(!Number.isSafeInteger(opt[k])||opt[k]<0)throw Error(id+' 缺少非负整数 '+k);
+ }
+ for(const key of keys)if(!word(opt[key]))throw Error(id+' 缺少本期 '+key);
+ if(['screen-focus','click-loupe'].includes(id)){
+   for(const key of ['focusX','focusY'])if(!Number.isFinite(opt[key])||opt[key]<0||opt[key]>1)throw Error(id+' 请指定 '+key);
+ }
+ if(defaults.steps&&(!Array.isArray(opt.steps)||opt.steps.length!==3||!opt.steps.every(word)))throw Error(id+' 请提供三个 steps');
+ if(['panel','paper-flow'].includes(id)&&(!Array.isArray(opt.labels)||opt.labels.length!==3||!opt.labels.every(word)))throw Error(id+' 请提供三个文件标识 labels');
+ return opt;
+}
 export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
  const spec=specs.find(m=>m.id===id);if(!spec)throw Error(id);
  const v=aspect==='9:16',w=v?540:960,h=v?960:540,c=canvas.getContext('2d');
- const opt={...spec.defaults,...options},t=clamp(seconds/opt.duration)*5;
+ const preview=options.mode==='preview';
+ const opt=preview?{...spec.defaults,...options}:production(spec,options,assets),t=clamp(seconds/opt.duration)*5;
  if(!['16:9','9:16'].includes(aspect)||!(opt.duration>0)||!Number.isFinite(t))throw Error('检查画幅、时长和时间点');
  if(id==='data-bars'&&![opt.valueA,opt.valueB].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('示例柱图使用非负整数');
  if(opt.steps&&(!Array.isArray(opt.steps)||opt.steps.length!==3))throw Error('请输入三个步骤');
@@ -168,7 +201,7 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
   orbit(w-55,50,149,P);orbit(20,h,130,G);
   sparkle(v?67:553,v?306:102,24);
   put(v?mid:252,v?228:246,pop(.08),-.07,()=>{
-    badge('AI  /  01',-103,-114,137,G,-.08);
+    if(preview||opt.badge)badge(opt.badge||'AI  /  01',-103,-114,137,G,-.08);
     text(title,0,-36,78,K,385);rect(-195,12,390,106,13,Y,4,7);
     text(sub,0,66,78,K,370);ticks(168,-70);
     const prog=gate(1.4);line([-151,135,-151+302*prog,135-7*prog],7,B)
@@ -187,7 +220,7 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
      const ww=v?208:123,hh=v?70:117;
      rect(-ww,-hh,ww*2,hh*2,17,active?[S,L,G][i]:W,3,6);
      const a=v?-129:0,b=v?0:-21;
-     if(i!==1)doc(a,b,.76,-.09,[Y,G,Y][i],i?'XLS':'CSV');
+     if(i!==1)doc(a,b,.76,-.09,[Y,G,Y][i],opt.labels?.[i]??(i?'XLS':'CSV'));
      else{folder(a,b,.55,false);folder(a,b,.55,true)}
      text(opt.steps[i],v?7:0,v?0:67,26,K,154);
      if(done>0)check(ww-30,-hh+27,Y,done);
@@ -215,7 +248,7 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
      const p=gate(2.46,.35);
      c.save();c.globalAlpha=p;
      text(opt.slideTitle,mid-16*(1-p),74,51,'#243b36',w-42);
-     text(opt.slideSub,mid,131,24,'#243b36',w-52);
+     if(opt.slideSub)text(opt.slideSub,mid,131,24,'#243b36',w-52);
      c.restore();
    }
    const show=opt.hidden?0:late?gate(2.7,.46):hide?1-gate(.68,.37)+gate(3.47,.45):gate(.1,.45);
@@ -273,7 +306,7 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
      const ay=loupe?Math.min(h-(v?156:139)-12,py):py;
      if(t>2&&t<2.64)dot(px,ay,9+35*gate(2,.64),null,5*(1-gate(2,.64)),B);
      if(opt.addCursor)cursor(px+(1-gate(.55,1.21))*79+gate(2.25,.43)*41,ay+9+(1-gate(.55,1.21))*70+gate(2.25,.43)*18,.88-.18*Math.sin(gate(2,.25)*pi));
-     put(v?mid:152,v?66:h-43,pop(.23),-.025,()=>badge(v?title:sub,0,0,v?245:212,Y));
+     if(v?title:sub)put(v?mid:152,v?66:h-43,pop(.23),-.025,()=>badge(v?title:sub,0,0,v?245:212,Y));
    }
    break
  }
@@ -286,7 +319,7 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
      const x=mid+(i-1)*(v?161:243),p=gate(1.26+i*.57,.97);
      const cx=mix(x,mid,p)+(i-1)*Math.sin(p*pi)*25,cy=mix(top,by,p)-Math.sin(p*pi)*49;
      if(p<1){c.setLineDash([6,9]);path();c.moveTo(x,top+43);c.quadraticCurveTo(x,by-56,mid,by);ink(null,2.5);c.setLineDash([])}
-     doc(cx,cy,(ss-p*(ss-.58))*pop(.12+i*.18),(.14-.28*p)*(i-1),[G,P,S][i],['CSV','PDF','PPT'][i])
+     doc(cx,cy,(ss-p*(ss-.58))*pop(.12+i*.18),(.14-.28*p)*(i-1),[G,P,S][i],(opt.labels??['CSV','PDF','PPT'])[i])
    }
    folder(mid,by,1.32,true);text(sub,mid-9,by+7,27,K,160);
    check(mid+96,by-47,G,pop(3.42));sparkle(mid-145,by-22,19*pop(3.49),Y);break
@@ -326,7 +359,7 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
     if(length>1)rect(x,y-29,length,58,Math.min(7,length/2),i?G:Y,3,4);
     text(String(Math.round(q*vals[i])),x+length+23,y,40,K,87,'left');
    }
-   badge('示例数据  /  '+sub,mid,v?790:463,227,S);break
+   badge((preview?'示例数据':opt.source)+'  /  '+sub,mid,v?790:463,227,S);break
  }
  case 'dual-proof':case 'comparison-wipe':{
    const both=id==='dual-proof';
@@ -344,7 +377,7 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
        rect(-ww*.5,-hh*.5,ww,hh,17,null,4);
        badge(i?sub:title,-ww*.27,-hh*.5,146,i?Y:G,-.045);
        const p=gate(1.41+i*.91,.41)-gate(3.95,.54);
-       if(p){path();c.ellipse(ww*.196,-hh*.19,ww*.13,hh*.25,-.2,-pi/2,pi*2.04*p-pi/2);ink(null,4)}
+       if(preview&&p){path();c.ellipse(ww*.196,-hh*.19,ww*.13,hh*.25,-.2,-pi/2,pi*2.04*p-pi/2);ink(null,4)}
      })
     }
    }else{

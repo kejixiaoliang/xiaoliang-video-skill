@@ -21,6 +21,14 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.5.3 使用变化
+
+- `drawMotion` 默认使用本期素材。缺少必需的画面、文案或数据来源时停止绘制。旧版示例调用需明确传入 `{mode:'preview'}`，不要把示例参数整批传入成片。
+- 公开样例可以查看。自动选材请用 `node scripts/find-ui-shot.mjs --reusable "安装依赖"`，当前历史样例尚无逐项入库确认，结果可能为空。核对[素材权限](xiaoliang-video/references/library.md)后再用。
+- 复剪前按[底版核验](xiaoliang-video/references/editing_workflows.md#底版核验)区分指定版本和已确认版本。只改配音时可核对视频包、字幕包和改动区间外的音频。
+
+### 使用范围
+
 - [软件操作动画](xiaoliang-video/references/ui_operation_animation.md)中的操作与结果为合成演示。真实测评请按[录屏指南](xiaoliang-video/references/screen_recording.md)保留原始证据。
 - [维护说明](xiaoliang-video/references/maintenance.md)介绍模板、声音和预览渲染。渲染示例还需本机浏览器和 FFmpeg。建议在新目录改编，先检查素材替换与操作时点。
 - 版本号见 [catalog.json](xiaoliang-video/catalog.json)。仓库提供独立 Skill，个人剪辑工程、原始媒体、本地素材库和工作台另行管理。

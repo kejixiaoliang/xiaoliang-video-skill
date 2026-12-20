@@ -12,7 +12,16 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/effects/click.wav"
+    "preview": "modules/effects/click.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "2a0fe4c24954cbba7fe8023de292630c0bbe6c1be2a56d018f557f887e852d81",
+    "share": {
+      "id": "click",
+      "version": "v001",
+      "sha256": "2a0fe4c24954cbba7fe8023de292630c0bbe6c1be2a56d018f557f887e852d81",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "double",
@@ -27,7 +36,16 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/effects/double.wav"
+    "preview": "modules/effects/double.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "bc7476f03d78a842a300ede3f95095ff0789d44126005e9bfcd73cd6f74de695",
+    "share": {
+      "id": "double",
+      "version": "v001",
+      "sha256": "bc7476f03d78a842a300ede3f95095ff0789d44126005e9bfcd73cd6f74de695",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "typing",
@@ -42,7 +60,16 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/effects/typing.wav"
+    "preview": "modules/effects/typing.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "2c7128e2ffd2af2fe82df05e7acbe86fe402b27ce27ce93228d3376a2732332e",
+    "share": {
+      "id": "typing",
+      "version": "v001",
+      "sha256": "2c7128e2ffd2af2fe82df05e7acbe86fe402b27ce27ce93228d3376a2732332e",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "enter",
@@ -57,7 +84,16 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/effects/enter.wav"
+    "preview": "modules/effects/enter.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "9d1f0c217f6acf70d4be92d5339050e194a782c430df134f596ef9f80fd0c8ae",
+    "share": {
+      "id": "enter",
+      "version": "v001",
+      "sha256": "9d1f0c217f6acf70d4be92d5339050e194a782c430df134f596ef9f80fd0c8ae",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "slide",
@@ -72,7 +108,16 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/effects/slide.wav"
+    "preview": "modules/effects/slide.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "d64fee25dff59aa5d556bd9ad5345e45b63a71c32232c98e25a505dda4549ccb",
+    "share": {
+      "id": "slide",
+      "version": "v001",
+      "sha256": "d64fee25dff59aa5d556bd9ad5345e45b63a71c32232c98e25a505dda4549ccb",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "pop",
@@ -87,7 +132,16 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/effects/pop.wav"
+    "preview": "modules/effects/pop.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "c0ba08f03def93ac812aeffc5212f93924a8ff1bcf306285771d8437dfb1c869",
+    "share": {
+      "id": "pop",
+      "version": "v001",
+      "sha256": "c0ba08f03def93ac812aeffc5212f93924a8ff1bcf306285771d8437dfb1c869",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   },
   {
     "id": "success",
@@ -102,6 +156,15 @@
     "version": "v001",
     "usage": "原创合成",
     "source": "runtime/audio.mjs",
-    "preview": "modules/effects/success.wav"
+    "preview": "modules/effects/success.wav",
+    "status": "unverified",
+    "reuse": "reference_only",
+    "contentSha256": "05bfd751b141948d3496b6177e127f612eadf6e502a18d63cf4e0ad9c6db72f3",
+    "share": {
+      "id": "success",
+      "version": "v001",
+      "sha256": "05bfd751b141948d3496b6177e127f612eadf6e502a18d63cf4e0ad9c6db72f3",
+      "evidence": "2026-12-20 创作者授权公开 v0.5.2 独立包中的源码与合成样例，沿用原文件"
+    }
   }
 ]

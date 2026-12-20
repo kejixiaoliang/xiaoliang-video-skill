@@ -41,6 +41,22 @@ J/L 剪法分别让后镜头声音先入、前镜头声音留到后镜头，只�
 - 回看相邻镜头。检查切点是否卡在真正动作、真人窗最终位置是否挡画面、视线方向是否自然、音画过渡是否流畅、结果是否停留到可读。9:16 应在手机尺寸查看，16:9 利用横向空间；检查字幕和平台按钮区域。
 - 素材出处、许可、效果、时间点、已完成与待验证事项写入镜头表。交接给其他剪辑者时，提供预览、素材位置、字幕和关键时间点。按对方能打开的格式交付工程。
 
+## 底版核验
+
+在 Skill 目录运行只读工具 [select-base.mjs](../scripts/select-base.mjs)。下列路径和时间仅作参数示例。
+
+```powershell
+node scripts/select-base.mjs --project "<项目目录>" --version v010
+node scripts/select-base.mjs --project "<项目目录>" --approved
+node scripts/select-base.mjs --file "<用户指定的母版>"
+node scripts/select-base.mjs --project "<项目目录>" --version v010 --audio-only --range 2.5,4.1 --compare "<另存成片>" --ffmpeg "<绝对路径>"
+```
+
+- 指定版本可另存待审副本。指定文件时计算哈希并记录为未核实，不能由此声称已获批。仅要求最近确认版时只用 --approved。证据不足、版本冲突或文件哈希变动时报告缺口，不猜底版。
+- 项目内核对 project.json 和 plans/approval.json 的项目 ID。P2 粗剪、P3 分镜、P7 成片分别留证。final 为当前成片记录，history 按决定先后追加，历史成片写 stage 为 P7 或 scope 为 final。同版本以后来的决定为准。无条件 approved 需有 reviewer、reviewed_on 或 reviewed_at、review_version、export 和 sha256。条件通过、待审或仅通过技术核验均不能代替。
+- 交接记录列项目、剪辑版本、画面与字幕底版 video_base 和 subtitle_base、音频 audio_base、快照 snapshot、哈希、批准范围和检查结果。未填的字段留空并按交付记录补查。新输出重新送审。
+- 只换配音时先不传 --compare 以锁定区间。渲染后加上 --compare 和 --ffmpeg，严格比对视频和内嵌字幕包、时间戳及区间外第一条音轨解码结果。多音轨、外置字幕、片尾没有后段或有损重编码需另作对应核验。再听接缝和上下文，未检查项不得写成通过。
+
 ## 按指定规格另行导出
 
 - 从指定或最近确认的成片、工程或底版开始。只交付新规格时，沿用现有镜头、时间轴、字幕和混音，给导出副本单独命名。4K UHD 横版为 3840 × 2160，竖版为 2160 × 3840。

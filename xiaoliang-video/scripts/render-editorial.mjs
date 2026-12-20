@@ -54,7 +54,7 @@ try{
       for(const [aspect,[width,height]] of Object.entries(ASPECTS)){
         const scale=item.layout==='desktop'?2:1;
         await run('surface.width='+width*scale+';surface.height='+height*scale+';true');
-        const cmd='draw(surface,'+JSON.stringify(item.id)+','+JSON.stringify(aspect)+',t,{},window.media)';
+        const cmd='draw(surface,'+JSON.stringify(item.id)+','+JSON.stringify(aspect)+',t,{mode:"preview"},window.media)';
         if(proof){
           await loadFrames(still,1);if(clip)await run("media.main=movie[0];true");
           const vert=aspect==='9:16';
@@ -76,6 +76,6 @@ try{
       if(clip)for(let n=0;n<150;n++)routes.delete('/'+item.id+'-'+n+'.jpg');
       console.log(item.id,'OK');j++;
     }
-    if(proof)await writeFile(join(resolve(out),'sheet.jpg'),Buffer.from(await run('sheet.toDataURL("image/jpeg",.94).split(",")[1]'),'base64'));
+    if(proof)await writeFile(join(resolve(out),'sheet.jpg'),Buffer.from(await run('sheet.toDataURL("image/jpeg",.94).split(",")[1]'),'base64'),{flag:'wx'});
   });
 }finally{server.close()}

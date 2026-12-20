@@ -1,5 +1,6 @@
 import {readFileSync,realpathSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {permissions} from './asset-policy.mjs';
 import {isAbsolute,relative,resolve,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 export const home=fileURLToPath(new URL('../',import.meta.url));
@@ -18,30 +19,33 @@ export function catalog(base=home) {
   const assets=[];
   const specs=JSON.parse(read('runtime/shots.json'));
   const shots=new Map(specs.map(s=>[s.id,s]));
-  if(shots.size!==specs.length)throw Error('重复的镜头 ID');
+  if(shots.size!==specs.length||specs.some(s=>s.kind!=='template'))throw Error('镜头应为唯一的模板定义');
   for(const group of meta.modules){
     if(seen.has(group.id))throw Error(group.id);seen.add(group.id);
     docs[group.guide]=read(group.guide);
     for(const item of JSON.parse(read(group.catalog))){
       if(!item.id||seen.has(item.id)||!item.title||!item.summary||!item.version||!item.usage||!Array.isArray(item.tags)||!['audio','demo','motion'].includes(item.kind)||!(item.seconds>0))throw Error('素材记录错误 '+item.id);
       seen.add(item.id);
+      if(item.kind==='demo'&&(!Array.isArray(item.keyframes)||!item.keyframes.length))throw Error('缺少操作检查帧 '+item.id);
+      if(item.kind==='demo'&&Number(read(item.source).match(/id="scene"[^>]*data-duration="([\d.]+)"/)?.[1])!==item.seconds)
+        throw Error('操作时长与索引不一致 '+item.id);
       path(item.source);path(item.preview);
       if(item.kind!=='audio')path(item.poster);
       if(item.vertical)path(item.vertical);
       let last=-1;
       for(const frame of item.keyframes??[]){
-        if(!(frame.time>last && frame.time<item.seconds))throw Error('检查帧次序 '+item.id);
+        if(!(frame.time>=0 && frame.time>last && frame.time<item.seconds))throw Error('检查帧次序 '+item.id);
         path(frame.path);last=frame.time;
       }
-      if(item.status && item.status!=='approved')throw Error('正式库不接受试样 '+item.id);
+      const access=permissions(item,path);
       if(item.kind==='motion'){
-        if(item.status!=='approved'||!item.approval?.trim()||!item.vertical)throw Error('动效缺少确认记录 '+item.id);
+        if(item.status!=='approved'||!item.vertical)throw Error('动效缺少确认记录 '+item.id);
         for(const key of ['poster','preview','vertical']){
           if(!item[key].startsWith('modules/'+group.id+'/assets/'+item.id+'/'+item.version+'/')||
             createHash('sha256').update(readFileSync(path(item[key]))).digest('hex')!==item.sha256?.[key])throw Error('正式动效路径或哈希异常 '+item.id);
         }
       }
-      const row={...item,module:group.id,status:'approved'};
+      const row={...item,module:group.id,...access};
       if(item.kind==='demo')row.origin='软件操作项目导出 · 本地 HTML 全动画，含操作音效。';
       if(item.kind==='audio')row.origin='本地合成 · 由 Skill 音频脚本生成 WAV。';
       if(item.source==='runtime/editorial.mjs'){
@@ -68,5 +72,10 @@ export function catalog(base=home) {
   return {data:{...meta,colors:style.colors,assets,docs},files};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  const {data,files}=catalog();console.log({version:data.version,modules:data.modules.length,assets:data.assets.length,documents:Object.keys(data.docs).length,files:files.size});
+  const {data,files}=catalog();
+  if(process.argv.includes('--public')){
+    const blocked=data.assets.filter(a=>!a.canShare);
+    if(blocked.length)throw Error('未获公开确认 '+blocked.map(a=>a.id).join(', '));
+  }
+  console.log({version:data.version,modules:data.modules.length,assets:data.assets.length,reusable:data.assets.filter(a=>a.canReuse).length,shareable:data.assets.filter(a=>a.canShare).length,documents:Object.keys(data.docs).length,files:files.size});
 }

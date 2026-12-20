@@ -6,7 +6,8 @@
       "sub": "做个网站",
       "duration": 5
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "panel",
@@ -20,7 +21,8 @@
         "生成清单"
       ]
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "evidence-card",
@@ -46,7 +48,8 @@
     "assets": {
       "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-result.png"
     },
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "portrait-pip",
@@ -87,7 +90,8 @@
       "main": "modules/software/ui-operation-animations/projects/20261213-camping-slides/exports/20261213-camping-slides_review_16x9_v001.mp4"
     },
     "start": 9,
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "portrait-rounded",
@@ -134,7 +138,8 @@
       "main": "modules/software/ui-operation-animations/projects/20261213-github-install/exports/20261213-github-install_review_16x9_v001.mp4"
     },
     "start": 0,
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "portrait-split",
@@ -173,7 +178,8 @@
       "main": "modules/software/ui-operation-animations/projects/20261213-github-install/exports/20261213-github-install_review_16x9_v001.mp4"
     },
     "start": 12,
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "result-to-host",
@@ -205,7 +211,8 @@
       "main": "modules/software/ui-operation-animations/projects/20261213-github-install/exports/20261213-github-install_review_16x9_v001.mp4"
     },
     "start": 21,
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "mask-switch",
@@ -236,7 +243,8 @@
       "main": "modules/software/ui-operation-animations/projects/20261212-vscode-animation/exports/20261212-vscode-animation_review_16x9_v002.mp4"
     },
     "start": 3,
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "chapter-divider",
@@ -248,7 +256,8 @@
     "assets": {
       "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-board.png"
     },
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "screen-focus",
@@ -264,7 +273,8 @@
     "assets": {
       "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-repo.png"
     },
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "click-loupe",
@@ -280,7 +290,8 @@
     "assets": {
       "main": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-code.png"
     },
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "guided-steps",
@@ -302,7 +313,8 @@
       "second": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-extract.png",
       "third": "modules/software/ui-operation-animations/projects/20261213-github-install/review/review-board.png"
     },
-    "layout": "desktop"
+    "layout": "desktop",
+    "kind": "template"
   },
   {
     "id": "paper-flow",
@@ -311,7 +323,8 @@
       "sub": "项目资料",
       "duration": 5
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "opinion-fork",
@@ -322,7 +335,8 @@
       "labelA": "本地运行",
       "labelB": "云端调用"
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "data-bars",
@@ -335,7 +349,8 @@
       "labelA": "手动整理",
       "labelB": "AI 辅助"
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "comparison-wipe",
@@ -344,7 +359,8 @@
       "sub": "上色后",
       "duration": 5
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "dual-proof",
@@ -353,7 +369,8 @@
       "sub": "日落",
       "duration": 5
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "speech-cut",
@@ -362,7 +379,8 @@
       "sub": "运行一下",
       "duration": 5
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   },
   {
     "id": "type-mark",
@@ -371,6 +389,7 @@
       "sub": "先找开源项目",
       "duration": 5
     },
-    "assets": {}
+    "assets": {},
+    "kind": "template"
   }
 ]

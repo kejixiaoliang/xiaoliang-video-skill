@@ -14,13 +14,20 @@
 4. 素材加入 modules/模块名/catalog.json。每条至少有唯一 id、title、summary、tags、usage、version、kind、preview、source。时长用 seconds，视觉素材加 poster，竖版用 vertical。软件操作另带 keyframes（time 和 path）。文件路径统一相对 Skill 根目录。kind 取 demo、motion、audio。只含规则的模块允许空数组。新增模块在总索引 modules 声明 id、name、icon、summary、guide 和 catalog。不要靠工作台硬编码模块名称。
 5. 用户要求更新某一模块时只加载相关指南和被引用的文件。无法直接复用的画面保留为参考，适配当前脚本、人物、画幅和授权后再用。仅有 Skill 时依然可以独立完成检索和制作，不要求安装工作台。
 
-## 技术约定
+## 公开前核对
+
+按[权限记录](library.md#状态复用和公开)分别核对入库、复用与分享。执行包用 tools/public-files.json 固定已审路径和 SHA-256。仅在逐项复查变化后更新清单。两套包都排除试样区，shots.json 的 template 条目只是通用参数和示例输入。内置 [GSAP 3.15.0](../modules/software/ui-operation-animations/runtime/vendor/gsap.min.js) 供操作示例本地播放和渲染，保留原文件头。来源见[上游仓库](https://github.com/greensock/GSAP)，其他使用范围按[原许可](https://gsap.com/standard-license/)核对。
 
 ## 用自己的镜头替换预览
 
+默认按成片绘制。不要把示例 defaults 整体传入。只有单独预览可以用 mode 为 preview。成片缺输入时修正素材或换镜头，不自动退回示意。
+
+- 人物镜头传 main 和 subject，不显示人物时显式设 hidden 为 true。竖版跟随位置和 slideTitle、slideSub 用本期值，不填则居中且无示例标题。对比和章节交接同时传 main、second，真实对比不自动圈选。聚焦和放大镜明确给出 focusX、focusY。
+- 三步录屏传 main、second、third 及三个 steps。图形面板传 steps，panel 和 paper-flow 传三个文件标识 labels。带文字的图解传 title、sub，分叉与柱图再传 labelA、labelB。柱图传两项非负整数 valueA、valueB 和真实来源短名 source。speech-cut 的波形仅用于预览。
+
 软件操作库在 modules/software/ui-operation-animations。复制到新的工作目录再做改版。运行 `node scripts/find-ui-shot.mjs --check` 核对操作索引。
 
-九个视觉模块共用 [绘制程序](../runtime/editorial.mjs) 和 [镜头配置](../runtime/shots.json)。从正式模块 catalog.json 或本地试样 index.json 找 ID 和 inputs，再按 ID 读取配置中的 defaults 和 assets。旧 motion-scene 和旧面板保留作版本回溯，不再列入工作台或用来生成新预览。工作台“素材来源”显示制作方式和包内路径。软件项目可从源文件定位同目录下的 exports 和 review。
+九个视觉模块共用 [绘制程序](../runtime/editorial.mjs) 和 [镜头配置](../runtime/shots.json)。按 ID 找模板，正式制作只取通用布局参数。defaults 中的示例文案及 assets 中的参考图仅供预览。旧 motion-scene 和旧面板保留作版本回溯，不再列入工作台或用来生成新预览。工作台“素材来源”显示制作方式和包内路径。软件项目可从源文件定位同目录下的 exports 和 review。
 
 在浏览器模块中导入 drawMotion。传入已解码的图片、画布或已定位到目标时刻的视频帧，main、second、third 为主画面及后续输入，subject 为带原背景的人物帧，画布用圆形或圆角路径裁切。不要把路径字符串直接传给绘制函数。以预览所用的固定画幅布置画布，成片可提高等比例像素尺寸。示意人物、波形、虚构图表与合成界面只用于设计预览。使用实拍证据时逐一替换输入。
 
