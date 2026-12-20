@@ -1,6 +1,6 @@
 {
   "name": "小亮剪辑",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "style": {
     "name": "小亮风格",
     "fullName": "小亮孟菲斯风格",
@@ -15,6 +15,7 @@
     "references/screen_recording.md",
     "references/editing_review.md",
     "references/delivery_checks.md",
+    "references/audio_edit.md",
     "references/asset_interface.md",
     "references/maintenance.md",
     "recipes/overview.md",
@@ -41,7 +42,7 @@
       "id": "effects",
       "name": "音效",
       "icon": "wave",
-      "summary": "初剪主动标记点击、输入和反馈，配声后随完整口播验收。",
+      "summary": "扫描画面节奏，为连续落位和关键操作分层配声，试听两种混音。",
       "guide": "modules/effects/GUIDE.md",
       "catalog": "modules/effects/catalog.json"
     },
@@ -105,7 +106,7 @@
       "id": "speech",
       "name": "口播粗剪",
       "icon": "mic",
-      "summary": "定位口误与重复，检查删句后的声音和画面衔接。",
+      "summary": "找重说、纠正和停顿，保护必要语句，对照原声试拼。",
       "guide": "modules/speech/GUIDE.md",
       "catalog": "modules/speech/catalog.json"
     },
@@ -113,7 +114,7 @@
       "id": "subtitles",
       "name": "字幕",
       "icon": "captions",
-      "summary": "单行断句、原声对齐、安全区和产品名首提策略。",
+      "summary": "对照词级时间复查专名、数字、否定和首提，再检查单行字宽。",
       "guide": "modules/subtitles/GUIDE.md",
       "catalog": "modules/subtitles/catalog.json"
     },
