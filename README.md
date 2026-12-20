@@ -21,6 +21,19 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.9.0 真实录屏智能取景
+
+把已经剪好的电脑录屏转成 9:16 竖屏。镜头根据光标和局部变化判断何时移动。同一组操作尽量保持构图，长距离拖动尽量一次跟完。可用已对齐的 SRT 提示讲解重点，或指定菜单和结果必须保留的区域。
+
+在 `xiaoliang-video` 目录内用 Node.js 22 和本机 FFmpeg 运行，每次选择一个新输出目录。
+
+```sh
+node scripts/smart-reframe.mjs --video screen.mp4 --out review-01
+node scripts/smart-reframe.mjs --video screen.mp4 --srt voice.srt --voice voice.wav --out review-02
+```
+
+默认导出静音的 1080 × 1920、60 fps 视频。需要原声时加 `--keep-audio`。只看计划可加 `--plan-only`。独立音频和字幕需事先与画面对齐，脚本不会自动转写。滚动页面、隐藏光标或小白箭头可能导致跟踪不稳，请查看 `camera.json` 中的复核提示，检查点击位置、菜单和操作反馈。[录屏要求和区域引导示例](xiaoliang-video/references/screen_recording.md#真实录屏智能取景)
+
 ### v0.8.0 横屏页面宽取景
 
 竖屏视频可以保留电脑端窗口布局。先把文件、操作控件与反馈放进同一画面，鼠标跨区时镜头再跟进。连续操作和读结果时保持构图。
