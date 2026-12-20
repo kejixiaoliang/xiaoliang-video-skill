@@ -21,6 +21,12 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.7.0 使用变化
+
+- 只做口播粗剪时优先交付重说、纠正数字或自然停顿处的短样，附原声时间映射。只要 SRT 时可直接运行 `node scripts/captions.mjs --durationMs 30000 voice.srt`，时长换成实际毫秒数。
+- [单次交付检查](xiaoliang-video/references/delivery_checks.md)按任务核对片源、剪点、实录证据、字幕、局部配音和导出规格，分别记录通过、失败与未测。可指定本机字体实测单行字宽。
+- [人物窗](xiaoliang-video/modules/masks/GUIDE.md)可避让平台栏、控件和字幕。三步操作按口播切换，收到反馈再打勾。GitHub 安装演示支持[停在结果画面](xiaoliang-video/references/ui_operation_animation.md#安装完成即停)，同步截停键音。
+
 ### v0.6.0 使用变化
 
 - 查询 `node scripts/find-ui-shot.mjs --aspect 9:16 "在 GitHub 打开终端安装依赖"`，可看到动作时间段、版本和缺失画幅。检索按动作合并同义词。

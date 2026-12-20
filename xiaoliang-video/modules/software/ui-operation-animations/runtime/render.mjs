@@ -24,9 +24,11 @@ const settledFrames={
   }
 };
 const sha=image=>createHash('sha256').update(image).digest('hex');
-const [mode, project, ffmpeg, filename, aspect='16:9'] = process.argv.slice(2);
+const [mode, project, ffmpeg, filename, aspect='16:9',flag,milestone,...extra] = process.argv.slice(2);
+const stopAtInstall=flag==='--until'&&milestone==='installed'&&mode==='render'&&project==='20261213-github-install';
+if(flag!==undefined&&(!stopAtInstall||extra.length))throw Error('仅 GitHub 安装演示支持在画幅后加 --until installed');
 if (!['check', 'verify', 'verify-portrait', 'render'].includes(mode) || (mode === 'render' && (!ffmpeg || !filename))) {
-  throw new Error('用法：node render.mjs check|verify <项目 ID> 或 node render.mjs render <项目 ID> <ffmpeg.exe> <新文件名.mp4> [16:9|9:16]');
+  throw new Error('用法：node render.mjs check|verify|verify-portrait <项目 ID> 或 node render.mjs render <项目 ID> <ffmpeg.exe> <新文件名.mp4> [16:9|9:16] [--until installed]');
 }
 if (filename && (filename !== basename(filename) || !/^[\w.-]+\.mp4$/iu.test(filename))) {
   throw new Error('请使用 .mp4 文件名，成片会写入项目的 exports 目录。');
@@ -182,6 +184,15 @@ try {
       return;
     }
 
+    // Hold the verified result before the next command. Trim the mixed key track at the same source time.
+    const cut=stopAtInstall?16.2:composition.duration;
+    const duration=stopAtInstall?cut+.8:cut;
+    const verifyStop=async()=>{
+      assert.ok(await run(`document.querySelector('#installed').checkVisibility({opacityProperty:true,visibilityProperty:true})
+        && document.querySelector('#installed').innerText.includes('0 vulnerabilities')
+        && !document.querySelector('#dev').textContent`),'安装结果缺失或已进入下一条命令');
+      console.log(JSON.stringify({source:'synthetic',narration:'unbound',cut,duration,hold:duration-cut}));
+    }
     const encoder = spawn(ffmpeg, [
       '-hide_banner', '-loglevel', 'warning', '-nostdin', '-n',
       '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'png', '-i', 'pipe:0',
@@ -189,6 +200,7 @@ try {
       '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'aac', '-b:a', '128k',
       '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_trc', 'bt709', '-color_primaries', 'bt709',
+      ...(stopAtInstall?['-af','atrim=end='+cut+',apad=whole_dur='+duration,'-t',String(duration)]:[]),
       '-movflags', '+faststart', output,
     ], { windowsHide: true, stdio: ['pipe', 'ignore', 'pipe'] });
     let encoderLog = '';
@@ -198,11 +210,15 @@ try {
     const closed = once(encoder, 'close');
     closed.catch(() => {});
     try {
-      const frames = Math.round(composition.duration * fps);
+      const frames = Math.round(duration * fps);
+      let image;
       for (let frame = 0; frame < frames; frame++) {
         if (inputError || encoder.exitCode !== null) throw new Error(encoderLog || String(inputError));
-        await seek(frame / fps);
-        const image = await screenshot();
+        if(frame/fps<=cut){
+          await seek(frame/fps);
+          if(stopAtInstall&&frame===Math.round(cut*fps))await verifyStop();
+          image=await screenshot();
+        }
         await new Promise((resolve, reject) => encoder.stdin.write(image, error => {
           if (error) reject(error);
           else resolve();

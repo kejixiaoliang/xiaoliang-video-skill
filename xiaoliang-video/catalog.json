@@ -1,6 +1,6 @@
 {
   "name": "小亮剪辑",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "style": {
     "name": "小亮风格",
     "fullName": "小亮孟菲斯风格",
@@ -14,6 +14,7 @@
     "references/ui_operation_animation.md",
     "references/screen_recording.md",
     "references/editing_review.md",
+    "references/delivery_checks.md",
     "references/asset_interface.md",
     "references/maintenance.md",
     "recipes/overview.md",

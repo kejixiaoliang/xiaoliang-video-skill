@@ -38,6 +38,43 @@ function production(spec,options,assets){
  if(['panel','paper-flow'].includes(id)&&(!Array.isArray(opt.labels)||opt.labels.length!==3||!opt.labels.every(word)))throw Error(id+' 请提供三个文件标识 labels');
  return opt;
 }
+// Source seconds, independent of the five-second preview animation clock.
+export function stepState(seconds,{duration,stepTimes,feedbackTimes,mode}){
+ const starts=stepTimes??[0,duration*.318,duration*.636];
+ const done=feedbackTimes??(mode==='preview'&&!stepTimes?[starts[1],starts[2],null]:[null,null,null]);
+ if(!Number.isFinite(duration)||duration<=0||!Number.isFinite(seconds)||
+    !Array.isArray(starts)||starts.length!==3||starts[0]!==0||
+    starts.some((t,i)=>!Number.isFinite(t)||t>=duration||(i&&t<=starts[i-1])))throw Error('stepTimes 需从 0 开始，依次给出三个镜头内秒点');
+ if(!Array.isArray(done)||done.length!==3||done.some((t,i)=>t!==null&&
+    (!Number.isFinite(t)||t<starts[i]||t>duration)))throw Error('feedbackTimes 请给出实际反馈秒点或 null');
+ const index=seconds>=starts[2]?2:seconds>=starts[1]?1:0;
+ return {index,completed:done.map(t=>t!==null&&seconds>=t),
+   progress:clamp((seconds-starts[index])/((starts[index+1]??duration)-starts[index]))};
+}
+
+// Coordinates use the same logical canvas as drawMotion. Exclusion rectangles are normalized.
+export function portraitLayout(aspect,opt={}){
+ const v=aspect==='9:16',w=v?540:960,h=v?960:540;
+ const explain=opt.portraitMode==='explain',avoid=opt.avoid??[];
+ if(opt.portraitMode&&!['operation','explain'].includes(opt.portraitMode))throw Error('portraitMode 应为 operation 或 explain');
+ if(!Array.isArray(avoid)||avoid.some(r=>!Array.isArray(r)||r.length!==4||!r.every(Number.isFinite)||
+    r[0]<0||r[1]<0||r[2]<=0||r[3]<=0||r[0]+r[2]>1||r[1]+r[3]>1))throw Error('avoid 需要归一化的 x,y,width,height');
+ if(opt.hidden)return null;
+ const ref=profile.portrait_9x16;
+ const size=explain&&v?ref.size/2:Math.min(v?112:126,Math.max(60,(v?755:w)*(opt.size??.122)));
+ if(!Number.isFinite(size)||(opt.size!=null&&(!Number.isFinite(opt.size)||opt.size<=0)))throw Error('人物窗尺寸无效');
+ const left=explain&&v?w-(ref.x+ref.size)/2:16,right=w-size-left;
+ const bottom=explain&&v?ref.y/2:h-size-18;
+ const xs=opt.side==='left'?[left,right]:[right,left],ys=opt.top?[16,bottom]:[bottom,16];
+ const caption=profile.caption_9x16;
+ const blocked=v?[...avoid,[0,(caption.center_y-55)/1920,1,110/1920]]:avoid;
+ for(const y of ys)for(const x of xs){
+   if(!blocked.some(([u,v,b,d])=>x+size+10>u*w&&x-10<(u+b)*w&&y+size+10>v*h&&y-10<(v+d)*h))
+     return {x,y,size,radius:explain&&v?ref.radius/2:opt.shape==='circle'?size/2:size*.19};
+ }
+ return null;
+}
+
 export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
  const spec=specs.find(m=>m.id===id);if(!spec)throw Error(id);
  const v=aspect==='9:16',w=v?540:960,h=v?960:540,c=canvas.getContext('2d');
@@ -46,6 +83,8 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
  if(!['16:9','9:16'].includes(aspect)||!(opt.duration>0)||!Number.isFinite(t))throw Error('检查画幅、时长和时间点');
  if(id==='data-bars'&&![opt.valueA,opt.valueB].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('示例柱图使用非负整数');
  if(opt.steps&&(!Array.isArray(opt.steps)||opt.steps.length!==3))throw Error('请输入三个步骤');
+ const step=id==='guided-steps'?stepState(seconds,opt):null;
+ const portrait=spec.defaults.shape?portraitLayout(aspect,opt):null;
  const gate=(a,d=.5)=>smooth((t-a)/d), pop=(a,d=.72)=>spring((t-a)/d);
  const title=opt.title,sub=opt.sub,mid=w/2;
  c.save();c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);c.lineJoin='round';c.lineCap='round';
@@ -240,8 +279,6 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
  }
  case 'portrait-pip':case 'portrait-rounded':case 'portrait-split':case 'mask-switch':case 'result-to-host':{
    const hide=id==='mask-switch',late=id==='result-to-host';
-   const size=Math.min(v?112:126,Math.max(60,(v?755:w)*opt.size));
-   const right=opt.side!=='left',rounded=opt.shape!=='circle';
    desktop(assets.main,trackingX(opt.camera));
    if(v&&opt.slideTitle&&t>2.46){
      // On this synthetic slide the original heading is off the left edge. Reflow it in the clear sky.
@@ -252,8 +289,8 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
      c.restore();
    }
    const show=opt.hidden?0:late?gate(2.7,.46):hide?1-gate(.68,.37)+gate(3.47,.45):gate(.1,.45);
-   const x=right?w-size-16:16,y=!v&&opt.top?16:h-size-18;
-   const radius=rounded?size*.19:size*.5;
+   if(!portrait)break;
+   const {x,y,size,radius}=portrait;
    put(x+size*.5,y+size*.5,show,0,()=>{
      const q=-size*.5;
      rect(q-3,q-3,size+6,size+6,radius+3,W,2.7,4);
@@ -280,16 +317,16 @@ export function drawMotion(canvas,id,aspect,seconds,options={},assets={}){
    break
  }
  case 'screen-focus':case 'click-loupe':case 'guided-steps':{
-   const guided=id==='guided-steps',loupe=id==='click-loupe',idx=guided?(t<1.59?0:t<3.18?1:2):0;
+   const guided=id==='guided-steps',loupe=id==='click-loupe',idx=step?.index??0;
    const img=assets[['main','second','third'][idx]];
    if(guided){
      desktop(img,v?opt.centers[idx]:.5);
      const bw=v?148:163;
      for(let n=0;n<3;n++)put(mid+(n-1)*(bw+12),h-38,1,0,()=>{
-       rect(-bw/2,-21,bw,42,11,n===idx?Y:n<idx?G:W,3,n===idx?4:0);
-       text((n<idx?'✓ ':'0'+(n+1)+'  ')+opt.steps[n],0,0,20,K,bw-10)
+       rect(-bw/2,-21,bw,42,11,step.completed[n]?G:n===idx?Y:W,3,n===idx?4:0);
+       text((step.completed[n]?'✓ ':'0'+(n+1)+'  ')+opt.steps[n],0,0,20,K,bw-10)
      });
-     rect(0,h-5,w*clamp((t-idx*1.59)/1.55),5,0,B);
+     rect(0,h-5,w*step.progress,5,0,B);
    }else{
      const progress=gate(.65,.95)-gate(3.8,.75);
      const x=opt.focusX,y=opt.focusY;

@@ -2,6 +2,8 @@
 
 ## 发布复验
 
+检查单期交付用[单次交付检查](delivery_checks.md)。绘制 guided-steps 时传入镜头实际 duration、三个步骤从片段起点算的 stepTimes 秒数和实际反馈 feedbackTimes。例如 `{duration:12,stepTimes:[0,2,9],feedbackTimes:[3,null,11]}`，第 2 秒切到第二步，第 3 秒才给第一步打勾，第二步一直未获确认。无反馈传 null。兼容旧调用的比例切换只供试排，成片必须按实际口播填写切换点，省略反馈不显示完成。人物窗位置与冲突处理见[蒙版指南](../modules/masks/GUIDE.md)。
+
 执行包的 `npm run skill:pack` 会先运行工作台测试、软件样片完整解码、浏览器状态和截图回归，再核验独立包和套装。用 `XL_FFMPEG` 指定 FFmpeg，用 `XIAOLIANG_CHROME` 固定浏览器路径。单独复测软件用 `npm run test:software`。发现目录存在额外文件时先人工核对，同步命令不会自动删除。
 
 回归日志记录浏览器、字体栈、差异像素数和边界。Codex 写实版的静态桌面边缘需完整匹配原归档的另一帧。剪映时间轴缩略图和 GitHub 拖卡片在 Chrome 159.0.8154.58 下有确定的栅格差异，另核对原始和稳定截图的完整 SHA-256 对。通用阈值保持不变。遇到新差异需检查原帧、来源、字体与界面状态，不能自动更新基准。
