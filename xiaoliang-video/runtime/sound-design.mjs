@@ -66,6 +66,12 @@ function eventsFor(options,duration,analysis,rich){
       Math.abs(e.pan??0)>1||Math.abs(e.gainDb??0)>9||Math.abs(e.step??0)>18)throw Error('无效声点 '+e.id);
   }
   const priority=e=>e.auto?0:e.key?3:e.group?2:1;
+  // A page flip, a swell and a slide can sound alike even with different labels.
+  const sweep=new Set(['transition','paper','chapter','reveal','drop']);
+  const gap=options.sweepGap??9;
+  if(options.sweeps!==undefined&&typeof options.sweeps!=='boolean')throw Error('sweeps 应为布尔值');
+  if(!Number.isFinite(gap)||gap<0)throw Error('检查滑动声间隔');
+  const airTimes=[];
   queue.sort((a,b)=>priority(b)-priority(a)||a.at-b.at);
   for(const e of queue){
     const skip=reason=>skipped.push({id:e.id,at:e.at,reason});
@@ -79,6 +85,15 @@ function eventsFor(options,duration,analysis,rich){
     if(!rich&&!e.key&&e.kind==='paper'){skip('light');continue}
     if(accepted.some(m=>Math.abs(m.at-e.at)<(e.auto&&e.group&&e.group===m.group ? .3 : distance))){skip('spacing');continue}
     if(!e.key&&accepted.filter(m=>Math.abs(m.at-e.at)<1.25).length>=(rich?5:3)){skip('density');continue}
+    if(sweep.has(e.kind)){
+      const quiet=options.sweeps===false||airTimes.some(t=>Math.abs(e.at-t)<gap);
+      if(quiet){
+        if(['transition','paper'].includes(e.kind)){skip('quietCut');continue}
+        accepted.push({...e,dryContact:true});
+        continue;
+      }
+      airTimes.push(e.at);
+    }
     accepted.push(e);
   }
   return {accepted:accepted.sort((a,b)=>a.at-b.at),skipped};
@@ -115,7 +130,7 @@ export function mix(pcm,options,analysis=[]){
     const n=e.group?groups.get(e.group)??0:i;
     if(e.group)groups.set(e.group,n+1);
     const step=e.step??steps[n%steps.length];
-    const {data,anchor}=design(e.kind,step,rich,913+i*727);
+    const {data,anchor}=design(e.kind,step,rich,913+i*727,!e.dryContact);
     const pos=Math.round(e.at*R),start=pos-anchor;
     const local=reference(pcm,pos);
     const {peak,maxRms}=stats(data);
@@ -136,6 +151,7 @@ export function mix(pcm,options,analysis=[]){
       stem[k*2+1]+=v*Math.sqrt(1+pan);
     }
     events.push({id:e.id,at:e.at,kind:e.kind,auto:!!e.auto,step,pan,referenceDb:local,
+      sweep:anchor>0||e.kind==='paper',
       contactSample:pos,firstSample:first,lastSample:last,peakDb:db(actualPeak),tailTrimmed:start+data.length>pcm.length/2});
   }
   // Preserve silence across holds even when a designed swell or tail crosses one.

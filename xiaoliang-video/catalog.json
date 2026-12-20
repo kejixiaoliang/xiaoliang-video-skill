@@ -1,6 +1,6 @@
 {
   "name": "小亮剪辑",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "style": {
     "name": "小亮风格",
     "fullName": "小亮孟菲斯风格",
@@ -16,6 +16,7 @@
     "references/editing_review.md",
     "references/delivery_checks.md",
     "references/audio_edit.md",
+    "references/talking_visuals.md",
     "references/asset_interface.md",
     "references/maintenance.md",
     "recipes/overview.md",
@@ -42,7 +43,7 @@
       "id": "effects",
       "name": "音效",
       "icon": "wave",
-      "summary": "扫描画面节奏，为连续落位和关键操作分层配声，试听两种混音。",
+      "summary": "识别连续节拍，突出关键落位，限制密集滑动和翻页声。",
       "guide": "modules/effects/GUIDE.md",
       "catalog": "modules/effects/catalog.json"
     },
@@ -82,7 +83,7 @@
       "id": "presenter",
       "name": "人物合成",
       "icon": "person",
-      "summary": "以操作为主画面，讲解者在小窗内出入。",
+      "summary": "真人与图解连续交接，按主画面、字幕和人物保护区安排小窗。",
       "guide": "modules/presenter/GUIDE.md",
       "catalog": "modules/presenter/catalog.json"
     },
@@ -90,7 +91,7 @@
       "id": "diagrams",
       "name": "图解动画",
       "icon": "chart",
-      "summary": "用流程、路径和图表表达关系。",
+      "summary": "把口播转成数字、搜索、读取、模块拆装和流程图解。",
       "guide": "modules/diagrams/GUIDE.md",
       "catalog": "modules/diagrams/catalog.json"
     },
@@ -122,7 +123,7 @@
       "id": "typography",
       "name": "文字强调",
       "icon": "type",
-      "summary": "跟随重音划掉旧选项，突出行动词。",
+      "summary": "跟随重音突出关键词，用贴纸冲入、回弹或划线强调。",
       "guide": "modules/typography/GUIDE.md",
       "catalog": "modules/typography/catalog.json"
     }

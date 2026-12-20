@@ -21,6 +21,12 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.12.0 纯口播画面编排与动效
+
+没有录屏时，可按单行字幕做真人贴纸、全屏图解或真人与图解交替三种分镜。在 `xiaoliang-video` 目录运行 `node scripts/plan-talk.mjs input.json shots.json`，将动作和结果绑定到本期内容，再调用 Canvas 2D 绘制。参见[画面编排与几何检查](xiaoliang-video/references/talking_visuals.md)。
+
+支持弹入花字、关键词图标、数字、查找、模块拆装和同源人物收窗。画面按标出的头肩、手势和字幕区域试排，复杂语义及真实取景仍需人工核对。纯口播声点计划默认关闭扫风和翻页。其他任务可用 `sweepGap` 控制间隔。
+
 ### v0.11.0 口播试拼、字幕复核和智能配声
 
 在 [本地剪辑指南](xiaoliang-video/references/audio_edit.md) 里任选一种计划，在 `xiaoliang-video` 目录运行 `node scripts/edit-audio.mjs plan.json --out review-01`。处理音视频需要 FFmpeg。可以用已有的词级转录，或额外指定本地 faster-whisper 环境与模型。

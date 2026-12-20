@@ -34,9 +34,9 @@ function air(dst,at,length,gain,reverse,noise){
     dst[start+i]+=(high-low)*shape*gain;
   }
 }
-export function design(kind,step,rich,seed){
+export function design(kind,step,rich,seed,sweep=true){
   const noise=random(seed),v=1+.028*noise();
-  const pre=({transition:.215,reveal:.135,drop:.115,chapter:.24})[kind]??0;
+  const pre=sweep ? (({transition:.215,reveal:.135,drop:.115,chapter:.24})[kind]??0) : 0;
   const data=new Float32Array(Math.round((pre+.96)*R));
   const tone=(type,f,g=1,b=0,t=0)=>strike(data,pre+t,type,f,g,b);
   const puff=(duration,g=1,t=0)=>air(data,pre+t,duration,g,false,noise);
