@@ -21,6 +21,11 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.7.1 竖屏安装演示
+
+- GitHub 安装演示将下载菜单、解压窗口和终端排在同一竖屏取景区。鼠标沿轻微弧线移向下一步，镜头只做小幅推近和回稳，点按和读结果时保持静止。
+- 按[竖屏导出说明](xiaoliang-video/references/ui_operation_animation.md)生成视频。使用 `--until installed` 可停在安装成功画面，保留原来的操作时点和音效。
+
 ### v0.7.0 使用变化
 
 - 只做口播粗剪时优先交付重说、纠正数字或自然停顿处的短样，附原声时间映射。只要 SRT 时可直接运行 `node scripts/captions.mjs --durationMs 30000 voice.srt`，时长换成实际毫秒数。

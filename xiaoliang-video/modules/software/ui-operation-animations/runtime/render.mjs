@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { until, withChrome } from './browser-driver.mjs';
 import { projectPaths } from './project-paths.mjs';
 
-import { portraits, center, inspectPortrait } from './portrait.mjs';
+import { portraits, cameraAt, preparePointer, inspectPortrait } from './portrait.mjs';
 // Paired SHA-256 of original PNG and the complete, settled Chrome raster.
 // No region masks. A changed archive or a single new pixel invalidates the pair.
 const settledFrames={
@@ -56,7 +56,7 @@ const vertical = aspect==='9:16'||mode==='verify-portrait';
 const profile = portraits[project];
 if(vertical){
   assert.ok(profile && ['verify-portrait','render'].includes(mode),'需要改版，当前仅 GitHub 安装和 Codex v003-light 支持竖屏导出');
-  content.get('/scene.css').body += '\n'+profile.css;
+  content.get('/scene.css').body += '\n'+profile.css+(stopAtInstall?profile.installCss:'');
 }
 const server = createServer((request, response) => {
   const file = content.get(request.url);
@@ -85,10 +85,18 @@ try {
     const browser=(await send('Browser.getVersion')).product;
     console.log(JSON.stringify({project,browser,width,height,
       fonts:await run("getComputedStyle(document.querySelector('#scene')).fontFamily")}));
-    const seek = async seconds => {
-      await run(`window.__timelines[${JSON.stringify(composition.id)}].time(${seconds}, false); true`);
-      if(vertical) await run(`Object.assign(document.querySelector('#scene').style,{transformOrigin:'0 0',transform:'scale(1.7777777777777777) translateX(${303.75-center(profile.camera,seconds)}px)'}); true`);
-      if(mode!=='render')await run('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
+    const timeline=`window.__timelines[${JSON.stringify(composition.id)}]`;
+    if(vertical&&profile.followPointer)await run(`window.updatePointer=(${preparePointer})(${timeline});true`);
+    const seek = async (seconds,settle=true) => {
+      let update='';
+      if(vertical){
+        const {x,y,z}=cameraAt(profile.camera,seconds);
+        update=`window.updatePointer?.(${seconds});
+          Object.assign(document.querySelector('#scene').style,{transformOrigin:'0 0',
+            transform:'translate(540px,960px) scale(${z*16/9}) translate(${-x}px,${-y}px)'});`;
+      }
+      await run(`${timeline}.time(${seconds}, false); ${update} true`);
+      if(settle&&mode!=='render')await run('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
     };
     const screenshot = async (scale = 1) => {
       const image = await send('Page.captureScreenshot', {
