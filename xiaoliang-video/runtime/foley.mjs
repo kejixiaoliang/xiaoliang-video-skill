@@ -34,12 +34,14 @@ function air(dst,at,length,gain,reverse,noise){
     dst[start+i]+=(high-low)*shape*gain;
   }
 }
-export function design(kind,step,rich,seed,sweep=true){
+export function design(kind,step,rich,seed,sweep=true,softContacts=false){
   const noise=random(seed),v=1+.028*noise();
   const pre=sweep ? (({transition:.215,reveal:.135,drop:.115,chapter:.24})[kind]??0) : 0;
   const data=new Float32Array(Math.round((pre+.96)*R));
   const tone=(type,f,g=1,b=0,t=0)=>strike(data,pre+t,type,f,g,b);
-  const puff=(duration,g=1,t=0)=>air(data,pre+t,duration,g,false,noise);
+  const puff=(duration,g=1,t=0)=>{
+    if(!softContacts||kind==='paper'||kind==='transition')air(data,pre+t,duration,g,false,noise);
+  };
   const hz=440*2**(step/12);
   if(pre)air(data,0,pre+.028,rich ? .47 : .28,true,noise);
   switch(kind){

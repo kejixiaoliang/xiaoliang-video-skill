@@ -21,6 +21,12 @@ node scripts/find-ui-shot.mjs "下载仓库并安装依赖"
 
 ## 内容与版本
 
+### v0.13.0 自适应人声降噪
+
+在独立口播配声前自动检查录音。底噪很低或缺乏稳定参考时保留原声。处理时轻压持续背景声、停顿中的气声和过亮的齿音，保留时长和声道。短促音效默认减少噪声层。
+
+使用 Node.js 22 和本机 FFmpeg。在 `xiaoliang-video` 内运行 `node scripts/edit-audio.mjs plan.json --out voice-01`。只处理口播时，计划可写成 `{"kind":"denoise","voice":"speech.wav"}`。原有 sound 计划自动包含此步骤，不必重复执行。先对照试听，再选择保留默认、减轻或关闭。[查看参数、输出和旁路条件](xiaoliang-video/references/audio_edit.md)。
+
 ### v0.12.0 纯口播画面编排与动效
 
 没有录屏时，可按单行字幕做真人贴纸、全屏图解或真人与图解交替三种分镜。在 `xiaoliang-video` 目录运行 `node scripts/plan-talk.mjs input.json shots.json`，将动作和结果绑定到本期内容，再调用 Canvas 2D 绘制。参见[画面编排与几何检查](xiaoliang-video/references/talking_visuals.md)。

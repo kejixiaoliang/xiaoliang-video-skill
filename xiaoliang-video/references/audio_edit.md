@@ -5,6 +5,7 @@
 ```powershell
 node scripts/edit-audio.mjs speech.json --out take-01 --ffmpeg ffmpeg
 node scripts/edit-audio.mjs terms.json --out check-01
+node scripts/edit-audio.mjs denoise.json --out voice-01 --ffmpeg ffmpeg
 node scripts/edit-audio.mjs sound.json --out mix-01 --ffmpeg ffmpeg
 ```
 
@@ -30,7 +31,31 @@ node scripts/edit-audio.mjs sound.json --out mix-01 --ffmpeg ffmpeg
 
 terms.json 列出毫秒位置和核对原因。alias 为词表中的疑似误写，missing 为未找到必需词，verifySpelling 和 checkAudio 为字幕与原声转写不同，numbers 和 negation 要回听数量、单位和否定。repeatBrand 和 voiceOnly 按项目约定裁决。changes 仅供审阅，不修改 SRT。数字检查侧重阿拉伯数字，听写成汉字、跨行英文和主动改述需人工复核。最后再做[字宽与烧录检查](delivery_checks.md#仅字幕)。
 
-### 3. 先找节奏，再给关键动作配声
+### 3. 剪定后自动判断是否降噪
+
+有音效时直接执行下一节的 sound，它在配声前自动调用[人声处理脚本](../runtime/voice-cleanup.mjs)。不配声时使用以下 denoise 计划。两种入口共用选项。传入单独的人声轨，保留剪定时间轴，不先增益或重复滤波。解码读取第一个音轨，混合录音需明确标记。
+
+```json
+{"kind":"denoise","voice":"speech.wav"}
+```
+
+| 选项 | 如何选择 |
+|---|---|
+| denoise | 默认 auto。light 降低力度，off 原样保留人声。只影响人声，与配声密度 mode、画面扫描 auto 独立。 |
+| voiceType | 默认 speech。已有处理填 processed，混有音乐、环境或系统声且取不到独立人声填 mixed。两者都跳过。程序无法可靠识别所有混音。 |
+| noiseProtect | 用剪定后的秒数标记必须原样保留的片段，例如 `[[1.2,1.7],[5,5.4]]`。边界外 30 毫秒平滑过渡。 |
+
+程序从多段较安静的波形估计背景，排除数字静音。底噪低、过短、接近削波、声道差异大、强弱差异不足或缺少稳定参考时保留原声。只有证据明确才压低稳定底噪，缓和短时齿音与停顿中的持续气声。两个声道使用相同的衰减，不剪掉采样，不主动抬升人声。
+
+查看 denoise.json 的 applied、reason、floorDb、activeDb 和 pauses。测量值按能量估计，pauses 是建议回听的气声区间。对比度不足时不要强行降噪。自动档的频谱底噪衰减上限为 7.5 dB，轻量档为 3.8 dB。另有气声与齿音处理，合计频带衰减不超过本次底噪强度的 1.65 倍。较响语音区整体电平变化超过 0.6 dB 或触发峰值保护时回退，报告 safetyFallback。这些检查无法替代试听。
+
+denoise 输出 original.wav 与 voice.wav，sound 输出 voice.wav、effects.wav、mix.wav。voice.wav 是混音前的 48 kHz 浮点双声道。将同目录 voice.wav 和 denoise.json 一起保留，再次作为输入时自动比对音频指纹。若另行转码或只移动音频，显式设置 processed。直接调用底层 mix 时先对独立人声调用一次 cleanVoice，mix 本身不会重复处理。
+
+同音量对比原声和 voice.wav，在 pauses 前后听弱字、吸气和尾音。若出现含混、金属音、底噪起伏或情绪丢失，回到原始干声改用 light、保护局部或 off。不要用清理后的波形重新判断粗剪删点。
+
+### 4. 先找节奏，再给关键动作配声
+
+sound 默认开启 softContacts，减少短促接触声中的噪声层。若要保留原音效质感，可设为 false。只做原样导出或局部配音替换时不要整片重新混音。
 
 ```json
 {

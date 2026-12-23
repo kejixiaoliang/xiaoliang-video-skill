@@ -123,6 +123,8 @@ function stats(data){
 }
 export function mix(pcm,options,analysis=[]){
   const duration=pcm.length/(R*2),rich=options.mode==='rich';
+  const {softContacts=false}=options;
+  if(typeof softContacts!=='boolean')throw Error('softContacts 应为布尔值');
   if(!['rich','light'].includes(options.mode)||!duration||pcm.length%2)throw Error('需要立体声和 light 或 rich 模式');
   const {accepted,skipped}=eventsFor(options,duration,analysis,rich);
   const stem=new Float32Array(pcm.length),events=[],groups=new Map();
@@ -130,7 +132,7 @@ export function mix(pcm,options,analysis=[]){
     const n=e.group?groups.get(e.group)??0:i;
     if(e.group)groups.set(e.group,n+1);
     const step=e.step??steps[n%steps.length];
-    const {data,anchor}=design(e.kind,step,rich,913+i*727,!e.dryContact);
+    const {data,anchor}=design(e.kind,step,rich,913+i*727,!e.dryContact,softContacts);
     const pos=Math.round(e.at*R),start=pos-anchor;
     const local=reference(pcm,pos);
     const {peak,maxRms}=stats(data);
@@ -179,6 +181,6 @@ export function mix(pcm,options,analysis=[]){
     audio[i]=pcm[i]+stem[i];
     peak=Math.max(peak,Math.abs(audio[i]));
   }
-  return {audio,stem,events,skipped,mode:options.mode,trimDb:db(trim),peakDb:db(peak),
+  return {audio,stem,events,skipped,softContacts,mode:options.mode,trimDb:db(trim),peakDb:db(peak),
     review:['声点与操作证据','口播清晰度与双响','手机外放与编码后真峰值']};
 }

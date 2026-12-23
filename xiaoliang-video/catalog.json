@@ -1,6 +1,6 @@
 {
   "name": "小亮剪辑",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "style": {
     "name": "小亮风格",
     "fullName": "小亮孟菲斯风格",
@@ -43,7 +43,7 @@
       "id": "effects",
       "name": "音效",
       "icon": "wave",
-      "summary": "识别连续节拍，突出关键落位，限制密集滑动和翻页声。",
+      "summary": "配声前检查人声底噪，柔化短促接触声，限制密集滑动和翻页声。",
       "guide": "modules/effects/GUIDE.md",
       "catalog": "modules/effects/catalog.json"
     },
@@ -107,7 +107,7 @@
       "id": "speech",
       "name": "口播粗剪",
       "icon": "mic",
-      "summary": "找重说、纠正和停顿，保护必要语句，对照原声试拼。",
+      "summary": "找重说、纠正和停顿，对照原声试拼。剪点确定后按底噪自动轻量处理人声。",
       "guide": "modules/speech/GUIDE.md",
       "catalog": "modules/speech/catalog.json"
     },

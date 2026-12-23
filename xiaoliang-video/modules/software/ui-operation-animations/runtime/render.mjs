@@ -187,7 +187,7 @@ try {
             })()`);
             // Chrome can rasterize isolated antialiased edge pixels differently across sessions.
             const pair=settledFrames[project]?.[name];
-            const settled=browser==='Chrome/159.0.8154.58'&&pair?.[0]===sha(archived)&&pair[1]===sha(frame);
+            const settled=['Chrome/159.0.8154.58','Chrome/159.0.8154.110'].includes(browser)&&pair?.[0]===sha(archived)&&pair[1]===sha(frame);
             console.log(JSON.stringify({name,seconds,...difference,settled}));
             assert.ok(settled || difference.archivedBorder || (difference.count <= 64 && difference.maxDelta <= 48),
               `${name} 与归档画面不同（${difference.count} 像素，最大通道差 ${difference.maxDelta}）`);

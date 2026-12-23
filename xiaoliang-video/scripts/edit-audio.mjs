@@ -1,12 +1,14 @@
 // Local short-form editing. All paths in a plan are relative to that plan.
 import {spawnSync} from 'node:child_process';
-import {mkdirSync,readFileSync,writeFileSync,statSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync,statSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {dirname,resolve,join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {speechPlan,splice} from '../runtime/speech-review.mjs';
 import {reviewTerms} from '../runtime/term-review.mjs';
 import {parseSrt} from './captions.mjs';
 import {transcribe} from '../runtime/screen-speech.mjs';
+import {cleanVoice} from '../runtime/voice-cleanup.mjs';
 
 const {values,positionals}=parseArgs({allowPositionals:true,options:{
   ffmpeg:{type:'string'},out:{type:'string'},python:{type:'string'},model:{type:'string'}
@@ -31,9 +33,29 @@ function decode(p,ch){
   if(!bytes.length||bytes.length>600*48000*4*ch)throw Error('请选用不超过十分钟的音频');
   return new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4);
 }
-function wave(name,pcm,ch){
-  run(['-f','f32le','-ar','48000','-ac',String(ch),'-i','-','-c:a','pcm_s24le',join(out,name)],
+function wave(name,pcm,ch,codec='pcm_s24le'){
+  run(['-f','f32le','-ar','48000','-ac',String(ch),'-i','-','-c:a',codec,join(out,name)],
     Buffer.from(pcm.buffer,pcm.byteOffset,pcm.byteLength));
+}
+function fingerprint(pcm){
+  return createHash('sha256').update(pcm).digest('hex');
+}
+function prepare(pcm){
+  // Feeding a previous voice export back to sound must not denoise it twice.
+  const path=local(options.voice),prior=join(dirname(path),'denoise.json');
+  let processed=false;
+  if(existsSync(prior)&&statSync(prior).size<1024*1024){
+    let record;
+    try{record=json(prior)}catch{ /* unrelated or incomplete sidecar */ }
+    processed=typeof record?.voiceHash==='string'&&record.voiceHash===fingerprint(pcm);
+  }
+  const {voice,report}=cleanVoice(pcm,processed?{...options,voiceType:'processed'}:options);
+  wave('voice.wav',voice,2,'pcm_f32le');
+  if(report.applied||report.voiceType==='processed'){
+    report.voiceHash=fingerprint(voice);
+  }
+  save('denoise.json',report);
+  return {voice,report};
 }
 function subtitles(duration){
   const {cues,issues}=parseSrt(readFileSync(local(options.srt)),Math.round(duration*1000));
@@ -72,6 +94,13 @@ switch(options.kind){
     console.log({cues:cues.length,issues:result.issues.length,suggestions:result.changes.length});
     break;
   }
+  case 'denoise':{
+    const pcm=decode(options.voice,2);
+    const {report}=prepare(pcm);
+    wave('original.wav',pcm,2,'pcm_f32le');
+    console.log({applied:report.applied,reason:report.reason,pauses:report.pauses.length});
+    break;
+  }
   case 'sound':{
     const {scan,mix}=await import('../runtime/sound-design.mjs');
     const pcm=decode(options.voice,2),duration=pcm.length/96000;
@@ -79,12 +108,13 @@ switch(options.kind){
     const frames=options.video?run(['-i',local(options.video),'-map','0:v:0','-t',String(duration+.3),
       '-vf','fps=30,scale=96:54:flags=area,format=gray','-f','rawvideo','-']):null;
     const analysis=frames?scan(frames,duration,cues):[];
-    const {audio,stem,...report}=mix(pcm,options,analysis);
-    save('sound.json',{duration,analysis,...report});
+    const {voice,report:cleanup}=prepare(pcm);
+    const {audio,stem,...report}=mix(voice,{softContacts:true,...options},analysis);
+    save('sound.json',{duration,analysis,cleanup,...report});
     wave('effects.wav',stem,2);
     wave('mix.wav',audio,2);
-    console.log({candidates:analysis.length,events:report.events.length,peak:report.peakDb});
+    console.log({candidates:analysis.length,events:report.events.length,peak:report.peakDb,cleanup:cleanup.reason});
     break;
   }
-  default:throw Error('kind 应为 speech、terms 或 sound');
+  default:throw Error('kind 应为 speech、terms、denoise 或 sound');
 }
