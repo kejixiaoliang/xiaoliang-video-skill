@@ -1,5 +1,6 @@
 import {parseSrt} from './captions.mjs';
 import {direct,layout} from '../runtime/visual-plan.mjs';
+import {portraitLayout} from '../runtime/portrait-safety.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 
@@ -17,5 +18,11 @@ for(const b of plan.beats){
 }
 const [width,height]=p.landscape?[1920,1080]:[1080,1920];
 const geometry=layout(width,height,p);
+if(height>width){
+  const regions=Object.entries(geometry).filter(([,box])=>box).map(([id,box])=>({id,box}));
+  for(const [i,box] of (p.face??[]).entries())regions.push({id:'face'+i,box});
+  plan.portraitCheck=portraitLayout(width,height,p.duration,{regions,overlays:p.portrait?.overlays});
+  for(const hit of plan.portraitCheck.hits)review.push([hit.id,hit.view,hit.control??hit.issue]);
+}
 writeFileSync(output,JSON.stringify({...plan,width,height,geometry,review},null,2)+'\n',{flag:'wx'});
 console.log({mode:plan.mode,beats:plan.beats.length,cuts:plan.cuts.length,review:review.length});

@@ -8,6 +8,8 @@ node scripts/review-delivery.mjs plan.json --ffmpeg "<本地 FFmpeg 绝对路径
 
 [检查脚本](../scripts/review-delivery.mjs)分项给出 pass、fail、untested，分别代表通过、失败和未测。失败返回非零状态。缺少声画证据、没有量字宽、没有实际听看，均不能写为已验收。新报告独占创建。脚本记录文件路径和哈希，报告不要公开。机器检查不能继承创作者审批。
 
+竖屏视频会自动做[长屏裁切与控件遮挡检查](portrait_safety.md)。通过 portrait.regions 交给检查器实际外框和内容坐标。即使没有布局记录，仍会逐帧扫描已解码的竖屏输出，标注待复看的边缘与控件位置。
+
 ## 仅口播
 
 ```json

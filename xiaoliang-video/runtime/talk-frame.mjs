@@ -1,6 +1,7 @@
 import {art} from './visual-art.mjs';
 import {drawScene} from './diagram-scenes.mjs';
 import {inspect,hostState,layout} from './visual-plan.mjs';
+import {portraitHits,portraitViews} from './portrait-safety.mjs';
 
 // Same source clock through the full-frame / window handoff.
 // Pass a decoded frame that already matches the target canvas.
@@ -63,5 +64,16 @@ export function talkFrame(canvas,plan,t,{image,focus,face=[],avoid=[],size=1,fon
       if(pair.includes('reserve'+i))flags.push(pair.join('/'));
   }
   flags.push(...inspect(boxes,w,h,24).map(p=>p.join('/')));
-  return {boxes,flags,small:state.small,transition:state.small>0&&state.small<1};
+  const result={boxes,flags,small:state.small,transition:state.small>0&&state.small<1};
+  if(h>w){
+    const regions=boxes.map(b=>{
+      if(b.id!=='presenter')return b;
+      const [x,y,w,h]=b.box;
+      return {...b,kind:'frame',box:[x-4,y-4,w+18,h+18]};
+    });
+    if(!state.small)face.forEach((box,i)=>regions.push({id:'face'+i,box}));
+    result.portrait=portraitHits(portraitViews(w,h),regions);
+    for(const hit of result.portrait)flags.push([hit.id,hit.view,hit.control??hit.issue].join('/'));
+  }
+  return result;
 }

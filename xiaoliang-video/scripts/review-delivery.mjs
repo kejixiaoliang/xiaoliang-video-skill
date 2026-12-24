@@ -7,6 +7,8 @@ import {parseArgs} from 'node:util';
 import {spawnSync} from 'node:child_process';
 import {checkCaptions} from './captions.mjs';
 import {selectBase} from './select-base.mjs';
+import {portraitLayout} from '../runtime/portrait-safety.mjs';
+import {scanPortrait} from './scan-portrait.mjs';
 import {drawMotion} from '../runtime/editorial.mjs';
 import assert from 'node:assert/strict';
 
@@ -81,14 +83,15 @@ export function checkShot(s,duration){
 
 function decode(ffmpeg,file){
   requireValue(isAbsolute(ffmpeg??''),'请指定本机 FFmpeg 绝对路径');
-  const p=spawnSync(ffmpeg,['-nostdin','-hide_banner','-nostats','-xerror','-i',file,'-map','0:v:0','-map','0:a:0?',
-    '-f','null','-'],{encoding:'utf8',windowsHide:true});
+  const p=spawnSync(ffmpeg,['-nostdin','-hide_banner','-nostats','-xerror','-threads','4','-i',file,'-map','0:v:0','-map','0:a:0?',
+    '-fps_mode','passthrough','-f','null','-'],{encoding:'utf8',windowsHide:true});
   const log=p.stderr??'',input=log.split('Output #')[0];
   const video=input.match(/Video:.*?\b(\d{2,})x(\d{2,})\b.*?([\d.]+) fps/);
   const duration=input.match(/Duration: (\d+):(\d+):([\d.]+)/);
   const frames=Number(log.match(/frame=\s*(\d+)/)?.[1]);
   requireValue(!p.error&&p.status===0&&video&&duration&&frames>0,'无法完整解码或读取规格 '+file);
-  return {width:+video[1],height:+video[2],fps:+video[3],seconds:3600*duration[1]+60*duration[2]+Number(duration[3]),
+  const displayed=log.split('Output #')[1]?.match(/Video:.*?\b(\d{2,})x(\d{2,})\b/)??video;
+  return {width:+displayed[1],height:+displayed[2],fps:+video[3],seconds:3600*duration[1]+60*duration[2]+Number(duration[3]),
     audio:/Audio:/.test(input),frames};
 }
 
@@ -185,6 +188,22 @@ export async function review(plan,folder,ffmpeg){
     });
     else if(!plan.target)add('target','fail','缺少成片规格');
     else pending('target');
+    const picture=stream??plan.target;
+    if(picture?.height>picture?.width){
+      const geometry=await run('portrait_layout',()=>portraitLayout(picture.width,picture.height,duration,plan.portrait));
+      if(geometry){
+        if(!geometry.regions)checks.at(-1).status='untested';
+        if(geometry.hitCount)checks.at(-1).status='fail';
+        if(geometry.haloCount)pending('静音按钮半透明外圈接触，复看相应边线或字形');
+      }
+      if(stream){
+        const pixels=await run('portrait_pixels',()=>scanPortrait(ffmpeg,path(output),stream,
+          geometry?plan.portrait?.overlays:undefined));
+        if(pixels?.pairedRisk)checks.at(-1).status='fail';
+        if(pixels?.signals.length)add('portrait_review','untested','复看 signals 标出的帧，区分文字、边框与背景纹理');
+      }else pending('portrait_pixels');
+      pending('竖屏真机播放和控件位置');
+    }
     if(kind==='audio-only'){
       await run('locked_tracks',()=>{
         requireValue(base&&result&&Array.isArray(plan.range)&&plan.range.length===2&&range(...plan.range,duration),'请核对底版、输出和允许修改的区间');

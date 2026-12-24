@@ -45,13 +45,14 @@ export function place(w,h,sizes,anchors,avoid=[],gap=28){
 export function layout(w,h,{avoid=[],face=[],size=1}={}){
   if(![w,h,size].every(Number.isFinite)||w<1080||h<1080||size<.65||size>1.25)throw Error('检查画幅或人物尺寸');
   const tall=h>w;
-  const caption=[48,Math.round(h*(tall ? .837 : .884))-55,w-96,110];
-  const stage=tall?[72,144,w-144,910]:[66,50,w*.65,h-280];
+  // Leave the desktop/full-frame host alone. Reserve the long-screen margins for overlays.
+  const caption=tall?[120,Math.round(h*.782)-55,w-240,110]:[48,Math.round(h*.884)-55,w-96,110];
+  const stage=tall?[114,210,w-228,812]:[66,50,w*.65,h-280];
   const side=tall?306:344;
-  const centers=tall?[[w-274,1300],[274,1300],[w/2,1300]]:[[w*.833,450],[w*.833,660],[w*.833,242]];
+  const centers=tall?[[w-288,1234],[288,1234],[w/2,1234]]:[[w*.833,450],[w*.833,660],[w*.833,242]];
   const pip=place(w,h,[size,.85,.72].map(n=>[n*side,n*side]),centers,[caption,stage,...avoid],44);
-  const sticker=place(w,h,tall?[[870,350],[690,300],[470,242]]:[[590,320],[484,260],[350,210]],
-    tall?[[w/2,255],[w/2,1250],[w/2,995]]:[[w*.205,320],[w*.795,320],[w*.205,650],[w*.795,650]],
+  const sticker=place(w,h,tall?[[800,330],[690,300],[470,242]]:[[590,320],[484,260],[350,210]],
+    tall?[[w/2,385],[w/2,1225],[w/2,995]]:[[w*.205,320],[w*.795,320],[w*.205,650],[w*.795,650]],
     [...face,...avoid,caption],45);
   return {caption,stage,pip,sticker};
 }

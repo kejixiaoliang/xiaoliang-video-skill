@@ -1,6 +1,6 @@
 {
   "name": "小亮剪辑",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "style": {
     "name": "小亮风格",
     "fullName": "小亮孟菲斯风格",
@@ -15,6 +15,7 @@
     "references/screen_recording.md",
     "references/editing_review.md",
     "references/delivery_checks.md",
+    "references/portrait_safety.md",
     "references/audio_edit.md",
     "references/talking_visuals.md",
     "references/asset_interface.md",
@@ -99,7 +100,7 @@
       "id": "comparison",
       "name": "对比展示",
       "icon": "columns",
-      "summary": "按相同尺度展示前后变化。",
+      "summary": "按相同尺度展示前后变化，检查长屏裁切和双栏完整外框。",
       "guide": "modules/comparison/GUIDE.md",
       "catalog": "modules/comparison/catalog.json"
     },

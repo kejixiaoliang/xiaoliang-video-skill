@@ -10,6 +10,8 @@
 
 ## 先用字幕排第一遍
 
+竖屏分镜检查 portraitCheck，绘制再查每帧的 portrait 与 flags。人脸保护区按实际轨迹填写，宽字幕重断句，人物窗保留描边与阴影。最后按[长屏检查](portrait_safety.md)核对成片。
+
 在 Skill 根目录执行 `node scripts/plan-talk.mjs input.json shots.json`。需要 Node 22。输入文件里的 srt 相对计划文件，时长和关键词时点用秒，序号从 1 开始。新分镜包含原文和时间，留在本期工程。
 
 ```json
